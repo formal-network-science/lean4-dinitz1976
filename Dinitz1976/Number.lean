@@ -74,13 +74,106 @@ theorem minCuts_subset_image {G : WeightedGraph V E} {n : ℕ} {r : V ≃ Fin n}
   · exact ⟨⟨j, i⟩, mem_gapPairs.2 hij, rfl⟩
   · exact ⟨⟨j, i⟩, mem_gapPairs.2 hij, by rw [compl_compl, Sym2.eq_swap]; rfl⟩
 
+omit [Finite V] in
+/-- A set of `V` whose keys, in an injective map to `ℝ`, form an interval is, in the order of the keys,
+an arc `(i, j]` or the complement of one. -/
+theorem exists_Ioc_of_key {n : ℕ} {key : V → ℝ} {r : V ≃ Fin n}
+    (hmono : ∀ {u v : V}, r u ≤ r v → key u ≤ key v) {T : Set V} (hT : T.Nonempty) (hTc : Tᶜ.Nonempty)
+    (hconv : ∀ u v w, key u ≤ key v → key v ≤ key w → u ∈ T → w ∈ T → v ∈ T) :
+    ∃ i j, i < j ∧ (T = r ⁻¹' Set.Ioc i j ∨ T = (r ⁻¹' Set.Ioc i j)ᶜ) := by
+  obtain ⟨i, j, hij, h⟩ := exists_Ioc_of_convex (hT.image r)
+    (by rw [← Set.image_compl_eq r.bijective]; exact hTc.image _) (by
+      rintro _ v _ huv hvw ⟨u, hu, rfl⟩ ⟨w, hw, rfl⟩
+      obtain ⟨v, rfl⟩ := r.surjective v
+      exact ⟨v, hconv u v w (hmono huv) (hmono hvw) hu hw, rfl⟩)
+  refine ⟨i, j, hij, ?_⟩
+  rw [← Set.preimage_image_eq T r.injective, ← Set.preimage_compl]
+  exact h.imp (fun h => by rw [h]) (fun h => by rw [h])
+
+/-- **The order of the points on the circle.** For distinct points of the vertices on the circle, the
+vertices can be numbered, in the order of the representatives in `[0, 1)` of their points, so that the
+vertices on an open arc, when they are neither none nor all, are an arc `(i, j]` or the complement of
+one. -/
+theorem exists_arc_order_of_circle (p : V → AddCircle (1 : ℝ)) (hp : Function.Injective p) :
+    ∃ r : V ≃ Fin (Nat.card V), ∀ a b, (p ⁻¹' Set.cIoo a b).Nonempty →
+      (p ⁻¹' Set.cIoo a b)ᶜ.Nonempty →
+        ∃ i j, i < j ∧ (p ⁻¹' Set.cIoo a b = r ⁻¹' Set.Ioc i j ∨
+          p ⁻¹' Set.cIoo a b = (r ⁻¹' Set.Ioc i j)ᶜ) := by
+  classical
+  choose rep h0 h1 hrep using AddCircle.exists_coe_eq
+  let key : V → ℝ := fun v => rep (p v)
+  have hkey : Function.Injective key := fun u v h =>
+    hp (by rw [← hrep (p u), ← hrep (p v)]; exact congrArg _ h)
+  let _ : LinearOrder V := LinearOrder.lift' key hkey
+  let _ : Fintype V := Fintype.ofFinite V
+  let r : V ≃o Fin (Nat.card V) :=
+    (Fintype.orderIsoFinOfCardEq V Nat.card_eq_fintype_card.symm).symm
+  have hmono : ∀ {u v : V}, r u ≤ r v → key u ≤ key v := fun h => r.le_iff_le.1 h
+  refine ⟨r.toEquiv, fun a b hne hnec => ?_⟩
+  have hab : a ≠ b := by
+    rintro rfl
+    obtain ⟨v, hv⟩ := hne
+    exact sbtw_irrefl_left_right (Set.mem_cIoo.1 (Set.mem_preimage.1 hv))
+  have hαβ : rep a ≠ rep b := fun h => hab (by rw [← hrep a, ← hrep b, h])
+  have hmem : ∀ v, v ∈ p ⁻¹' Set.cIoo a b ↔ (rep a < rep b ∧ rep a < key v ∧ key v < rep b) ∨
+      (rep b < rep a ∧ (key v < rep b ∨ rep a < key v)) := fun v => by
+    have := AddCircle.mem_cIoo_coe_iff_of_mem_Ico ⟨h0 a, h1 a⟩ ⟨h0 b, h1 b⟩ hαβ ⟨h0 (p v), h1 (p v)⟩
+    rwa [hrep a, hrep b, hrep (p v)] at this
+  rcases lt_or_gt_of_ne hαβ with h | h
+  · -- The arc does not pass `0`: its vertices are an interval of the order.
+    have hc : ∀ v, v ∈ p ⁻¹' Set.cIoo a b ↔ rep a < key v ∧ key v < rep b := fun v => by
+      rw [hmem]
+      constructor
+      · rintro (⟨-, h2, h3⟩ | ⟨h4, -⟩)
+        · exact ⟨h2, h3⟩
+        · exact absurd h4 h.not_gt
+      · exact fun hv => Or.inl ⟨h, hv⟩
+    exact exists_Ioc_of_key (r := r.toEquiv) hmono hne hnec fun u v w huv hvw hu hw => by
+      rw [hc] at hu hw ⊢
+      exact ⟨hu.1.trans_le huv, hvw.trans_lt hw.2⟩
+  · -- The arc passes `0`: the other vertices are an interval of the order.
+    have hc : ∀ v, v ∈ (p ⁻¹' Set.cIoo a b)ᶜ ↔ rep b ≤ key v ∧ key v ≤ rep a := fun v => by
+      rw [Set.mem_compl_iff, hmem]
+      constructor
+      · intro hv
+        by_contra hc
+        rw [not_and_or, not_le, not_le] at hc
+        exact hv (Or.inr ⟨h, hc⟩)
+      · rintro ⟨h1, h2⟩ (⟨h3, -, -⟩ | ⟨-, h3 | h3⟩)
+        · exact h.not_gt h3
+        · exact h1.not_gt h3
+        · exact h2.not_gt h3
+    obtain ⟨i, j, hij, h'⟩ := exists_Ioc_of_key (r := r.toEquiv) hmono hnec (by rwa [compl_compl])
+      fun u v w huv hvw hu hw => by
+        rw [hc] at hu hw ⊢
+        exact ⟨hu.1.trans huv, hvw.trans hw.2⟩
+    refine ⟨i, j, hij, ?_⟩
+    rcases h' with h' | h'
+    · exact Or.inr (by rw [← h', compl_compl])
+    · exact Or.inl (compl_inj_iff.1 h')
+
 variable [Finite E]
 
-/-- **Theorem on the number of minimum cuts** (`number`), p. 2: the bound. The paper says that the main result
-implies the theorem; the translation does not contain the proof. -/
+/-- The vertices can be numbered so that the sides of the minimum cuts are the arcs `(i, j]` and their
+complements: the order of their points on the circle of the theorem on circumference disposition. -/
+theorem exists_arc_order_minCuts_of_circumference (G : WeightedGraph V E) (hG : G.Connected)
+    (hw : G.Positive) :
+    ∃ r : V ≃ Fin (Nat.card V), ∀ X, G.IsMinCut X →
+      ∃ i j, i < j ∧ (X = r ⁻¹' Set.Ioc i j ∨ X = (r ⁻¹' Set.Ioc i j)ᶜ) := by
+  obtain ⟨p, hp, h⟩ := circumference G hG hw
+  obtain ⟨r, hr⟩ := exists_arc_order_of_circle p hp
+  refine ⟨r, fun X hX => ?_⟩
+  obtain ⟨a, b, -, hab, -⟩ := h X hX
+  subst hab
+  exact hr a b hX.1 hX.2.1
+
+/-- **Theorem on the number of minimum cuts** (`number`), p. 2: the bound. The original states it as a
+corollary of the theorem on circumference disposition (p. 292); the translation says that the main
+result implies it. In the order of the points of the vertices on the circle, a minimum cut is given by
+the two gaps between the vertices of its sides, and there are `n (n - 1) / 2` pairs of gaps. -/
 theorem number_le (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Positive) :
     G.minCuts.ncard ≤ Nat.card V * (Nat.card V - 1) / 2 := by
-  obtain ⟨r, hr⟩ := exists_arc_order_minCuts G hG hw
+  obtain ⟨r, hr⟩ := exists_arc_order_minCuts_of_circumference G hG hw
   rw [← ncard_image_gapCut r]
   exact Set.ncard_le_ncard (minCuts_subset_image hr) (Set.toFinite _)
 
@@ -397,15 +490,16 @@ theorem between_of_forall_isMinCut {G : WeightedGraph V E} (hw : G.Positive) {k 
 
 /-- **The graphs that attain the bound** (`fn3`), footnote 3: they are the graphs that become a cycle
 whose edges have the same weight when parallel edges are merged. A single vertex, and two joined
-vertices, count as cycles here. The footnote says that the proof of the bound shows this, and gives no
-argument. -/
+vertices, count as cycles here. The footnote says that the theorem on circumference disposition and its
+proof given later show this, and gives no argument. The proof here counts the pairs of gaps in the
+order of the vertices on the circle of that theorem (`exists_arc_order_minCuts_of_circumference`). -/
 theorem number_eq_iff (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Positive) :
     G.minCuts.ncard = Nat.card V * (Nat.card V - 1) / 2 ↔
       ∃ (x : ZMod (Nat.card V) ≃ V) (w : ℝ), 0 < w ∧ ∀ i j, i ≠ j →
         ((j = i + 1 ∨ i = j + 1) → G.between {x i} {x j} = w) ∧
         (¬ (j = i + 1 ∨ i = j + 1) → G.between {x i} {x j} = 0) := by
   have hnonempty : Nonempty V := (WeightedGraph.connected_iff.1 hG).1
-  obtain ⟨r, hr⟩ := exists_arc_order_minCuts G hG hw
+  obtain ⟨r, hr⟩ := exists_arc_order_minCuts_of_circumference G hG hw
   have hpos : 0 < Nat.card V := Nat.card_pos
   generalize Nat.card V = n at r hr hpos ⊢
   constructor

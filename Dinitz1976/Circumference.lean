@@ -2,9 +2,17 @@ module
 
 public import Dinitz1976.Structural.Main
 public import Dinitz1976.Traversal
+public import Dinitz1976.Circumference.Pick
+public import Dinitz1976.Circumference.Reduction
 public import Mathlib.Topology.Instances.AddCircle.Real
 
-/-! # The theorem on circumference disposition -/
+/-! # The theorem on circumference disposition
+
+The proof of the original, Section 7 (pp. 303-306): the theorem for an arbitrary plant
+(`IsPlant.circumference`), by a regular plane drawing of the plant, its thickened region and the
+boundary polygon, gives the theorem for a graph by the main result (`circumference_of_plants`). Another
+argument, outside the chain of the paper's proofs, orders the vertices by a closed walk around the plant
+(`circumference_of_traversal`). -/
 
 @[expose] public section
 
@@ -71,11 +79,11 @@ theorem mem_cIoo_coe_iff {a b t : ℝ} (ha : 0 < a) (hab : a < b) (hb : b ≤ 1)
     · rw [not_le] at h ⊢
       exact ⟨fun _ => Or.inl h, fun _ => by linarith⟩
 
-/-- **Theorem on circumference disposition** (`circumference`), p. 2. The vertices can be placed at
-distinct points of a circle so that the two sides of each minimum cut are the vertices on the two open
-arcs between two points of the circle. The paper says that the main result implies the theorem; the
-translation does not contain the proof. -/
-theorem circumference (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Positive) :
+/-- The theorem on circumference disposition by another argument, outside the chain of the paper's
+proofs: a closed walk around the plant of the main result passes each vertex, and the vertices of `G`,
+in the order of the first visits of their images (`exists_arc_order_minCuts`), are placed at the middles
+of equal arcs of the circle. -/
+theorem circumference_of_traversal (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Positive) :
     ∃ p : V → AddCircle (1 : ℝ), Function.Injective p ∧ ∀ X, G.IsMinCut X →
       ∃ a b, a ≠ b ∧ p ⁻¹' Set.cIoo a b = X ∧ p ⁻¹' Set.cIoo b a = Xᶜ := by
   obtain ⟨n, r, hr⟩ : ∃ (n : ℕ) (r : V ≃ Fin n), ∀ X, G.IsMinCut X →
@@ -145,5 +153,19 @@ theorem circumference (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Positiv
     rcases h with rfl | rfl
     · exact ⟨_, _, hne, h₁, h₂⟩
     · exact ⟨_, _, hne.symm, h₂, by rw [h₁, compl_compl]⟩
+
+/-- **Theorem on circumference disposition** (`circumference`), p. 2. The vertices can be placed at
+distinct points of a circle so that the two sides of each minimum cut are the vertices on the two open
+arcs between two points of the circle. The translation says that the main result implies the theorem
+and does not contain the proof; the proof is that of the Russian original, Section 7, pp. 303-306. The
+theorem is proved for an arbitrary plant (`IsPlant.circumference`): a regular plane representation of
+the plant (`IsPlant.exists_isRegular`, from its planarity `IsPlant.nonempty_planeDrawing`), thickened
+into a region bounded by a polygon homeomorphic to the circle (`IsPlant.thick`), whose two arcs between
+the ends of a cross-cut carry the vertices of the two sides of a proper cut (`IsPlant.cut_parts`). The
+main result brings it to `G` (`circumference_of_plants`). -/
+theorem circumference (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Positive) :
+    ∃ p : V → AddCircle (1 : ℝ), Function.Injective p ∧ ∀ X, G.IsMinCut X →
+      ∃ a b, a ≠ b ∧ p ⁻¹' Set.cIoo a b = X ∧ p ⁻¹' Set.cIoo b a = Xᶜ :=
+  circumference_of_plants (fun _ _ _ hΓ c => hΓ.circumference c) G hG hw
 
 end Dinitz1976
