@@ -77,7 +77,7 @@ theorem pcuts_structure (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Posit
       (∀ e, (cPlant Δ G.minWeight).weight e = G.minWeight) ∧
       (∀ v₁ v₂, ψ v₁ = ψ v₂ ↔ ∀ X, G.IsPCut X → (v₁ ∈ X ↔ v₂ ∈ X)) ∧
       Set.BijOn (pullCut ψ) (cPlant Δ G.minWeight).properCuts G.pCuts := by
-  exact Dinitz1976.pcuts_structure G hG hw
+  exact Dinitz1976.pcuts_structure G hG
 
 omit [Finite V] in
 /-- **Lemma on a quadrangle** (p. 4). Let `(A₁ ∪ A₂, A₃ ∪ A₄)` and `(A₁ ∪ A₄, A₂ ∪ A₃)` be transversal

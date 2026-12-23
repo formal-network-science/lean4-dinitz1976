@@ -31,35 +31,133 @@ edge of `G` contains the edge that joins them. -/
 def constructedTree : SimpleGraph (Bundle (pSystem G)) :=
   SimpleGraph.fromRel fun B B' => (routedEdges G B B').Nonempty
 
-/-- The p-cuts of a graph are a finite system of parallel cuts. -/
-theorem isParallelSystem_pSystem [Finite V] : IsParallelSystem (pSystem G) := by
-  sorry
-
 variable {G}
+
+theorem transversal_compl_left {X Y : Set V} : Transversal Xᶜ Y ↔ Transversal X Y := by
+  unfold Transversal
+  rw [compl_compl]
+  tauto
+
+theorem Transversal.symm {X Y : Set V} (h : Transversal X Y) : Transversal Y X := by
+  obtain ⟨h₁, h₂, h₃, h₄⟩ := h
+  exact ⟨Set.inter_comm X Y ▸ h₁, Set.inter_comm Xᶜ Y ▸ h₃, Set.inter_comm X Yᶜ ▸ h₂,
+    Set.inter_comm Xᶜ Yᶜ ▸ h₄⟩
+
+theorem transversal_comm {X Y : Set V} : Transversal X Y ↔ Transversal Y X := ⟨.symm, .symm⟩
+
+theorem transversal_compl_right {X Y : Set V} : Transversal X Yᶜ ↔ Transversal X Y := by
+  rw [transversal_comm, transversal_compl_left, transversal_comm]
+
+theorem isPCut_compl_iff {X : Set V} : G.IsPCut Xᶜ ↔ G.IsPCut X := by
+  unfold WeightedGraph.IsPCut
+  simp only [WeightedGraph.isMinCut_compl_iff, transversal_compl_left]
+
+variable (G) in
+/-- The p-cuts of a graph are a finite system of parallel cuts. -/
+theorem isParallelSystem_pSystem [Finite V] : IsParallelSystem (pSystem G) where
+  finite := Set.toFinite _
+  compl_mem _ hX := isPCut_compl_iff.2 hX
+  nonempty _ hX := hX.1.1
+  parallel _ hX Y hY := hX.2 Y hY.1
+
+/-- A cut of a parallel system is determined by its two bundles. -/
+theorem IsParallelSystem.eq_of_branches_eq {𝓛 : Set (Set V)} (h : IsParallelSystem 𝓛) {X Y : Set V}
+    (hX : X ∈ 𝓛) (hY : Y ∈ 𝓛) (h₁ : branches 𝓛 X = branches 𝓛 Y)
+    (h₂ : branches 𝓛 Xᶜ = branches 𝓛 Yᶜ) : X = Y := by
+  have hdart : ∀ {A B : Set V}, A ∈ 𝓛 → B ∈ 𝓛 → branches 𝓛 A = branches 𝓛 B →
+      dart 𝓛 A = dart 𝓛 B := fun hA hB he =>
+    (h.isOrientation_dart hA).eq_of_tops_eq (h.isOrientation_dart hB) h
+      (by rw [h.tops_dart hA, h.tops_dart hB, he])
+  refine compl_injective (eq_compl_of_mem_dart (𝓛 := 𝓛) ?_ ?_)
+  · rw [← hdart hX hY h₁]
+    exact (h.compl_mem_tops_dart hX).prop
+  · rw [← hdart (h.compl_mem X hX) (h.compl_mem Y hY) h₂,
+      (h.isOrientation_dart (h.compl_mem X hX)).compl_iff X hX, not_not]
+    simpa using (h.compl_mem_tops_dart (h.compl_mem X hX)).prop
+
+/-- The edges routed through the two bundles of a p-cut are the edges of this cut. -/
+theorem routedEdges_eq [Finite V] {X : Set V} (hX : G.IsPCut X) {B B' : Bundle (pSystem G)}
+    (hB : B.1 = branches (pSystem G) X) (hB' : B'.1 = branches (pSystem G) Xᶜ) :
+    routedEdges G B B' = G.cutEdges X := by
+  have h := isParallelSystem_pSystem G
+  ext e
+  constructor
+  · rintro ⟨v₁, v₂, he, Y, ⟨hY, hv₁, hv₂⟩, h₁, h₂⟩
+    obtain rfl := h.eq_of_branches_eq hX hY (hB.symm.trans h₁) (hB'.symm.trans h₂)
+    exact ⟨v₁, hv₁, v₂, hv₂, he⟩
+  · rintro ⟨v₁, hv₁, v₂, hv₂, he⟩
+    exact ⟨v₁, v₂, he, X, ⟨hX, hv₁, hv₂⟩, hB, hB'⟩
+
+theorem structuralTree_adj_iff_exists {𝓛 : Set (Set V)} (h : IsParallelSystem 𝓛) {B B' : Bundle 𝓛} :
+    (structuralTree 𝓛).Adj B B' ↔ ∃ X ∈ 𝓛, B.1 = branches 𝓛 X ∧ B'.1 = branches 𝓛 Xᶜ := by
+  rw [structuralTree_adj_iff h]
+  constructor
+  · rintro ⟨X, hX, hX'⟩
+    obtain ⟨hX𝓛, h₁⟩ := h.eq_branches_of_mem B.2 hX
+    exact ⟨Xᶜ, h.compl_mem X hX𝓛, h₁, (h.eq_branches_of_mem B'.2 hX').2⟩
+  · rintro ⟨X, hX, h₁, h₂⟩
+    exact ⟨Xᶜ, h₁ ▸ Or.inl rfl, h₂ ▸ Or.inl rfl⟩
+
+theorem constructedTree_adj_iff [Finite V] (hG : G.Connected) {B B' : Bundle (pSystem G)} :
+    (constructedTree G).Adj B B' ↔
+      ∃ X, G.IsPCut X ∧ B.1 = branches (pSystem G) X ∧ B'.1 = branches (pSystem G) Xᶜ := by
+  have h := isParallelSystem_pSystem G
+  rw [constructedTree, SimpleGraph.fromRel_adj]
+  constructor
+  · rintro ⟨-, ⟨e, v₁, v₂, -, X, hX, h₁, h₂⟩ | ⟨e, v₁, v₂, -, X, hX, h₁, h₂⟩⟩
+    · exact ⟨X, hX.1, h₁, h₂⟩
+    · exact ⟨Xᶜ, h.compl_mem X hX.1, h₂, by rw [compl_compl, h₁]⟩
+  · rintro ⟨X, hX, h₁, h₂⟩
+    refine ⟨fun he => (h.bundles_of_cut hX).1 (by rw [← h₁, ← h₂, he]), Or.inl ?_⟩
+    rw [routedEdges_eq hX h₁ h₂]
+    exact (WeightedGraph.connected_iff.1 hG).2 X hX.1.1 hX.1.2.1
+
+theorem constructedTree_eq [Finite V] (hG : G.Connected) :
+    constructedTree G = structuralTree (pSystem G) := by
+  ext B B'
+  rw [constructedTree_adj_iff hG, structuralTree_adj_iff_exists (isParallelSystem_pSystem G)]
+  rfl
 
 /-- **Proposition, (a)** (`pcuts-construction-a`), p. 3. The graph that the paper constructs is a tree,
 and the weights of the edges of `G` merged into each of its edges add up to `ĉ`. -/
-theorem constructedTree_isTree [Finite V] [Finite E] (hG : G.Connected) (hw : G.Positive) :
+theorem constructedTree_isTree [Finite V] (hG : G.Connected) :
     (constructedTree G).IsTree ∧ ∀ B B', (constructedTree G).Adj B B' →
       ∑ᶠ e ∈ routedEdges G B B', G.weight e = G.minWeight := by
-  sorry
+  constructor
+  · rw [constructedTree_eq hG]
+    exact (isParallelSystem_pSystem G).structuralTree_isTree
+  · intro B B' hadj
+    obtain ⟨X, hX, h₁, h₂⟩ := (constructedTree_adj_iff hG).1 hadj
+    rw [routedEdges_eq hX h₁ h₂]
+    exact hX.1.cutWeight_eq
 
 /-- **Proposition, (b)** (`pcuts-construction-b`), p. 3. The vertices of the constructed graph are the
 bundles, and its edges are the pairs of bundles that share a p-cut: each p-cut gives one edge, and each
 edge comes from one p-cut. -/
-theorem constructedTree_edges [Finite V] [Finite E] (hG : G.Connected) (hw : G.Positive) :
+theorem constructedTree_edges [Finite V] (hG : G.Connected) :
     constructedTree G = structuralTree (pSystem G) ∧
       ∀ B B', (constructedTree G).Adj B B' ↔
         ∃! X, G.IsPCut X ∧ B.1 = branches (pSystem G) X ∧ B'.1 = branches (pSystem G) Xᶜ := by
-  sorry
+  refine ⟨constructedTree_eq hG, fun B B' => (constructedTree_adj_iff hG).trans ⟨?_, ?_⟩⟩
+  · rintro ⟨X, hX, h₁, h₂⟩
+    refine ⟨X, ⟨hX, h₁, h₂⟩, ?_⟩
+    rintro Y ⟨hY, h₃, h₄⟩
+    exact (isParallelSystem_pSystem G).eq_of_branches_eq hY hX (h₃.symm.trans h₁) (h₄.symm.trans h₂)
+  · rintro ⟨X, hX, -⟩
+    exact ⟨X, hX⟩
 
 /-- **Proposition on the structure of the system of p-cuts** (`pcuts`), p. 2. -/
-theorem pcuts_structure [Finite V] [Finite E] (G : WeightedGraph V E) (hG : G.Connected)
-    (hw : G.Positive) :
+theorem pcuts_structure [Finite V] (G : WeightedGraph V E) (hG : G.Connected) :
     ∃ (W : Type u) (_ : Finite W) (Δ : SimpleGraph W) (ψ : V → W), Δ.IsTree ∧
       (∀ e, (cPlant Δ G.minWeight).weight e = G.minWeight) ∧
       (∀ v₁ v₂, ψ v₁ = ψ v₂ ↔ ∀ X, G.IsPCut X → (v₁ ∈ X ↔ v₂ ∈ X)) ∧
       Set.BijOn (pullCut ψ) (cPlant Δ G.minWeight).properCuts G.pCuts := by
-  sorry
+  have h := isParallelSystem_pSystem G
+  have hT := (constructedTree_isTree hG).1
+  refine ⟨Bundle (pSystem G), h.finite_bundle, constructedTree G, h.psi, hT, fun e => ?_,
+    fun _ _ => h.psi_eq_iff, ?_⟩
+  · simp [cPlant, not_isCyclicEdge_of_isTree hT]
+  · rw [constructedTree_eq hG]
+    exact h.bijOn_pullCut_psi _
 
 end Dinitz1976
