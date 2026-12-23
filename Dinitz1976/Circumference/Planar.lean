@@ -8,9 +8,11 @@ public import PlaneGraphs.Subdivision
 
 The first steps of the proof of the theorem on circumference disposition in Section 7 (p. 304): a plant
 has no part homeomorphic to `K₅` or `K₃,₃`, hence it is planar, by the Pontryagin-Kuratowski theorem;
-footnote 4 adds that a plane realization can be obtained
-directly. A plane representation is read as a straight-line plane drawing (`SimpleGraph.PlaneDrawing`),
-and a plant is a cactus in the sense of `SimpleGraph.IsCactus` (`isPlant_iff_isCactus`). -/
+footnote 4 adds that a plane realization can be obtained directly. A plane representation is read as a
+straight-line plane drawing (`SimpleGraph.PlaneDrawing`), and a plant is a cactus in the sense of
+`SimpleGraph.IsCactus` (`isPlant_iff_isCactus`). The cited theorem, in its case for cactus graphs
+(`External.Kuratowski1930.nonempty_planeDrawing`), is proved by a direct construction (a drawing of the
+cactus inside a wedge), and the drawing it gives is regular: no vertex and no edge lies inside a cycle. -/
 
 @[expose] public section
 
@@ -43,13 +45,13 @@ theorem IsPlant.isEmpty_subdivision (hΓ : IsPlant Γ) :
   rw [not_or, not_nonempty_iff, not_nonempty_iff] at h
   exact h
 
-/-- **A plant is planar** (`planar`), p. 304: a finite plant has a straight-line plane drawing. The original
-derives it from the absence of parts homeomorphic to `K₅` or `K₃,₃` (`IsPlant.isEmpty_subdivision`) by the
-Pontryagin-Kuratowski theorem. The case of that theorem for plants
-(`External.Kuratowski1930.nonempty_planeDrawing`) is proved by the direct construction of footnote 4, which
-does not need the absence of these parts, so the proof here uses the cited theorem alone. -/
+/-- **A plant is planar** (`planar`), p. 304: a finite plant has a straight-line plane drawing. As in the
+original, it follows from the absence of parts homeomorphic to `K₅` or `K₃,₃` (`IsPlant.isEmpty_subdivision`)
+by the Pontryagin-Kuratowski theorem, here in its case for cactus graphs
+(`External.Kuratowski1930.nonempty_planeDrawing`). -/
 theorem IsPlant.nonempty_planeDrawing [Finite W] (hΓ : IsPlant Γ) : Nonempty Γ.PlaneDrawing :=
   External.Kuratowski1930.nonempty_planeDrawing (isPlant_iff_isCactus.1 hΓ)
+    hΓ.isEmpty_subdivision.1 hΓ.isEmpty_subdivision.2
 
 /-- **Footnote 4** (`fn4`), p. 304. A plane realization of the plant can also be obtained directly, while
 it is constructed. The original says this of its plant `Γ`, which it constructs from the tree `Δ`, and gives

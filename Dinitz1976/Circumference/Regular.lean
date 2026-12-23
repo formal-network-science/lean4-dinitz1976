@@ -16,18 +16,24 @@ vertex `x` of `C` (`IsPlant.eq_of_adj_of_inside`). Outside `C` there is a small 
 drawing, whose closure meets the drawing only at `x`; the component, with its edges to `x`, is moved
 into it. The new drawing has fewer bad cycles.
 
-Plane representations are read as straight-line drawings, so "deforming the component accordingly" is
-read as drawing it again. The components attached at `x`, with `x` and their edges to `x`, form a
-cactus, which the wedge construction of the package `PlaneGraphs` draws regularly inside a thin wedge at
-`x` (`SimpleGraph.IsCactus.exists_isRegular_image_subset_wedge`). The wedge lies in the gap at `x` that
+The original moves each component keeping its drawing, "deforming it accordingly". This has no meaning
+for straight-line drawings, so the step here draws the piece again, by the construction of regular
+drawings in a wedge of the package `PlaneGraphs`: the components attached at `x`, with `x` and their
+edges to `x`, form a cactus, which that construction draws regularly inside a thin wedge at `x`
+(`SimpleGraph.IsCactus.exists_isRegular_image_subset_wedge`). The wedge lies in the gap at `x` that
 follows, counterclockwise, the edge of `C` at `x` on the outside of `C` (`IsPlant.exists_gap`). This gap
 is outside `C`, off the drawing near `x`, and inside no cycle without points of the drawing inside, as
 such a cycle would contain that edge of `C`, hence be `C`. After the move `C` has nothing inside, the
 cycles of the moved components have nothing inside, and every other cycle has inside at most what it had
 (`IsPlant.exists_badCycles_subset`). The original says that the number of bad cycles drops by one; here it
 drops by at least one, since the bad cycles of the moved components, drawn again regularly, become good
-too. The induction starts from any drawing; the original starts from the one that the
-Pontryagin-Kuratowski theorem gives (`IsPlant.nonempty_planeDrawing`). -/
+too.
+
+The construction in a wedge by itself gives every finite plant a regular drawing
+(`SimpleGraph.IsCactus.exists_isRegular`), and the drawing from which the induction starts, the one of
+the cited theorem in its case for plants (`IsPlant.nonempty_planeDrawing`), is already regular. The
+induction is proved for every plane drawing (`IsPlant.exists_isRegular_of_planeDrawing`), as the original
+argues it. -/
 
 @[expose] public noncomputable section
 
@@ -369,7 +375,13 @@ regular if no vertex and no edge of the graph lies inside a cycle; the plant `Γ
 representation. The proof starts from a plane drawing (`IsPlant.nonempty_planeDrawing`) and makes it
 regular by the original's induction on the number of bad cycles
 (`IsPlant.exists_isRegular_of_planeDrawing`), whose step moves the components of the part inside a bad
-cycle, each attached at one vertex of the cycle (`IsPlant.eq_of_adj_of_inside`), out of the cycle. -/
+cycle, each attached at one vertex of the cycle (`IsPlant.eq_of_adj_of_inside`), out of the cycle. The
+original keeps the drawing of each moved component, "deforming it accordingly", which has no meaning for
+straight-line drawings: the step draws the piece again by the construction of regular drawings in a wedge
+of the package `PlaneGraphs`. That construction by itself gives every finite plant a regular drawing
+(`SimpleGraph.IsCactus.exists_isRegular`), and the drawing from which the induction starts, that of the
+cited theorem in its case for plants, is already regular; the induction is proved for every plane
+drawing, as the original argues. -/
 theorem IsPlant.exists_isRegular [Finite W] (hΓ : IsPlant Γ) : ∃ D : Γ.PlaneDrawing, D.IsRegular :=
   let ⟨D⟩ := hΓ.nonempty_planeDrawing
   hΓ.exists_isRegular_of_planeDrawing D
