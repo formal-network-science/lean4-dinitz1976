@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Dinitz1976.Challenge",
+  "solution_module": "Dinitz1976.Solution",
+  "theorem_names": [
+    "Dinitz1976Challenge.main_result",
+    "Dinitz1976Challenge.cPlant_cuts",
+    "Dinitz1976Challenge.circumference",
+    "Dinitz1976Challenge.number_le",
+    "Dinitz1976Challenge.number_weightedCycle",
+    "Dinitz1976Challenge.number_eq_iff",
+    "Dinitz1976Challenge.pcuts_structure",
+    "Dinitz1976Challenge.quadrangle",
+    "Dinitz1976Challenge.crossing"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
