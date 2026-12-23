@@ -126,6 +126,7 @@ meta def paperResults : List (String × Name) :=
    ("Neighbors of a t-cut on both sides (p. 4)", ``Dinitz1976.WeightedGraph.IsTCut.exists_neighbors),
    ("Lemma on a quadrangle (p. 4)", ``Dinitz1976.quadrangle),
    ("Crossing minimum cuts (p. 4)", ``Dinitz1976.crossing),
+   ("Crossing minimum cuts, false as printed in the original (p. 297)", ``Dinitz1976.crossing_false),
    ("Footnote 6, corrected (p. 4)", ``Dinitz1976.IsCrossingSystem.exists_plant),
    ("Footnote 6, the condition is necessary (p. 4)", ``Dinitz1976.Represents.opposite_notMem),
    ("Footnote 6 is false as printed (p. 4)", ``Dinitz1976.fn6_false),

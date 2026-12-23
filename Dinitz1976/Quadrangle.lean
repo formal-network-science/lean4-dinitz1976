@@ -141,6 +141,105 @@ theorem crossing [Finite E] (hw : G.Positive) {X Y : Set V} (hX : G.IsMinCut X) 
   · rwa [Set.inter_union_compl]
   · rwa [Set.inter_comm X Y, Set.inter_comm Xᶜ Y, Set.inter_union_compl]
 
+/-- With positive weights, an edge of a cut weighs at most the cut. -/
+theorem WeightedGraph.weight_le_cutWeight [Finite E] (hw : G.Positive) {X : Set V} {e : E}
+    (he : e ∈ G.cutEdges X) : G.weight e ≤ G.cutWeight X := by
+  rw [WeightedGraph.cutWeight, WeightedGraph.between,
+    finsum_mem_eq_finite_toFinset_sum _ (Set.toFinite _)]
+  exact Finset.single_le_sum (fun e _ => (hw e).le) ((Set.Finite.mem_toFinset _).2 he)
+
+/-- The path `0 - 1 - 2` with unit weights: the edge `i` joins the vertices `i` and `i + 1`. -/
+def threePath : WeightedGraph (Fin 3) (Fin 2) where
+  ends i := s(i.castSucc, i.succ)
+  weight _ := 1
+
+theorem threePath_mem_cutEdges {X : Set (Fin 3)} {e : Fin 2} :
+    e ∈ threePath.cutEdges X ↔ ¬ (e.castSucc ∈ X ↔ e.succ ∈ X) :=
+  WeightedGraph.mem_cutEdges_iff.trans Sym2.crosses_mk
+
+theorem threePath_cutWeight (X : Set (Fin 3)) :
+    threePath.cutWeight X = ∑ᶠ e ∈ threePath.cutEdges X, (1 : ℝ) := rfl
+
+theorem threePath_connected : threePath.Connected := by
+  refine WeightedGraph.connected_iff.2 ⟨inferInstance, fun X ⟨a, ha⟩ ⟨b, hb⟩ => ?_⟩
+  by_contra h
+  have h₀ : (0 : Fin 3) ∈ X ↔ (1 : Fin 3) ∈ X :=
+    not_not.1 fun h' => h ⟨0, threePath_mem_cutEdges.2 h'⟩
+  have h₁ : (1 : Fin 3) ∈ X ↔ (2 : Fin 3) ∈ X :=
+    not_not.1 fun h' => h ⟨1, threePath_mem_cutEdges.2 h'⟩
+  have key : ∀ v : Fin 3, v ∈ X ↔ (0 : Fin 3) ∈ X := by
+    intro v
+    fin_cases v
+    exacts [Iff.rfl, h₀.symm, (h₀.trans h₁).symm]
+  exact hb ((key b).2 ((key a).1 ha))
+
+theorem threePath_positive : threePath.Positive := fun _ => one_pos
+
+/-- A cut of the path with one edge is a minimum cut. -/
+theorem threePath_isMinCut {X : Set (Fin 3)} (hX : X.Nonempty) (hXc : Xᶜ.Nonempty) {e : Fin 2}
+    (he : threePath.cutEdges X = {e}) : threePath.IsMinCut X := by
+  refine ⟨hX, hXc, fun Y hY hYc => ?_⟩
+  obtain ⟨f, hf⟩ := (WeightedGraph.connected_iff.1 threePath_connected).2 Y hY hYc
+  rw [threePath_cutWeight, he, finsum_mem_singleton]
+  exact WeightedGraph.weight_le_cutWeight threePath_positive hf
+
+/-- **The theorem on crossing minimum cuts is false as printed** (`crossing-false`), p. 297 of the
+original. The original assumes only that `X ∩ Y` is nonempty, and concludes that
+`(X ∪ Y, Xᶜ ∪ Yᶜ)` is a minimum cut. On the path `0 - 1 - 2` with unit weights, `{0, 1}` and
+`{1, 2}` are sides of minimum cuts that meet in `{1}`. The cut of `{1}` has the weight `2`, and the
+union `{0, 1, 2}` leaves no vertex to the other side: neither `X ∩ Y` nor `X ∪ Y` is a side of a
+minimum cut. When `Xᶜ ∩ Yᶜ` is nonempty as well, `X ∩ Y` is a side of a minimum cut (`crossing`),
+and so is `X ∪ Y`, the complement of `Xᶜ ∩ Yᶜ`, by `crossing` for `Xᶜ` and `Yᶜ`. -/
+theorem crossing_false :
+    (¬ ∀ (V E : Type) [Finite V] [Finite E] (G : WeightedGraph V E), G.Connected → G.Positive →
+        ∀ X Y : Set V, G.IsMinCut X → G.IsMinCut Y → (X ∩ Y).Nonempty → G.IsMinCut (X ∩ Y)) ∧
+      ¬ ∀ (V E : Type) [Finite V] [Finite E] (G : WeightedGraph V E), G.Connected → G.Positive →
+        ∀ X Y : Set V, G.IsMinCut X → G.IsMinCut Y → (X ∩ Y).Nonempty → G.IsMinCut (X ∪ Y) := by
+  have edges : ∀ (X : Set (Fin 3)) (F : Set (Fin 2)),
+      (∀ e : Fin 2, e ∈ F ↔ ¬ (e.castSucc ∈ X ↔ e.succ ∈ X)) → threePath.cutEdges X = F :=
+    fun X F h => Set.ext fun e => threePath_mem_cutEdges.trans (h e).symm
+  have hc₁ : threePath.cutEdges {0, 1} = {1} := edges _ _ fun e => by
+    fin_cases e <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue, Fin.castSucc_zero,
+      Fin.castSucc_one, Fin.succ_zero_eq_one, Fin.succ_one_eq_two, Set.mem_insert_iff,
+      Set.mem_singleton_iff, Fin.reduceEq, or_false, or_true, iff_false, not_true_eq_false,
+      not_false_eq_true]
+  have hX : threePath.IsMinCut {0, 1} := threePath_isMinCut ⟨0, Set.mem_insert _ _⟩ ⟨2, by
+    simp only [Fin.isValue, Set.mem_compl_iff, Set.mem_insert_iff, Fin.reduceEq,
+      Set.mem_singleton_iff, or_self, not_false_eq_true]⟩ hc₁
+  have hY : threePath.IsMinCut {1, 2} := threePath_isMinCut ⟨1, Set.mem_insert _ _⟩ ⟨0, by
+    simp only [Fin.isValue, Set.mem_compl_iff, Set.mem_insert_iff, zero_ne_one,
+      Set.mem_singleton_iff, Fin.reduceEq, or_self, not_false_eq_true]⟩ (e := 0)
+    (edges _ _ fun e => by
+      fin_cases e <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue, Fin.castSucc_zero,
+        Fin.castSucc_one, Fin.succ_zero_eq_one, Fin.succ_one_eq_two, Set.mem_insert_iff,
+        Set.mem_singleton_iff, Fin.reduceEq, or_false, or_true, or_self, iff_true,
+        not_true_eq_false, not_false_eq_true])
+  have hXY : ({0, 1} ∩ {1, 2} : Set (Fin 3)) = {1} := by
+    ext v
+    fin_cases v <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue,
+      Set.mem_inter_iff, Set.mem_insert_iff, Set.mem_singleton_iff, Fin.reduceEq, zero_ne_one,
+      one_ne_zero, or_false, or_true, or_self, and_self, and_true, and_false]
+  have hne : ({0, 1} ∩ {1, 2} : Set (Fin 3)).Nonempty :=
+    ⟨1, Set.mem_insert_of_mem _ (Set.mem_singleton _), Set.mem_insert _ _⟩
+  refine ⟨fun h => ?_, fun h => ?_⟩
+  · -- The cut of `{1}` has the two edges, and the weight `2`.
+    have h₁ := h _ _ threePath threePath_connected threePath_positive _ _ hX hY hne
+    rw [hXY] at h₁
+    have h₂ := h₁.2.2 _ hX.1 hX.2.1
+    have hc : threePath.cutEdges {1} = {0, 1} := edges _ _ fun e => by
+      fin_cases e <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue, Fin.castSucc_zero,
+        Fin.castSucc_one, Fin.succ_zero_eq_one, Fin.succ_one_eq_two, Set.mem_insert_iff,
+        Set.mem_singleton_iff, Fin.reduceEq, zero_ne_one, one_ne_zero, or_false, or_true, iff_true,
+        iff_false, not_true_eq_false, not_false_eq_true]
+    rw [threePath_cutWeight, threePath_cutWeight, hc, hc₁, finsum_mem_pair zero_ne_one,
+      finsum_mem_singleton] at h₂
+    linarith
+  · -- The union is the set of all the vertices.
+    obtain ⟨v, hv⟩ := (h _ _ threePath threePath_connected threePath_positive _ _ hX hY hne).2.1
+    refine hv ?_
+    fin_cases v <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue,
+      Set.mem_union, Set.mem_insert_iff, Set.mem_singleton_iff, true_or, or_true]
+
 /-- An `L`-class of a collection `L` of cuts, given by their sides: a maximal set of vertices separated
 by none of the cuts. -/
 def IsCutClass (L : Set (Set V)) (C : Set V) : Prop :=

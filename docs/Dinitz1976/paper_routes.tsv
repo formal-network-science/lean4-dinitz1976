@@ -67,6 +67,10 @@ internal-tcut	claim	1	internal
 internal-both	claim	0
 quadrangle	lemma	1
 crossing	theorem	1	quadrangle
+# The original (p. 297) prints the theorem with the one hypothesis that X ∩ Y is nonempty, and with the
+# conclusion for (X ∪ Y, X̄ ∪ Ȳ). The row is the formalization's refutation of the theorem as printed, on
+# the path of three vertices, and it uses no other claim.
+crossing-false	counterexample	1
 # "Below we prove in essence": no separate proof is given.
 fn6	footnote	0
 classes-partition	claim	0
