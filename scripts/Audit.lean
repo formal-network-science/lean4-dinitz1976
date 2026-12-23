@@ -45,6 +45,7 @@ import all Dinitz1976.External.Kuratowski1930.Planar
 import all Dinitz1976.Internal
 import all Dinitz1976.Number
 import all Dinitz1976.Parallel.Construction
+import all Dinitz1976.Parallel.Path
 import all Dinitz1976.Parallel.System
 import all Dinitz1976.Parallel.Tree
 import all Dinitz1976.PlantPCuts

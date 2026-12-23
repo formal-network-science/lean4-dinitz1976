@@ -484,62 +484,6 @@ theorem not_transversal_fin_three (X Y : Set (Fin 3)) : ¬ Transversal X Y := by
   have hcd : c.val ≠ d.val := fun h => hd' (Fin.ext h ▸ hc')
   omega
 
-/-- **The attribution of the vertices to the bundles is false as printed** (`attributed-false`),
-p. 294 of the original. The original puts a vertex in a bundle when it lies between any two cuts of
-the bundle (`AttributedAsPrinted`), and says that every vertex lies in exactly one bundle. For a
-bundle with one cut, the condition holds for every vertex. The sides of the p-cuts of the path
-`0 - 1 - 2` form the system `𝓛 = {{0}, {1, 2}, {0, 1}, {2}}`. The bundles `branches 𝓛 {0}` and
-`branches 𝓛 {2}`, at the ends of the path, have one cut each, and the vertex `1` lies in both, as
-well as in the bundle of the two cuts. The translation adds a rule for a bundle with one cut, which
-`Attributed` follows, and with it every vertex is attributed to exactly one bundle
-(`IsParallelSystem.existsUnique_attributed`). -/
-theorem attributed_false :
-    IsParallelSystem ({{0}, {1, 2}, {0, 1}, {2}} : Set (Set (Fin 3))) ∧
-      ¬ ∀ v, ∃! B, IsBundle ({{0}, {1, 2}, {0, 1}, {2}} : Set (Set (Fin 3))) B ∧
-        AttributedAsPrinted B v := by
-  have c₀ : ({0} : Set (Fin 3))ᶜ = {1, 2} := by
-    ext v
-    fin_cases v <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue,
-      Set.mem_compl_iff, Set.mem_insert_iff, Set.mem_singleton_iff, Fin.reduceEq, zero_ne_one,
-      one_ne_zero, or_false, or_true, or_self, not_true_eq_false, not_false_eq_true]
-  have c₂ : ({2} : Set (Fin 3))ᶜ = {0, 1} := by
-    ext v
-    fin_cases v <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue,
-      Set.mem_compl_iff, Set.mem_insert_iff, Set.mem_singleton_iff, Fin.reduceEq, zero_ne_one,
-      one_ne_zero, or_false, or_true, or_self, not_true_eq_false, not_false_eq_true]
-  have h : IsParallelSystem ({{0}, {1, 2}, {0, 1}, {2}} : Set (Set (Fin 3))) := by
-    refine ⟨Set.toFinite _, ?_, ?_, fun X _ Y _ => not_transversal_fin_three X Y⟩
-    · rintro X (rfl | rfl | rfl | rfl)
-      · rw [c₀]
-        exact Set.mem_insert_of_mem _ (Set.mem_insert _ _)
-      · rw [← c₀, compl_compl]
-        exact Set.mem_insert _ _
-      · rw [← c₂, compl_compl]
-        exact Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ rfl))
-      · rw [c₂]
-        exact Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (Set.mem_insert _ _))
-    · rintro X (rfl | rfl | rfl | rfl)
-      exacts [Set.singleton_nonempty _, Set.insert_nonempty _ _, Set.insert_nonempty _ _,
-        Set.singleton_nonempty _]
-  refine ⟨h, fun hu => ?_⟩
-  -- The bundle of a cut and its side of one element consists of this cut.
-  have single : ∀ x : Fin 3, branches {{0}, {1, 2}, {0, 1}, {2}} {x} = {{x}ᶜ} := by
-    intro x
-    have : {Y | Y ⊂ {x} ∧ Neighboring {{0}, {1, 2}, {0, 1}, {2}} {x} Y} = ∅ :=
-      Set.eq_empty_of_forall_notMem fun Y hY =>
-        (h.nonempty Y hY.2.2.1).ne_empty (Set.ssubset_singleton_iff.1 hY.1)
-    rw [branches, this, insert_empty_eq]
-  -- The rule holds for every vertex and a bundle with one cut.
-  have one : ∀ Z : Set (Fin 3), AttributedAsPrinted {Z} 1 := by
-    rintro Z Y rfl Y' rfl hne
-    exact absurd rfl hne
-  obtain ⟨B, -, hB⟩ := hu 1
-  have e₀ := hB _ ⟨Or.inl ⟨{0}, Set.mem_insert _ _, (single 0).symm⟩, one _⟩
-  have e₂ := hB _ ⟨Or.inl ⟨{2}, Set.mem_insert_of_mem _
-    (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ rfl)), (single 2).symm⟩, one _⟩
-  rw [← e₂, Set.singleton_eq_singleton_iff, compl_inj_iff, Set.singleton_eq_singleton_iff] at e₀
-  simp only [Fin.reduceEq] at e₀
-
 /-- A bundle that contains the side `X` is the bundle of the cut `(X, Xᶜ)` and its side `Xᶜ`. -/
 theorem IsParallelSystem.eq_branches_of_mem (h : IsParallelSystem 𝓛) {B : Set (Set V)}
     (hB : IsBundle 𝓛 B) {X : Set V} (hX : X ∈ B) : X ∈ 𝓛 ∧ B = branches 𝓛 Xᶜ := by
