@@ -25,6 +25,9 @@ import all NetworkScience.Partition.Basic
 import all NetSciGraphTheory
 import all Dinitz1976.Basic.Combinatorics.SimpleGraph.Cut
 import all Dinitz1976.Circumference
+import all Dinitz1976.Circumference.Attach
+import all Dinitz1976.Circumference.Planar
+import all Dinitz1976.Circumference.Regular
 import all Dinitz1976.Cuts
 import all Dinitz1976.Cycle.Partition
 import all Dinitz1976.Cycle.Shrink
@@ -32,6 +35,7 @@ import all Dinitz1976.Cycle.Theorem
 import all Dinitz1976.Cycle.Weights
 import all Dinitz1976.Defs
 import all Dinitz1976.EmptyBundle
+import all Dinitz1976.External.Kuratowski1930.Planar
 import all Dinitz1976.Internal
 import all Dinitz1976.Number
 import all Dinitz1976.Parallel.Construction
@@ -54,7 +58,7 @@ import all Dinitz1976.Traversal
 Run with `lake env lean scripts/Audit.lean` after `lake build`.
 
 For every result of the paper, this prints the axioms it depends on and the results from
-prior work that it uses, of which there are none. It then checks every declaration of the library and the
+prior work that it uses. It then checks every declaration of the library and the
 theorems that Palomar's comparator checks. The run fails if any of them depends on an axiom other
 than Lean's standard `propext`, `Classical.choice` and `Quot.sound` (a `sorry` shows up as the
 axiom `sorryAx`). Its table of results is the source of the report's dependency table.
@@ -79,9 +83,10 @@ open Lean Elab Command
 
 namespace Audit
 
-/-- The results from prior work, with a short label. The paper cites none. -/
+/-- The results from prior work, with a short label. -/
 meta def externalResults : List (String × Name) :=
-  []
+  [("The Pontryagin-Kuratowski theorem, for cactus graphs, Kuratowski 1930",
+     ``External.Kuratowski1930.nonempty_planeDrawing)]
 
 /-- The numbered results of the paper, in the order of the paper. -/
 meta def paperResults : List (String × Name) :=
@@ -141,7 +146,12 @@ meta def paperResults : List (String × Name) :=
    ("The tree with inserted vertices (p. 6)", ``Dinitz1976.IsParallelSystem.insertedTree_isTree),
    ("The structural graph from this tree (p. 6)", ``Dinitz1976.structuralGraph_from_insertedTree),
    ("The structural graph is a plant (p. 6)", ``Dinitz1976.structuralGraphOf_isPlant),
-   ("The structural graph represents the minimum cuts (pp. 2, 6)", ``Dinitz1976.structuralGraphOf_represents)]
+   ("The structural graph represents the minimum cuts (pp. 2, 6)", ``Dinitz1976.structuralGraphOf_represents),
+   ("A plant has no part homeomorphic to K5 or K3,3 (p. 304)", ``Dinitz1976.IsPlant.isEmpty_subdivision),
+   ("A plant is planar (p. 304)", ``Dinitz1976.IsPlant.nonempty_planeDrawing),
+   ("Footnote 4 (p. 304)", ``Dinitz1976.IsPlant.nonempty_planeDrawing_of_construction),
+   ("The part inside a cycle is attached at one vertex (p. 304)", ``Dinitz1976.IsPlant.eq_of_adj_of_inside),
+   ("A plant has a regular plane representation (pp. 304, 305)", ``Dinitz1976.IsPlant.exists_isRegular)]
 
 /-- The theorems that Palomar's comparator checks (`theorem_names` of
 `palomar/Dinitz1976/comparator.json`), as the Solution restates them. -/
