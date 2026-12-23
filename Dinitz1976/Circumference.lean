@@ -73,7 +73,8 @@ theorem mem_cIoo_coe_iff {a b t : ℝ} (ha : 0 < a) (hab : a < b) (hb : b ≤ 1)
 
 /-- **Theorem on circumference disposition** (`circumference`), p. 2. The vertices can be placed at
 distinct points of a circle so that the two sides of each minimum cut are the vertices on the two open
-arcs between two points of the circle. -/
+arcs between two points of the circle. The paper says that the main result implies the theorem; the
+translation does not contain the proof. -/
 theorem circumference (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Positive) :
     ∃ p : V → AddCircle (1 : ℝ), Function.Injective p ∧ ∀ X, G.IsMinCut X →
       ∃ a b, a ≠ b ∧ p ⁻¹' Set.cIoo a b = X ∧ p ⁻¹' Set.cIoo b a = Xᶜ := by

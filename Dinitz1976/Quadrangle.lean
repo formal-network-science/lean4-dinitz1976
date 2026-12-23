@@ -97,11 +97,33 @@ theorem quadrangle [Finite E] (hw : G.Positive) {A₁ A₂ A₃ A₄ : Set V}
   rw [w₁₄] at m₁₄
   have min_of : ∀ {S : Set V}, S.Nonempty → Sᶜ.Nonempty → G.cutWeight S = G.minWeight →
       G.IsMinCut S := fun hS hSc h => ⟨hS, hSc, fun Y hY hYc => h ▸ hle hY hYc⟩
+  -- The two displayed lines: `2ĉ ≤ ½ Σ c(R_{A_i}) = Σ c(A_i, A_j)`, and `2ĉ = c(R') + c(R'')`.
+  have hsum : 2 * G.minWeight ≤ G.between A₁ A₂ + G.between A₁ A₃ + G.between A₁ A₄ +
+      G.between A₂ A₃ + G.between A₂ A₄ + G.between A₃ A₄ := by linarith
+  have htwo : 2 * G.minWeight = G.between A₁ A₃ + G.between A₂ A₄ + (G.between A₁ A₂ +
+      G.between A₁ A₃ + G.between A₁ A₄ + G.between A₂ A₃ + G.between A₂ A₄ + G.between A₃ A₄) := by
+    linarith
+  -- Their comparison gives `c(A₁, A₃) + c(A₂, A₄) ≤ 0`.
+  have hopp : G.between A₁ A₃ + G.between A₂ A₄ ≤ 0 := by linarith
+  have o₁₃ : G.between A₁ A₃ = 0 := by linarith
+  have o₂₄ : G.between A₂ A₄ = 0 := by linarith
+  -- So the four corner cuts have the total weight `4ĉ`, and each has the weight `ĉ`.
+  have c₁ : G.cutWeight A₁ = G.minWeight := by linarith
+  have c₂ : G.cutWeight A₂ = G.minWeight := by linarith
+  have c₃ : G.cutWeight A₃ = G.minWeight := by linarith
+  have c₄ : G.cutWeight A₄ = G.minWeight := by linarith
+  -- With `d = c(A₁, A₂)`, the next weights are `ĉ - d`, `d` and `ĉ - d`, and `2d = c(R'') = ĉ`.
+  obtain ⟨d, hd⟩ : ∃ d, G.between A₁ A₂ = d := ⟨_, rfl⟩
+  have d₁₄' : G.between A₁ A₄ = G.minWeight - d := by linarith
+  have d₂₃' : G.between A₂ A₃ = G.minWeight - d := by linarith
+  have d₃₄' : G.between A₃ A₄ = d := by linarith
+  have hd₂ : 2 * d = G.minWeight := by linarith
   rw [WeightedGraph.between_comm A₄ A₁]
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, min_of h₁ n₁ ?_, min_of h₂ n₂ ?_, min_of h₃ n₃ ?_,
-    min_of h₄ n₄ ?_⟩ <;> linarith
+  exact ⟨⟨o₁₃, o₂₄, by linarith, by linarith, by linarith, by linarith⟩, min_of h₁ n₁ c₁,
+    min_of h₂ n₂ c₂, min_of h₃ n₃ c₃, min_of h₄ n₄ c₄⟩
 
-/-- **Theorem on crossing minimum cuts** (`crossing`), p. 4. -/
+/-- **Theorem on crossing minimum cuts** (`crossing`), p. 4. The translation prints the second condition with
+the complement of `Y` twice, for `Xᶜ ∩ Yᶜ`. -/
 theorem crossing [Finite E] (hw : G.Positive) {X Y : Set V} (hX : G.IsMinCut X) (hY : G.IsMinCut Y)
     (h₁ : (X ∩ Y).Nonempty) (h₂ : (Xᶜ ∩ Yᶜ).Nonempty) : G.IsMinCut (X ∩ Y) := by
   rcases (X ∩ Yᶜ).eq_empty_or_nonempty with h₃ | h₃

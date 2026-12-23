@@ -76,7 +76,8 @@ theorem minCuts_subset_image {G : WeightedGraph V E} {n : ℕ} {r : V ≃ Fin n}
 
 variable [Finite E]
 
-/-- **Theorem on the number of minimum cuts** (`number`), p. 2: the bound. -/
+/-- **Theorem on the number of minimum cuts** (`number`), p. 2: the bound. The paper says that the main result
+implies the theorem; the translation does not contain the proof. -/
 theorem number_le (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Positive) :
     G.minCuts.ncard ≤ Nat.card V * (Nat.card V - 1) / 2 := by
   obtain ⟨r, hr⟩ := exists_arc_order_minCuts G hG hw
@@ -396,7 +397,8 @@ theorem between_of_forall_isMinCut {G : WeightedGraph V E} (hw : G.Positive) {k 
 
 /-- **The graphs that attain the bound** (`fn3`), footnote 3: they are the graphs that become a cycle
 whose edges have the same weight when parallel edges are merged. A single vertex, and two joined
-vertices, count as cycles here. -/
+vertices, count as cycles here. The footnote says that the proof of the bound shows this, and gives no
+argument. -/
 theorem number_eq_iff (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Positive) :
     G.minCuts.ncard = Nat.card V * (Nat.card V - 1) / 2 ↔
       ∃ (x : ZMod (Nat.card V) ≃ V) (w : ℝ), 0 < w ∧ ∀ i j, i ≠ j →

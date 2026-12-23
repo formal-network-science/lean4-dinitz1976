@@ -28,8 +28,8 @@ theorem unshrink_image_eq {B : Set (Set V)} (hB : B.Pairwise Disjoint)
     exact ⟨l, hl, Subtype.ext (shrink_eq_of_mem hB (hcov (x l)) hv).symm⟩
 
 /-- The cyclic order of the sides of a labeled bundle, by the theorem on cycle: consecutive sides are those
-that edges join, every vertex is in one of the sides, and the internal t-cuts are the cuts between
-an arc and the rest. -/
+that edges join, every vertex is in one of the sides, each arc of sides gives a minimum cut, and each
+internal t-cut is given by an arc. -/
 theorem exists_cyclic_order (hG : G.Connected) (hw : G.Positive) {B : Set (Set V)}
     (hB : B ∈ labeledBundles G) :
     ∃ (k : ℕ) (x : Fin (k + 3) → Set V), Function.Injective x ∧ Set.range x = B ∧
@@ -42,7 +42,7 @@ theorem exists_cyclic_order (hG : G.Connected) (hw : G.Positive) {B : Set (Set V
   obtain ⟨hB, Z, hZ⟩ := hB
   have h := isParallelSystem_pSystem G
   have hdisj := h.pairwise_disjoint hB
-  have hne := hZ.nonempty hw hB
+  have hne := hZ.nonempty hw
   have hpos : 0 < G.minWeight := by
     rw [← hZ.1.1.cutWeight_eq]
     exact hG.cutWeight_pos hw hZ.1.1.1 hZ.1.1.2.1
@@ -100,8 +100,8 @@ theorem exists_labeling (hG : G.Connected) (hw : G.Positive) :
     fun L : labeledBundles G => exists_cyclic_order hG hw L.2
   exact ⟨⟨isParallelSystem_pSystem G, fun L => L.2.1, k, x, hinj, hrange, hadj⟩, hcov, hmin, hint⟩
 
-/-- **The structural graph is a `ĉ`-plant** (`gamma`), p. 6: it is a plant, its cyclic edges are those of
-the cycles inserted for the labeled bundles, and its other edges are those of the p-cuts. -/
+/-- **The structural graph is a `ĉ`-plant** (`gamma`), p. 6: it is a plant, and its cyclic edges are
+those between the vertices inserted for one labeled bundle. -/
 theorem structuralGraphOf_isPlant (hG : G.Connected) (hw : G.Positive) :
     IsPlant (structuralGraphOf G) ∧
       ∀ p q, (structuralGraphOf G).Adj p q →
@@ -110,9 +110,8 @@ theorem structuralGraphOf_isPlant (hG : G.Connected) (hw : G.Positive) :
   exact ⟨D.isPlant, fun p q h => D.isCyclicEdge_iff h⟩
 
 omit [Finite V] [Finite E] in
-/-- A cut of an arc of the inserted cycle of `L` is the given t-cut only when this t-cut is internal
-for `L`. -/
-theorem isInternal_of_pullCut_eq
+/-- A cut given by an arc of the inserted cycle of `L` parts no side of `L`. -/
+theorem saturated_of_arcUnion_eq
     {D : Labeling (pSystem G) (labeledBundles G) fun Y Y' => (G.edgesBetween Y Y').Nonempty}
     {L : labeledBundles G} {i j : Fin (D.k L + 3)} {X : Set V}
     (he : s(D.arcUnion L i j, (D.arcUnion L i j)ᶜ) = s(X, Xᶜ)) : Saturated L.1 X := by
@@ -186,7 +185,7 @@ theorem structuralGraphOf_represents (hG : G.Connected) (hw : G.Positive) :
         · exact hX.not_mem_pSystem (h.compl_mem_iff.1 hY)
       · rw [harc] at hRX
         have hL : L = L₀ := Subtype.ext (hBuniq L.1 ⟨L.2.1,
-          (isInternal_iff_saturated L.2.1).2 ⟨hX, isInternal_of_pullCut_eq hRX⟩⟩)
+          (isInternal_iff_saturated L.2.1).2 ⟨hX, saturated_of_arcUnion_eq hRX⟩⟩)
         subst hL
         obtain ⟨rfl, rfl⟩ := Labeling.arcUnion_injective _ hij' hij (hRX.trans hXij'.symm)
         rfl
@@ -224,7 +223,7 @@ theorem structuralGraphOf_represents (hG : G.Connected) (hw : G.Positive) :
             exact Set.ext_iff.1 (bundleSide_compl h hX) p.toBundle
           rw [Set.mem_singleton_iff, this, compl_compl, Sym2.eq_swap]
       · right
-        have hs : Saturated L.1 X := isInternal_of_pullCut_eq (D := D) (by rw [← harc, hRX])
+        have hs : Saturated L.1 X := saturated_of_arcUnion_eq (D := D) (by rw [← harc, hRX])
         rcases h.mem_of_saturated L.2.1 hX hs with hXL | hXL
         · exact Or.inr ⟨L, (h.eq_branches_of_mem L.2.1 hXL).2, i, j, hij, rfl, hRX⟩
         · refine Or.inl ⟨L, ?_, i, j, hij, rfl, hRX⟩
@@ -237,7 +236,8 @@ theorem structuralGraphOf_represents (hG : G.Connected) (hw : G.Positive) :
     rw [Set.ncard_singleton]
     omega
 
-/-- **Main result** (`main`), p. 2. -/
+/-- **Main result** (`main`), p. 2. The plant is the structural graph of Section 5. The translation ends after
+its construction, and does not contain the proof that it has the properties (a) and (b). -/
 theorem main_result (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Positive) :
     ∃ (W : Type u) (_ : Finite W) (Γ : SimpleGraph W) (φ : V → W), IsPlant Γ ∧
       (∀ v₁ v₂, φ v₁ = φ v₂ ↔ ∀ X, G.IsMinCut X → (v₁ ∈ X ↔ v₂ ∈ X)) ∧

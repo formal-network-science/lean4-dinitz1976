@@ -82,20 +82,17 @@ theorem isCCycle_of_isTCut [Finite V] [Finite E] {H : WeightedGraph V E} (hw : H
 variable [Finite V] [Finite E] {G : WeightedGraph V E} {B : Set (Set V)}
 
 /-- A bundle with an internal t-cut is not empty. -/
-theorem WeightedGraph.IsInternal.nonempty (hw : G.Positive) (hB : IsBundle (pSystem G) B)
-    {Z : Set V} (hZ : G.IsInternal B Z) : B.Nonempty := by
-  obtain ⟨⟨a, ha⟩, ⟨b, hb⟩, -⟩ := hZ.1.1
-  obtain ⟨X, hX, -⟩ := exists_pCut_of_isMinCut hw hZ.1.1 ha hb
-  rcases hB with ⟨Y, -, rfl⟩ | ⟨hemp, -⟩
-  · exact ⟨Yᶜ, Or.inl rfl⟩
-  · exact absurd (hemp ▸ hX : X ∈ (∅ : Set (Set V))) (Set.notMem_empty X)
+theorem WeightedGraph.IsInternal.nonempty (hw : G.Positive) {Z : Set V} (hZ : G.IsInternal B Z) :
+    B.Nonempty := by
+  obtain ⟨Y, hY, -⟩ := (hZ.1.exists_neighbors hw).1
+  exact ⟨Y, hZ.2 ▸ hY⟩
 
 /-- **Theorem on cycle** (`cycle`), p. 5. When a bundle has an internal t-cut, the graph `G_S` is a
 `ĉ`-cycle on the vertices `x_R` of the cuts of the bundle. -/
 theorem cycle_theorem (hG : G.Connected) (hw : G.Positive) (hB : IsBundle (pSystem G) B) {Z : Set V}
     (hZ : G.IsInternal B Z) :
     IsCCycle (shrunkGraph G B) G.minWeight ∧ ∀ x : ShrunkVertex B, x.1 ∈ B := by
-  have hne := hZ.nonempty hw hB
+  have hne := hZ.nonempty hw
   have hw' : (shrunkGraph G B).Positive := hw
   have hp := shrunkGraph_isPCut_iff hB hne
   have hpos : 0 < (shrunkGraph G B).minWeight := by
@@ -161,7 +158,7 @@ theorem cycle_remark (hG : G.Connected) (hw : G.Positive) (hB : IsBundle (pSyste
     (hZ : G.IsInternal B Z) (P : Set (ShrunkVertex B)) :
     (shrunkGraph G B).IsTCut P ↔
       (shrunkGraph G B).IsProperCut P ∧ 2 ≤ P.ncard ∧ 2 ≤ Pᶜ.ncard := by
-  have hne := hZ.nonempty hw hB
+  have hne := hZ.nonempty hw
   have hw' : (shrunkGraph G B).Positive := hw
   have hG' := shrunkGraph_connected (B := B) hG
   constructor

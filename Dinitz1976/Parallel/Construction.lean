@@ -146,6 +146,31 @@ theorem constructedTree_edges [Finite V] (hG : G.Connected) :
   · rintro ⟨X, hX, -⟩
     exact ⟨X, hX⟩
 
+/-- **The cuts of the constructed tree** (`pcuts-constructed-cuts`), p. 3: `ĉ(Δ) = ĉ(G)`, and the proper cuts
+of `Δ`, its minimum cuts, its p-cuts and its one-edge cuts are the same. -/
+theorem constructedTree_cuts [Finite V] [Finite E] [Nontrivial V] (hG : G.Connected) (hw : G.Positive) :
+    (cPlant (constructedTree G) G.minWeight).minWeight = G.minWeight ∧
+      (cPlant (constructedTree G) G.minWeight).properCuts =
+        (cPlant (constructedTree G) G.minWeight).minCuts ∧
+      (cPlant (constructedTree G) G.minWeight).minCuts =
+        (cPlant (constructedTree G) G.minWeight).pCuts ∧
+      ∀ X, (cPlant (constructedTree G) G.minWeight).IsProperCut X ↔
+        ∃ e, cutEdgeSet (constructedTree G) X = {e} := by
+  have h := isParallelSystem_pSystem G
+  have : Finite (Bundle (pSystem G)) := h.finite_bundle
+  have hT := (constructedTree_isTree hG).1
+  obtain ⟨Z, hZ⟩ := G.exists_isMinCut
+  have hpos : 0 < G.minWeight := hZ.cutWeight_eq ▸ hG.cutWeight_pos hw hZ.1 hZ.2.1
+  -- A minimum cut separates two vertices, a p-cut separates them too, and it gives two bundles.
+  have : Nontrivial (Bundle (pSystem G)) := by
+    obtain ⟨a, ha⟩ := hZ.1
+    obtain ⟨b, hb⟩ := hZ.2.1
+    obtain ⟨X, hX, -⟩ := exists_pCut_of_isMinCut hw hZ ha hb
+    exact ⟨bundleOf (𝓛 := pSystem G) hX, bundleOf (h.compl_mem X hX),
+      fun he => (h.bundles_of_cut hX).1 (congr_arg Subtype.val he)⟩
+  obtain ⟨h₁, h₂, h₃, -⟩ := tree_cuts hT hpos
+  exact ⟨(isPlant_of_isTree hT).minWeight_eq hpos, h₁, h₂, h₃⟩
+
 /-- **Proposition on the structure of the system of p-cuts** (`pcuts`), p. 2. -/
 theorem pcuts_structure [Finite V] (G : WeightedGraph V E) (hG : G.Connected) :
     ∃ (W : Type u) (_ : Finite W) (Δ : SimpleGraph W) (ψ : V → W), Δ.IsTree ∧

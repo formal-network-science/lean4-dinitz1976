@@ -155,6 +155,16 @@ theorem IsPlant.edgeInOneCycle (hΓ : IsPlant Γ) : EdgeInOneCycle Γ :=
 theorem isPlant_of_isTree (h : Γ.IsTree) : IsPlant Γ :=
   ⟨h.connected, fun _ _ C _ hC => (h.isAcyclic C hC).elim⟩
 
+/-- **Plants generalize trees and cactuses** (`plant-generalizes`), p. 1. A cactus is a connected graph in
+which each edge belongs to exactly one simple cycle (footnote 2). -/
+theorem isPlant_of_isTree_or_cactus (h : Γ.IsTree ∨ Γ.Connected ∧ ∀ e ∈ Γ.edgeSet,
+    ∃! H : Γ.Subgraph, ∃ (u : W) (C : Γ.Walk u u), C.IsCycle ∧ e ∈ C.edges ∧ C.toSubgraph = H) :
+    IsPlant Γ := by
+  rcases h with h | ⟨hc, h⟩
+  · exact isPlant_of_isTree h
+  · refine isPlant_iff_edgeInOneCycle.2 ⟨hc, fun u v C D hC hD e heC heD => ?_⟩
+    exact (h e (C.edges_subset_edgeSet heC)).unique ⟨u, C, hC, heC, rfl⟩ ⟨v, D, hD, heD, rfl⟩
+
 /-! ### The edges of a cut -/
 
 /-- The edges of the cut `(X, Xᶜ)` of a simple graph. -/

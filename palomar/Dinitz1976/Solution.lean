@@ -1,6 +1,7 @@
 module
 
 public import Dinitz1976.EmptyBundle
+public import Dinitz1976.Structural.Inserted
 public import Dinitz1976.Systems
 
 /-! # The minimum cuts of a graph and its structural graph: the proofs of the statements of record

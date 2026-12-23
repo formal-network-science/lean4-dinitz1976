@@ -7,8 +7,9 @@ public import Dinitz1976.Cycle.Weights
 
 The structural graph `Γ'` has the edge of each cut of the system and the edges of the cycles inserted for
 the labeled bundles. Its proper cuts are found from the sides that they have on it: the bundles on one
-side of a cut of the system, and the part of `Γ'` behind an arc of an inserted cycle. The first are
-the ends of one edge of `Γ'`, the second of two edges of one cycle. -/
+side of a cut of the system, and the part of `Γ'` behind an arc of an inserted cycle. One edge
+of `Γ'` joins a side of the first kind to the rest, and two edges of one cycle join a side of the
+second kind to the rest. -/
 
 @[expose] public section
 

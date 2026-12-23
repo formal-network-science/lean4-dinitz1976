@@ -217,7 +217,7 @@ theorem IsParallelSystem.structuralTree_isTree (h : IsParallelSystem 𝓛) :
 theorem not_isCyclicEdge_of_isTree {W : Type u} {Δ : SimpleGraph W} (hΔ : Δ.IsTree) (e : Sym2 W) :
     ¬ IsCyclicEdge Δ e := fun ⟨_, C, hC, _⟩ => hΔ.isAcyclic C hC
 
-/-- The proper cuts of a tree are its one-edge cuts. -/
+/-- **The proper cuts of a tree are its one-edge cuts** (`tree-one-edge`), p. 3. -/
 theorem isProperCut_iff_of_isTree {W : Type u} {Δ : SimpleGraph W} (hΔ : Δ.IsTree) (c : ℝ)
     (X : Set W) : (cPlant Δ c).IsProperCut X ↔ ∃ e, cutEdgeSet Δ X = {e} := by
   rw [(isPlant_of_isTree hΔ).isProperCut_iff]

@@ -8,7 +8,10 @@ public import Mathlib.Basic.Finite.Sum
 The structural graph `Γ'` of a system `𝓛` of parallel cuts, some of whose bundles are labeled, with a
 relation `cyc` between the sides of the labeled bundles. A labeled bundle `S` is replaced by one vertex
 `x_{S,S'}` for each edge `{x_S, x_S'}` of the structural tree, that is, for each cut of `S`, given by its
-side that points away from `S`; two of these vertices are joined when `cyc` relates their sides. -/
+side that points away from `S`; two of these vertices are joined when `cyc` relates their sides.
+
+The paper constructs `Γ'` from the structural tree in two steps, through a tree `Δ'`:
+`structuralGraph_from_insertedTree` (`Dinitz1976/Structural/Inserted.lean`) is this description of `Γ'`. -/
 
 @[expose] public section
 

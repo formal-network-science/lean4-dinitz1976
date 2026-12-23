@@ -35,8 +35,9 @@ Two misprints of the translation are corrected. Property (a) of the main result 
 is printed with the complement of `Y` twice; `crossing` has the complements of `X` and of `Y`, without
 which it is false.
 
-The theorem on cycle (p. 5) and the constructions of the tree and of the structural graph, which need the
-bundles of p-cuts, are in the library only. -/
+In the library only are the theorem on cycle (p. 5) and the constructions of the tree and of the structural
+graph, which need the bundles of p-cuts, and footnotes 5 and 6 on systems of partitions of a set.
+Footnote 6 is false as printed, and is proved there in corrected form. -/
 
 @[expose] public section
 

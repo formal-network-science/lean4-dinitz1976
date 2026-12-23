@@ -194,4 +194,45 @@ theorem existsUnique_isInternal [Finite V] (G : WeightedGraph V E) {Z : Set V} (
   refine ⟨neighborsOf (pSystem G) Z, ⟨?_, hZ, rfl⟩, fun B hB => hB.2.2⟩
   exact (h.internal hZ.1.1 hZ.1.2.1 hZ.not_mem_pSystem hZ.not_transversal).1
 
+/-- **A t-cut has neighboring p-cuts on both sides** (`internal-both`), p. 4. The paper selects "the cuts
+neighboring to `R` (from both sides)" and does not say why there are any. A minimum cut transversal to
+`(Z, Zᶜ)` separates two vertices of `Z`, so that a p-cut separates them (`exists_pCut_of_isMinCut`), and
+one of its sides is contained in `Z`. -/
+theorem WeightedGraph.IsTCut.exists_neighbors [Finite V] [Finite E] {G : WeightedGraph V E}
+    (hw : G.Positive) {Z : Set V} (hZ : G.IsTCut Z) :
+    (∃ Y ∈ neighborsOf (pSystem G) Z, Y ⊆ Z) ∧ ∃ Y ∈ neighborsOf (pSystem G) Z, Y ⊆ Zᶜ := by
+  have h := isParallelSystem_pSystem G
+  have hO := h.isOrientation_sidesWithin hZ.1.1 hZ.1.2.1 hZ.not_mem_pSystem hZ.not_transversal
+  have htops := h.tops_sidesWithin hZ.1.1 hZ.1.2.1 hZ.not_mem_pSystem hZ.not_transversal
+  obtain ⟨T, hT, h₁, h₂, h₃, h₄⟩ := hZ.2
+  have key : ∀ W : Set V, (W = Z ∨ W = Zᶜ) → (W ∩ T).Nonempty → (W ∩ Tᶜ).Nonempty →
+      ∃ Y ∈ neighborsOf (pSystem G) Z, Y ⊆ W := by
+    rintro W hW ⟨x, hxW, hxT⟩ ⟨y, hyW, hyT⟩
+    obtain ⟨X, hX, hxX, hyX⟩ := exists_pCut_of_isMinCut hw hT hxT hyT
+    have hWX : ¬ Transversal W X := by
+      rcases hW with rfl | rfl
+      · exact hZ.not_transversal X hX
+      · exact fun h' => hZ.not_transversal X hX (transversal_compl_left.1 h')
+    -- A side of the p-cut is contained in `W`.
+    obtain ⟨X', hX', hXW, hne⟩ : ∃ X' ∈ pSystem G, X' ⊆ W ∧ X'.Nonempty := by
+      by_cases h' : (Wᶜ ∩ X).Nonempty
+      · refine ⟨Xᶜ, h.compl_mem X hX, fun z hz => by_contra fun hzW => ?_, y, hyX⟩
+        exact hWX ⟨⟨x, hxW, hxX⟩, ⟨y, hyW, hyX⟩, h', z, hzW, hz⟩
+      · exact ⟨X, hX, fun z hz => by_contra fun hzW => h' ⟨z, hzW, hz⟩, x, hxX⟩
+    have hmem : X' ∈ sidesWithin (pSystem G) Z := ⟨hX', by
+      rcases hW with rfl | rfl
+      · exact Or.inl hXW
+      · exact Or.inr hXW⟩
+    obtain ⟨Y, hY, hXY⟩ := hO.exists_tops h hmem
+    rw [htops] at hY
+    refine ⟨Y, hY, ?_⟩
+    -- The neighboring side is contained in `Z` or in `Zᶜ`, and meets `W`.
+    obtain ⟨z, hz⟩ := hne
+    rcases hW with rfl | rfl <;> rcases hY.1 with hYZ | hYZ
+    · exact hYZ
+    · exact absurd (hXW hz) (hYZ (hXY hz))
+    · exact absurd (hYZ (hXY hz)) (hXW hz)
+    · exact hYZ
+  exact ⟨key Z (Or.inl rfl) h₁ h₂, key Zᶜ (Or.inr rfl) h₃ h₄⟩
+
 end Dinitz1976

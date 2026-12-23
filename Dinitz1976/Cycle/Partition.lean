@@ -6,8 +6,8 @@ public import Dinitz1976.Internal
 
 The proof of the theorem on cycle considers the partitions of the vertices whose factor-graph is a
 `ĉ`-cycle. Such a partition is given here by a map `f` onto the numbers less than `k + 3`, whose fibers
-are the classes in their cyclic order. A partition of this kind with a class of two or more vertices is
-refined by a minimum cut, and the partition with the most classes consists of single vertices. -/
+are the classes in their cyclic order. A minimum cut refines a partition of this kind that has a class
+of two or more vertices, and repeating this leads to a partition into single vertices. -/
 
 @[expose] public section
 
@@ -216,7 +216,7 @@ theorem split (h : IsCyclicPartition H H.minWeight k f) (hw : H.Positive) {R : S
     (hB : f ⁻¹' {k + 1} ⊆ R) :
     ∃ g, IsCyclicPartition H H.minWeight (k + 1) g := by
   classical
-  obtain ⟨⟨h₁₂, h₂₁, q₁₂, q₂₂, -, -⟩, -⟩ := quadrangle_of_transversal hw hA hR hAR
+  obtain ⟨⟨-, h₂₁, q₁₂, -, -, -⟩, -, m₂, -, -⟩ := quadrangle_of_transversal hw hA hR hAR
   set A := f ⁻¹' {k + 2} with hAdef
   have hAn : ∀ {v}, v ∈ A ↔ f v = k + 2 := Iff.rfl
   have hBA : ∀ v, f v = k + 1 → v ∈ Aᶜ ∩ R := fun v hv => ⟨fun hv' => by
@@ -242,39 +242,46 @@ theorem split (h : IsCyclicPartition H H.minWeight k f) (hw : H.Positive) {R : S
     rw [← hAdef, ← Set.inter_union_compl A R, WeightedGraph.between_union_right dA
       (dBA.mono_right Set.inter_subset_left), (WeightedGraph.between_eq_zero_iff hw).2 eB, add_zero] at this
     exact this
-  -- `A₂` is joined, outside of `A`, only to the class after `A`.
+  -- `A` is joined only to the class before it and the class `C` after it, so that `c(A₂, A₂ᶜ) = ĉ`,
+  -- `c(A₂, A₁) = ĉ / 2` and `c(A₂, B) = 0` give `c(A₂, C) = ĉ / 2`.
   have wC : H.between (A ∩ Rᶜ) (f ⁻¹' {0}) = H.minWeight / 2 := by
-    have hC : f ⁻¹' {0} = f ⁻¹' {0} ∩ R ∪ f ⁻¹' {0} ∩ Rᶜ := (Set.inter_union_compl _ _).symm
-    have hD : Aᶜ ∩ Rᶜ = f ⁻¹' {0} ∩ Rᶜ ∪ {v | v ∈ Aᶜ ∩ Rᶜ ∧ f v ≠ 0} := by
-      ext v
-      simp only [Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_preimage, Set.mem_singleton_iff,
-        Set.mem_union, Set.mem_ofPred_eq, hAn]
-      constructor
-      · rintro ⟨h₁, h₂⟩
-        by_cases h₀ : f v = 0
-        · exact Or.inl ⟨h₀, h₂⟩
-        · exact Or.inr ⟨⟨h₁, h₂⟩, h₀⟩
-      · rintro (⟨h₁, h₂⟩ | ⟨h₁, -⟩)
-        · exact ⟨by omega, h₂⟩
-        · exact h₁
-    have e₁ : H.between (A ∩ Rᶜ) (f ⁻¹' {0} ∩ R) = 0 := by
-      rw [WeightedGraph.between_eq_zero_iff hw]
-      exact edgesBetween_eq_empty_of_subset e₂₁ subset_rfl
-        fun v hv => ⟨fun hv' => Set.disjoint_left.1 dCA hv' hv.1, hv.2⟩
-    have e₂ : H.between (A ∩ Rᶜ) {v | v ∈ Aᶜ ∩ Rᶜ ∧ f v ≠ 0} = 0 := by
+    set D : Set N := {v | f v ≠ k + 2 ∧ f v ≠ k + 1 ∧ f v ≠ 0} with hD
+    have eB' : H.between (A ∩ Rᶜ) (f ⁻¹' {k + 1}) = 0 := by
+      rw [WeightedGraph.between_comm, WeightedGraph.between_eq_zero_iff hw]
+      exact eB
+    have eD : H.between (A ∩ Rᶜ) D = 0 := by
       rw [WeightedGraph.between_eq_zero_iff hw, edgesBetween_eq_empty_iff]
-      rintro e a ha b ⟨⟨hb, hbR⟩, hb0⟩ he
+      rintro e a ha b ⟨hb, hb', hb''⟩ he
       rcases h.eq_of_ends he ha.1 hb with h' | h'
-      · exact hbR (hB h')
-      · exact hb0 h'
-    rw [hD, WeightedGraph.between_union_right, e₂, add_zero] at q₂₂
-    · rw [hC, WeightedGraph.between_union_right, e₁, zero_add, q₂₂]
-      · rw [Set.disjoint_left]
-        exact fun v hv hv' => hv'.2 hv.2
-      · exact dCA.mono Set.inter_subset_left Set.inter_subset_left
-    · rw [Set.disjoint_left]
-      exact fun v hv hv' => hv'.2 hv.1
-    · exact dCA.mono Set.inter_subset_left Set.inter_subset_left
+      · exact hb' h'
+      · exact hb'' h'
+    have hcompl : (A ∩ Rᶜ)ᶜ = (A ∩ R) ∪ (f ⁻¹' {k + 1} ∪ (f ⁻¹' {0} ∪ D)) := by
+      ext v
+      simp only [hD, Set.mem_compl_iff, Set.mem_inter_iff, Set.mem_union, hAn, Set.mem_preimage,
+        Set.mem_singleton_iff, Set.mem_ofPred_eq]
+      by_cases hv : v ∈ R <;> by_cases h₂ : f v = k + 2 <;> by_cases h₁ : f v = k + 1 <;>
+        by_cases h₀ : f v = 0 <;> simp [hv, h₀, h₁, h₂]
+    have dBCD : Disjoint (f ⁻¹' {k + 1}) (f ⁻¹' {0} ∪ D) := by
+      rw [Set.disjoint_left]
+      rintro v (hv : f v = k + 1) (hv' | ⟨-, hv', -⟩)
+      · rw [Set.mem_preimage, Set.mem_singleton_iff] at hv'
+        omega
+      · exact hv' hv
+    have dCD : Disjoint (f ⁻¹' {0}) D := by
+      rw [Set.disjoint_left]
+      exact fun v hv hv' => hv'.2.2 hv
+    have dAD : Disjoint A D := by
+      rw [Set.disjoint_left]
+      exact fun v hv hv' => hv'.1 hv
+    have dA' : Disjoint A (f ⁻¹' {k + 1} ∪ (f ⁻¹' {0} ∪ D)) := by
+      simp only [Set.disjoint_union_right]
+      exact ⟨dBA.symm, dCA, dAD⟩
+    have hc := m₂.cutWeight_eq
+    rw [WeightedGraph.cutWeight_eq_add hcompl (dA'.mono_left Set.inter_subset_left),
+      WeightedGraph.between_union_right dBCD (dBA.symm.mono_left Set.inter_subset_left),
+      WeightedGraph.between_union_right dCD (dCA.mono_left Set.inter_subset_left), eB', eD,
+      WeightedGraph.between_comm _ (A ∩ R), q₁₂] at hc
+    linarith
   have eC : H.edgesBetween (f ⁻¹' {0}) (A ∩ R) = ∅ := by
     rw [← WeightedGraph.between_eq_zero_iff hw, WeightedGraph.between_comm]
     have := h.wrap
@@ -340,9 +347,35 @@ theorem split (h : IsCyclicPartition H H.minWeight k f) (hw : H.Positive) {R : S
             (h.other i (k + 2) (by omega) (by omega) (by omega) (by omega))
             subset_rfl Set.inter_subset_left
 
+/-- **A minimum cut parts at most two classes** (p. 5). The weight between the two parts of a class that a
+minimum cut `R` parts is `ĉ / 2`, and `c(R) = ĉ`: `R` does not part three disjoint sets in this way. -/
+theorem not_parts_three (hw : H.Positive) (hpos : 0 < H.minWeight) {R A B C : Set N}
+    (hR : H.IsMinCut R) (hAB : Disjoint A B) (hAC : Disjoint A C) (hBC : Disjoint B C)
+    (wA : H.between (A ∩ R) (A ∩ Rᶜ) = H.minWeight / 2)
+    (wB : H.between (B ∩ R) (B ∩ Rᶜ) = H.minWeight / 2)
+    (wC : H.between (C ∩ R) (C ∩ Rᶜ) = H.minWeight / 2) : False := by
+  have hd : ∀ {S T : Set N}, Disjoint S T → Disjoint (S ∩ R) (T ∩ R) := fun h =>
+    h.mono Set.inter_subset_left Set.inter_subset_left
+  have hdc : ∀ S : Set N, Disjoint (S ∩ R) Rᶜ := fun S =>
+    disjoint_compl_right.mono_left Set.inter_subset_right
+  have hle : H.between ((A ∩ R) ∪ ((B ∩ R) ∪ (C ∩ R))) Rᶜ ≤ H.between R Rᶜ :=
+    WeightedGraph.between_mono hw (Set.union_subset Set.inter_subset_right
+      (Set.union_subset Set.inter_subset_right Set.inter_subset_right)) subset_rfl disjoint_compl_right
+  have hm := hR.cutWeight_eq
+  rw [WeightedGraph.cutWeight] at hm
+  rw [WeightedGraph.between_union_left (by simp [hd hAB, hd hAC]) (hdc A),
+    WeightedGraph.between_union_left (hd hBC) (hdc B), hm] at hle
+  have key : ∀ S : Set N, H.between (S ∩ R) (S ∩ Rᶜ) ≤ H.between (S ∩ R) Rᶜ := fun S =>
+    WeightedGraph.between_mono hw subset_rfl Set.inter_subset_right (hdc S)
+  have := key A
+  have := key B
+  have := key C
+  linarith
+
 /-- **A cyclic partition with a class of two or more vertices has a refinement with one more class**, when
 every p-cut separates a single vertex. The cut `R_A` of the class `A` is then a t-cut, and is transversal
-to a minimum cut `R`. If `R` parted both of the classes that neighbor `A`, its weight would exceed `ĉ`. -/
+to a minimum cut `R`. Since `R` parts at most two classes, it does not part one of the two classes that
+neighbor `A`. -/
 theorem exists_refinement [Finite N] (h : IsCyclicPartition H H.minWeight k f) (hw : H.Positive)
     (hpos : 0 < H.minWeight) (hp : ∀ P, H.IsPCut P → P.Subsingleton ∨ Pᶜ.Subsingleton) {i : ℕ}
     (hi : i < k + 3) (hcard : ¬ (f ⁻¹' {i}).Subsingleton) :
@@ -385,12 +418,12 @@ theorem exists_refinement [Finite N] (h : IsCyclicPartition H H.minWeight k f) (
   · exact h'.split hw (hA₂ ▸ hA) hR (hA₂ ▸ hAR) (hB₂ ▸ h₃)
   by_cases h₄ : f₁ ⁻¹' {0} ⊆ Rᶜ
   · exact h'.split hw (hA₂ ▸ hA) hR' (hA₂ ▸ hAR') (hB₂ ▸ h₄)
-  -- `R` parts the three classes, each into parts between which there is the weight `ĉ / 2`.
+  -- `R` would part the three classes, each into parts between which there is the weight `ĉ / 2`.
   exfalso
-  obtain ⟨⟨-, -, -, -, q, -⟩, -⟩ := quadrangle_of_transversal hw hA hR hAR
+  have q := (quadrangle_of_transversal hw hA hR hAR).1.2.2.1
   obtain ⟨⟨a₁, ha₁⟩, ⟨a₂, ha₂⟩, -, -⟩ := hAR
   have part : ∀ i, i < k + 2 → ¬ f₁ ⁻¹' {i} ⊆ R → ¬ f₁ ⁻¹' {i} ⊆ Rᶜ → H.IsMinCut (f₁ ⁻¹' {i}) →
-      H.between (f₁ ⁻¹' {i} ∩ Rᶜ) (f₁ ⁻¹' {i} ∩ R) = H.minWeight / 2 := by
+      H.between (f₁ ⁻¹' {i} ∩ R) (f₁ ⁻¹' {i} ∩ Rᶜ) = H.minWeight / 2 := by
     intro i hi hn hn' hm
     obtain ⟨x, hx, hxR⟩ := Set.not_subset.1 hn
     obtain ⟨y, hy, hyR⟩ := Set.not_subset.1 hn'
@@ -399,28 +432,13 @@ theorem exists_refinement [Finite N] (h : IsCyclicPartition H H.minWeight k f) (
       omega
     have ht : Transversal (f₁ ⁻¹' {i}) R := ⟨⟨y, hy, not_not.1 hyR⟩, ⟨x, hx, hxR⟩,
       ⟨a₁, hout a₁ ha₁.1, ha₁.2⟩, ⟨a₂, hout a₂ ha₂.1, ha₂.2⟩⟩
-    rw [WeightedGraph.between_comm]
     exact (quadrangle_of_transversal hw hm hR ht).1.2.2.1
-  have wB := part (k + 1) (by omega) h₁ h₂ hB
-  have wC := part 0 (by omega) h₃ h₄ hC
-  have hsub : ∀ S : Set N, f₁ ⁻¹' {k + 1} ∩ S ∪ f₁ ⁻¹' {0} ∩ S ⊆ (f₁ ⁻¹' {k + 2})ᶜ ∩ S := by
-    rintro S v (⟨hv, hvS⟩ | ⟨hv, hvS⟩) <;> refine ⟨fun hv' => ?_, hvS⟩ <;>
-      rw [Set.mem_preimage, Set.mem_singleton_iff] at hv hv' <;> omega
-  have hdR : ∀ S T : Set N, Disjoint (S ∩ Rᶜ) (T ∩ R) := fun S T =>
-    disjoint_compl_left.mono Set.inter_subset_right Set.inter_subset_right
-  have hdBC : ∀ S : Set N, Disjoint (f₁ ⁻¹' {k + 1} ∩ S) (f₁ ⁻¹' {0} ∩ S) := by
-    intro S
+  have hd : ∀ i j, i ≠ j → Disjoint (f₁ ⁻¹' {i}) (f₁ ⁻¹' {j}) := by
+    intro i j hij
     rw [Set.disjoint_left]
-    rintro v ⟨hv, -⟩ ⟨hv', -⟩
-    rw [Set.mem_preimage, Set.mem_singleton_iff] at hv hv'
-    omega
-  have hle := WeightedGraph.between_mono hw (hsub Rᶜ) (hsub R) (hdR _ _)
-  rw [q, WeightedGraph.between_union_left (hdBC _) (by simp [hdR])] at hle
-  have hle₁ := WeightedGraph.between_mono hw (subset_refl (f₁ ⁻¹' {k + 1} ∩ Rᶜ))
-    (Set.subset_union_left (s := f₁ ⁻¹' {k + 1} ∩ R) (t := f₁ ⁻¹' {0} ∩ R)) (by simp [hdR])
-  have hle₂ := WeightedGraph.between_mono hw (subset_refl (f₁ ⁻¹' {0} ∩ Rᶜ))
-    (Set.subset_union_right (s := f₁ ⁻¹' {k + 1} ∩ R) (t := f₁ ⁻¹' {0} ∩ R)) (by simp [hdR])
-  linarith
+    exact fun v hv hv' => hij (hv.symm.trans hv')
+  exact not_parts_three hw hpos hR (hd _ _ (by omega)) (hd _ _ (by omega)) (hd _ _ (by omega)) q
+    (part (k + 1) (by omega) h₁ h₂ hB) (part 0 (by omega) h₃ h₄ hC)
 
 /-- **The partition into single vertices.** Refining a cyclic partition as long as a class has two or more
 vertices leads to one whose classes are single vertices. -/

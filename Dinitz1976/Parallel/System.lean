@@ -472,6 +472,18 @@ theorem IsParallelSystem.disjoint_of_mem (h : IsParallelSystem 𝓛) {B : Set (S
   obtain ⟨O, hO, rfl⟩ := h.isBundle_iff.1 hB
   exact hO.disjoint_tops h hX hY hne
 
+/-- **The attributed vertices are those between any two cuts of the bundle** (`attributed-between`), p. 3.
+A vertex lies between the cuts of two disjoint sides `Y` and `Y'` when it is in neither. For a bundle with
+one cut, given by its side `Y`, the attributed vertices are those of `Yᶜ`. -/
+theorem attributed_iff_between {B : Set (Set V)} {v : V} :
+    (B.Nontrivial → (Attributed B v ↔ ∀ Y ∈ B, ∀ Y' ∈ B, Y ≠ Y' → v ∈ Yᶜ ∩ Y'ᶜ)) ∧
+      ∀ Y, B = {Y} → (Attributed B v ↔ v ∈ Yᶜ) := by
+  refine ⟨fun hB => ⟨fun h Y hY Y' hY' _ => ⟨h Y hY, h Y' hY'⟩, fun h Y hY => ?_⟩, ?_⟩
+  · obtain ⟨Y', hY', hne⟩ := hB.exists_ne Y
+    exact (h Y hY Y' hY' hne.symm).1
+  · rintro Y rfl
+    simp [Attributed]
+
 /-- **Two distinct bundles share at most one cut** (`shared-cut`), p. 3. -/
 theorem IsParallelSystem.shared_cut_unique (h : IsParallelSystem 𝓛) {B B' : Set (Set V)}
     (hB : IsBundle 𝓛 B) (hB' : IsBundle 𝓛 B') (hne : B ≠ B') {X Y : Set V}

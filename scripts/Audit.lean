@@ -41,6 +41,7 @@ import all Dinitz1976.Plants
 import all Dinitz1976.Quadrangle
 import all Dinitz1976.Solution
 import all Dinitz1976.Structural.Graph
+import all Dinitz1976.Structural.Inserted
 import all Dinitz1976.Structural.Labeling
 import all Dinitz1976.Structural.Main
 import all Dinitz1976.Structural.Plant
@@ -53,8 +54,7 @@ import all Dinitz1976.Traversal
 Run with `lake env lean scripts/Audit.lean` after `lake build`.
 
 For every result of the paper, this prints the axioms it depends on and the results from
-prior work (`External/`) that it uses, whether proved there or, in a conditional formalization,
-assumed as hypotheses of its statement. It then checks every declaration of the library and the
+prior work that it uses, of which there are none. It then checks every declaration of the library and the
 theorems that Palomar's comparator checks. The run fails if any of them depends on an axiom other
 than Lean's standard `propext`, `Classical.choice` and `Quot.sound` (a `sorry` shows up as the
 axiom `sorryAx`). Its table of results is the source of the report's dependency table.
@@ -88,6 +88,7 @@ meta def paperResults : List (String × Name) :=
   [("A minimum cut is proper (p. 1)", ``Dinitz1976.WeightedGraph.IsMinCut.isProperCut),
    ("Convention on empty sides (p. 1)", ``Dinitz1976.WeightedGraph.isMinCut_iff_extCutWeight),
    ("Plants, I and II (p. 1)", ``Dinitz1976.isPlant_iff_edgeInOneCycle),
+   ("Trees and cactuses are plants (p. 1)", ``Dinitz1976.isPlant_of_isTree_or_cactus),
    ("Proper cuts of a plant (p. 1)", ``Dinitz1976.IsPlant.isProperCut_iff),
    ("Proper cuts of a plant, one edge (p. 1)", ``Dinitz1976.IsPlant.existsUnique_cut_one),
    ("Proper cuts of a plant, two edges (p. 1)", ``Dinitz1976.IsPlant.existsUnique_cut_two),
@@ -105,6 +106,7 @@ meta def paperResults : List (String × Name) :=
    ("Cuts of a bundle (p. 3)", ``Dinitz1976.IsParallelSystem.neighboring_of_mem_branches),
    ("Bundles are canonical (p. 3)", ``Dinitz1976.IsParallelSystem.branches_eq_of_mem),
    ("Neighboring cuts are in one bundle (p. 3)", ``Dinitz1976.IsParallelSystem.exists_bundle_of_pairwise),
+   ("Attributed vertices, between any two cuts (p. 3)", ``Dinitz1976.attributed_iff_between),
    ("Attributed vertices (p. 3)", ``Dinitz1976.IsParallelSystem.existsUnique_attributed),
    ("A bundle without vertices (p. 3)", ``Dinitz1976.exists_isBundle_forall_not_attributed),
    ("Shared cut of two bundles (p. 3)", ``Dinitz1976.IsParallelSystem.shared_cut_unique),
@@ -115,10 +117,13 @@ meta def paperResults : List (String × Name) :=
    ("The structural graph of parallel cuts is a tree (p. 3)", ``Dinitz1976.IsParallelSystem.structuralTree_isTree),
    ("Constructed tree, (a) (p. 3)", ``Dinitz1976.constructedTree_isTree),
    ("Constructed tree, (b) (p. 3)", ``Dinitz1976.constructedTree_edges),
-   ("Cuts of the tree (p. 3)", ``Dinitz1976.tree_cuts),
+   ("Proper cuts of a tree (p. 3)", ``Dinitz1976.isProperCut_iff_of_isTree),
+   ("Cuts of a tree (p. 3)", ``Dinitz1976.tree_cuts),
+   ("Cuts of the constructed tree (p. 3)", ``Dinitz1976.constructedTree_cuts),
    ("The map of cuts to the tree (p. 4)", ``Dinitz1976.IsParallelSystem.psi_star),
    ("Cuts that neighbor a parallel cut (p. 4)", ``Dinitz1976.IsParallelSystem.internal),
    ("Internal t-cuts (p. 4)", ``Dinitz1976.existsUnique_isInternal),
+   ("Neighbors of a t-cut on both sides (p. 4)", ``Dinitz1976.WeightedGraph.IsTCut.exists_neighbors),
    ("Lemma on a quadrangle (p. 4)", ``Dinitz1976.quadrangle),
    ("Crossing minimum cuts (p. 4)", ``Dinitz1976.crossing),
    ("Footnote 6, corrected (p. 4)", ``Dinitz1976.IsCrossingSystem.exists_plant),
@@ -132,6 +137,8 @@ meta def paperResults : List (String × Name) :=
    ("t-cuts of G_S (p. 5)", ``Dinitz1976.shrunkGraph_isTCut_iff),
    ("Theorem on cycle (p. 5)", ``Dinitz1976.cycle_theorem),
    ("Remark on the t-cuts of G_S (p. 6)", ``Dinitz1976.cycle_remark),
+   ("The tree with inserted vertices (p. 6)", ``Dinitz1976.IsParallelSystem.insertedTree_isTree),
+   ("The structural graph from this tree (p. 6)", ``Dinitz1976.structuralGraph_from_insertedTree),
    ("The structural graph is a plant (p. 6)", ``Dinitz1976.structuralGraphOf_isPlant),
    ("The structural graph represents the minimum cuts (pp. 2, 6)", ``Dinitz1976.structuralGraphOf_represents)]
 
