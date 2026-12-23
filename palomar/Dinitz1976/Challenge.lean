@@ -30,8 +30,13 @@ on a circle and on the number of minimum cuts follow from it.
 Two cuts are *transversal* when they part the vertices into four nonempty sets, and *parallel*
 otherwise. A *p-cut* is a minimum cut that is parallel to every minimum cut.
 
-The translation prints the second condition of the theorem on crossing minimum cuts with the complement
-of `Y` twice; `crossing` has the complements of `X` and of `Y`, without which it is false. -/
+Two misprints of the translation are corrected. Property (a) of the main result is printed for vertices
+`v₁`, `v₂` of `Γ`, and is about those of `G`. The second condition of the theorem on crossing minimum cuts
+is printed with the complement of `Y` twice; `crossing` has the complements of `X` and of `Y`, without
+which it is false.
+
+The theorem on cycle (p. 5) and the constructions of the tree and of the structural graph, which need the
+bundles of p-cuts, are in the library only. -/
 
 @[expose] public section
 
@@ -115,7 +120,7 @@ def pullCut {V : Type u} {W : Type u} (φ : V → W) : Sym2 (Set W) → Sym2 (Se
   Sym2.map (φ ⁻¹' ·)
 
 /-- A plant: a connected graph in which any two distinct simple cycles have at most one vertex in
-common. -/
+common. The graph is simple, so that each cycle has three vertices or more. -/
 def IsPlant {W : Type u} (Γ : SimpleGraph W) : Prop :=
   Γ.Connected ∧ ∀ ⦃u v : W⦄ (C : Γ.Walk u u) (D : Γ.Walk v v), C.IsCycle → D.IsCycle →
     C.toSubgraph ≠ D.toSubgraph → (C.toSubgraph.verts ∩ D.toSubgraph.verts).Subsingleton
@@ -189,7 +194,8 @@ theorem number_weightedCycle {n : ℕ} (hn : 0 < n) {w : ℝ} (hw : 0 < w) :
 /-- **The graphs that attain the bound** (footnote 3). They are the graphs that become a cycle whose
 edges have the same weight `w` when each set of parallel edges is merged into one edge: the vertices are
 numbered by `ZMod n` so that the edges between two vertices have the total weight `w` when the vertices
-are consecutive, and there is none otherwise. -/
+are consecutive, and there is none otherwise. A single vertex, and two vertices joined by edges, count as
+cycles. -/
 theorem number_eq_iff (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Positive) :
     G.minCuts.ncard = Nat.card V * (Nat.card V - 1) / 2 ↔
       ∃ (x : ZMod (Nat.card V) ≃ V) (w : ℝ), 0 < w ∧ ∀ i j, i ≠ j →
@@ -227,6 +233,13 @@ omit [Finite V] in
 /-- **Theorem on crossing minimum cuts** (p. 4). -/
 theorem crossing (G : WeightedGraph V E) (hw : G.Positive) {X Y : Set V} (hX : G.IsMinCut X)
     (hY : G.IsMinCut Y) (h₁ : (X ∩ Y).Nonempty) (h₂ : (Xᶜ ∩ Yᶜ).Nonempty) : G.IsMinCut (X ∩ Y) := by
+  sorry
+
+/-- **Proposition on the classes of the p-cuts** (p. 4). Two vertices that no p-cut separates are separated
+by no minimum cut: the classes into which the p-cuts part the vertices are those of all the minimum
+cuts. -/
+theorem classes (G : WeightedGraph V E) (hw : G.Positive) (v₁ v₂ : V) :
+    (∀ X, G.IsPCut X → (v₁ ∈ X ↔ v₂ ∈ X)) ↔ ∀ X, G.IsMinCut X → (v₁ ∈ X ↔ v₂ ∈ X) := by
   sorry
 
 end Dinitz1976Challenge

@@ -97,7 +97,7 @@ def pullCut {V : Type u} {W : Type u} (φ : V → W) : Sym2 (Set W) → Sym2 (Se
   Sym2.map (φ ⁻¹' ·)
 
 /-- A plant: a connected graph in which any two distinct simple cycles have at most one vertex in
-common. -/
+common. The graph is simple, so that each cycle has three vertices or more. -/
 def IsPlant {W : Type u} (Γ : SimpleGraph W) : Prop :=
   Γ.Connected ∧ ∀ ⦃u v : W⦄ (C : Γ.Walk u u) (D : Γ.Walk v v), C.IsCycle → D.IsCycle →
     C.toSubgraph ≠ D.toSubgraph → (C.toSubgraph.verts ∩ D.toSubgraph.verts).Subsingleton

@@ -1,7 +1,7 @@
 module
 
+public import Dinitz1976.EmptyBundle
 public import Dinitz1976.Systems
-public import Dinitz1976.Parallel.Construction
 
 /-! # The minimum cuts of a graph and its structural graph: the proofs of the statements of record
 
@@ -59,7 +59,8 @@ theorem number_weightedCycle {n : ℕ} (hn : 0 < n) {w : ℝ} (hw : 0 < w) :
 /-- **The graphs that attain the bound** (footnote 3). They are the graphs that become a cycle whose
 edges have the same weight `w` when each set of parallel edges is merged into one edge: the vertices are
 numbered by `ZMod n` so that the edges between two vertices have the total weight `w` when the vertices
-are consecutive, and there is none otherwise. -/
+are consecutive, and there is none otherwise. A single vertex, and two vertices joined by edges, count as
+cycles. -/
 theorem number_eq_iff (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Positive) :
     G.minCuts.ncard = Nat.card V * (Nat.card V - 1) / 2 ↔
       ∃ (x : ZMod (Nat.card V) ≃ V) (w : ℝ), 0 < w ∧ ∀ i j, i ≠ j →
@@ -67,6 +68,8 @@ theorem number_eq_iff (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Positiv
         (¬ (j = i + 1 ∨ i = j + 1) → G.between {x i} {x j} = 0) := by
   exact Dinitz1976.number_eq_iff G hG hw
 
+set_option linter.unusedVariables false in
+set_option linter.unusedSectionVars false in
 /-- **Proposition on the structure of the system of p-cuts** (p. 2). There are a tree `Δ`, all of whose
 edges have the weight `ĉ`, and a map `ψ` from the vertices of `G` to those of `Δ` such that
 
@@ -98,5 +101,12 @@ omit [Finite V] in
 theorem crossing (G : WeightedGraph V E) (hw : G.Positive) {X Y : Set V} (hX : G.IsMinCut X)
     (hY : G.IsMinCut Y) (h₁ : (X ∩ Y).Nonempty) (h₂ : (Xᶜ ∩ Yᶜ).Nonempty) : G.IsMinCut (X ∩ Y) := by
   exact Dinitz1976.crossing hw hX hY h₁ h₂
+
+/-- **Proposition on the classes of the p-cuts** (p. 4). Two vertices that no p-cut separates are separated
+by no minimum cut: the classes into which the p-cuts part the vertices are those of all the minimum
+cuts. -/
+theorem classes (G : WeightedGraph V E) (hw : G.Positive) (v₁ v₂ : V) :
+    (∀ X, G.IsPCut X → (v₁ ∈ X ↔ v₂ ∈ X)) ↔ ∀ X, G.IsMinCut X → (v₁ ∈ X ↔ v₂ ∈ X) := by
+  exact forall_isPCut_iff hw v₁ v₂
 
 end Dinitz1976Challenge

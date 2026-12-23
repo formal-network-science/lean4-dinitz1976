@@ -10,7 +10,8 @@
     "Dinitz1976Challenge.number_eq_iff",
     "Dinitz1976Challenge.pcuts_structure",
     "Dinitz1976Challenge.quadrangle",
-    "Dinitz1976Challenge.crossing"
+    "Dinitz1976Challenge.crossing",
+    "Dinitz1976Challenge.classes"
   ],
   "definition_names": [],
   "permitted_axioms": [
