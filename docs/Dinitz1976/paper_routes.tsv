@@ -92,3 +92,13 @@ inserted-tree	claim	0
 gamma-construction	claim	0
 gamma	claim	0
 structural-main	claim	0
+# Section 7, which the translation omits: the labels name the claims of the Russian original, pp. 303-306.
+# "K5 and K3,3 contain cycles that meet in more than one vertex. Hence a plant cannot contain parts
+# homeomorphic to K5 or K3,3, that is, by the Pontryagin-Kuratowski theorem, a plant is a planar graph."
+no-kuratowski	claim	1
+planar	claim	1	no-kuratowski
+fn4	footnote	0
+regular-attach	claim	1
+# The induction on the number of bad cycles starts from a plane representation of the plant, and moves
+# the components of the part inside a bad cycle, each attached at one vertex of the cycle.
+regular	claim	1	planar,regular-attach
