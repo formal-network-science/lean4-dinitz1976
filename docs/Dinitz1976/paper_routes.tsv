@@ -90,8 +90,31 @@ cycle-remark	remark	0
 # Section 5
 inserted-tree	claim	0
 gamma-construction	claim	0
-gamma	claim	0
-structural-main	claim	0
+gamma-prime	claim	0
+structural-main-prime	claim	0
+# The end of Section 5, from the contraction of Γ' into Γ, is in the original only (pp. 301-302).
+contract-acyclic	claim	0
+# "One can show": no argument.
+contract-plant	claim	0
+# "Therefore Γ is a c-plant": the contracted edges lie on no cycle, and contracting such edges keeps the
+# plant Γ' a plant.
+gamma	claim	1	contract-acyclic,contract-plant,gamma-prime
+fictitious	claim	0
+# "Since ψ(V) ⊆ V(Δ) \ V_ц, the composition φ = φ'∘ψ is defined": the centres of the labeled stars
+# are fictitious.
+phi-prime	claim	1	fictitious
+gamma-acyclic-edges	claim	0
+# Section 6, in the original only (pp. 302-303)
+plant-pcuts	claim	0
+# "Indeed, ...": the cut given by u' and u'' is a two-edge cut, which is minimum since every proper cut
+# of Γ is.
+plant-tcut	claim	1	plant-cuts-two,plant-min
+# "Both properties of the map φ ... follow easily from all of the above": no claim is named.
+main-proof	claim	0
+# "Note that the map φ preserves the mutual parallelism (transversality) of m-cuts. Therefore ...": the
+# preservation is noted without an argument; the rest is the main result, with the minimum cuts of
+# Γ, its proper cuts.
+phi-pt	claim	1	main-proof,gamma,plant-min
 # Section 7, which the translation omits: the labels name the claims of the Russian original, pp. 303-306.
 # "K5 and K3,3 contain cycles that meet in more than one vertex. Hence a plant cannot contain parts
 # homeomorphic to K5 or K3,3, that is, by the Pontryagin-Kuratowski theorem, a plant is a planar graph."

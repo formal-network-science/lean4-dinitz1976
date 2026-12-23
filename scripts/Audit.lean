@@ -28,6 +28,7 @@ import all Dinitz1976.Circumference
 import all Dinitz1976.Circumference.Attach
 import all Dinitz1976.Circumference.Planar
 import all Dinitz1976.Circumference.Regular
+import all Dinitz1976.Contraction
 import all Dinitz1976.Cuts
 import all Dinitz1976.Cycle.Partition
 import all Dinitz1976.Cycle.Shrink
@@ -41,13 +42,16 @@ import all Dinitz1976.Number
 import all Dinitz1976.Parallel.Construction
 import all Dinitz1976.Parallel.System
 import all Dinitz1976.Parallel.Tree
+import all Dinitz1976.PlantPCuts
 import all Dinitz1976.Plants
 import all Dinitz1976.Quadrangle
 import all Dinitz1976.Solution
+import all Dinitz1976.Structural.Gamma
 import all Dinitz1976.Structural.Graph
 import all Dinitz1976.Structural.Inserted
 import all Dinitz1976.Structural.Labeling
 import all Dinitz1976.Structural.Main
+import all Dinitz1976.Structural.PCuts
 import all Dinitz1976.Structural.Plant
 import all Dinitz1976.Systems
 import all Dinitz1976.Traversal
@@ -101,6 +105,7 @@ meta def paperResults : List (String × Name) :=
    ("Minimum cuts of a plant (p. 1)", ``Dinitz1976.IsPlant.minCuts_eq),
    ("Main result (p. 2)", ``Dinitz1976.main_result),
    ("Almost one-to-one (p. 2)", ``Dinitz1976.main_result_almost_injective),
+   ("Almost one-to-one, for the contracted structural graph (p. 291)", ``Dinitz1976.gammaOf_almost_injective),
    ("Circumference disposition (p. 2)", ``Dinitz1976.circumference),
    ("Number of minimum cuts, bound (p. 2)", ``Dinitz1976.number_le),
    ("Number of minimum cuts, cycle (p. 2)", ``Dinitz1976.number_weightedCycle),
@@ -147,8 +152,18 @@ meta def paperResults : List (String × Name) :=
    ("Remark on the t-cuts of G_S (p. 6)", ``Dinitz1976.cycle_remark),
    ("The tree with inserted vertices (p. 6)", ``Dinitz1976.IsParallelSystem.insertedTree_isTree),
    ("The structural graph from this tree (p. 6)", ``Dinitz1976.structuralGraph_from_insertedTree),
-   ("The structural graph is a plant (p. 6)", ``Dinitz1976.structuralGraphOf_isPlant),
-   ("The structural graph represents the minimum cuts (pp. 2, 6)", ``Dinitz1976.structuralGraphOf_represents),
+   ("The structural graph Γ' is a plant (p. 6)", ``Dinitz1976.structuralGraphOf_isPlant),
+   ("The structural graph Γ' represents the minimum cuts (pp. 2, 6)", ``Dinitz1976.structuralGraphOf_represents),
+   ("The contracted edges lie on no cycle (p. 301)", ``Dinitz1976.contractedEdges_not_isCyclicEdge),
+   ("Contracting edges on no cycle keeps a plant (p. 301)", ``Dinitz1976.isPlant_contract),
+   ("The structural graph Γ is a plant (p. 301)", ``Dinitz1976.gammaOf_isPlant),
+   ("The centres of the labeled stars are fictitious (p. 301)", ``Dinitz1976.psi_preimage_eq_empty),
+   ("The map φ' (p. 302)", ``Dinitz1976.phiPrime_bijective),
+   ("The edges of Γ on no cycle are edges of Δ (p. 302)", ``Dinitz1976.gammaOf_acyclic_edges),
+   ("p-cuts of a plant (p. 303)", ``Dinitz1976.IsPlant.isPCut_iff),
+   ("Two non-adjacent edges of a cycle give a t-cut (p. 303)", ``Dinitz1976.IsPlant.isTCut_of_not_adj),
+   ("Proof of the main result (p. 303)", ``Dinitz1976.gammaOf_represents),
+   ("φ* on the p-cuts and the t-cuts (p. 303)", ``Dinitz1976.gammaOf_pCuts_tCuts),
    ("A plant has no part homeomorphic to K5 or K3,3 (p. 304)", ``Dinitz1976.IsPlant.isEmpty_subdivision),
    ("A plant is planar (p. 304)", ``Dinitz1976.IsPlant.nonempty_planeDrawing),
    ("Footnote 4 (p. 304)", ``Dinitz1976.IsPlant.nonempty_planeDrawing_of_construction),

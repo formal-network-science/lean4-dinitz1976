@@ -30,6 +30,13 @@ pcuts-constructed-cuts	+two-bundles	The two bundles of a p-cut are two vertices 
 # Section 4
 cycle	+gs-weight	The paper writes `ĉ` for the least weight of a cut of `G_S` and for that of `G`, and does not say that they are equal.
 cycle	+internal-both	The paper says on p. 4 that the p-cuts that neighbor a t-cut form a bundle, and not why there are any. The proof here needs that this bundle has a cut.
+# Section 5, end
+phi-prime	+attributed	The map ψ brings a vertex to the bundle to which it is attributed; that there is exactly one is a claim of p. 3 that the original does not repeat.
+# Section 6
+phi-pt	+attributed	The map φ = φ'∘ψ brings a vertex through the bundle to which it is attributed, as in the map φ'.
+phi-pt	+fictitious	The map φ = φ'∘ψ is defined because the centres of the labeled stars are fictitious (p. 302).
+phi-pt	+plant-cuts-one	When `G` has fewer than two vertices it has no minimum cut, and `ĉ = 0`, so that the proper cuts of `Γ` are not its minimum cuts. The original leaves this case aside. `Γ` then has no cut with two nonempty sides: a plant with two vertices has a one-edge or a two-edge proper cut, whose image would be a minimum cut of `G`.
+phi-pt	+plant-cuts-two	See the previous row.
 # Section 7
 planar	-no-kuratowski	The case of the Pontryagin-Kuratowski theorem for plants is proved by the direct construction of footnote 4, which does not need the absence of parts homeomorphic to K5 or K3,3.
 planar	+plant-equiv	The cited theorem is stated for cactus graphs, in which every edge lies on at most one simple cycle: property II of a plant.
