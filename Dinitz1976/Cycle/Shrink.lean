@@ -269,6 +269,19 @@ theorem shrunkGraph_isPCut_iff (hB : IsBundle (pSystem G) B) (hne : B.Nonempty)
     · exact isPCut_singleton_shrunkGraph hB x hx
     · exact isPCut_compl_iff.2 (isPCut_singleton_shrunkGraph hB x hx)
 
+omit [Finite V] in
+/-- A cut that is parallel to those of the system, and not one of them, parts no side of only one bundle:
+that of the cuts that neighbor it. -/
+theorem IsParallelSystem.eq_neighborsOf {𝓛 : Set (Set V)} (h : IsParallelSystem 𝓛) {Z : Set V}
+    (hZ : Z.Nonempty) (hZc : Zᶜ.Nonempty) (hmem : Z ∉ 𝓛) (hpar : ∀ X ∈ 𝓛, ¬ Transversal Z X)
+    (hB : IsBundle 𝓛 B) (hs : Saturated B Z) : B = neighborsOf 𝓛 Z := by
+  obtain ⟨O, hO, rfl⟩ := h.isBundle_iff.1 hB
+  rw [← h.tops_sidesWithin hZ hZc hmem hpar,
+    hO.eq_of_subset (h.isOrientation_sidesWithin hZ hZc hmem hpar)]
+  intro X hX
+  obtain ⟨Y, hY, hXY⟩ := hO.exists_tops h hX
+  exact ⟨hO.subset hX, (hs Y hY).imp hXY.trans hXY.trans⟩
+
 /-- A t-cut is internal for the bundle none of whose sides it parts. -/
 theorem isInternal_iff_saturated (hB : IsBundle (pSystem G) B) {Z : Set V} :
     G.IsInternal B Z ↔ G.IsTCut Z ∧ Saturated B Z := by
@@ -277,14 +290,7 @@ theorem isInternal_iff_saturated (hB : IsBundle (pSystem G) B) {Z : Set V} :
   · rintro ⟨hZ, rfl⟩
     exact ⟨hZ, fun Y hY => hY.1⟩
   · rintro ⟨hZ, hs⟩
-    refine ⟨hZ, ?_⟩
-    obtain ⟨O, hO, rfl⟩ := h.isBundle_iff.1 hB
-    have hOZ := h.isOrientation_sidesWithin hZ.1.1 hZ.1.2.1 hZ.not_mem_pSystem hZ.not_transversal
-    rw [← h.tops_sidesWithin hZ.1.1 hZ.1.2.1 hZ.not_mem_pSystem hZ.not_transversal,
-      hO.eq_of_subset hOZ]
-    intro X hX
-    obtain ⟨Y, hY, hXY⟩ := hO.exists_tops h hX
-    exact ⟨hO.subset hX, (hs Y hY).imp hXY.trans hXY.trans⟩
+    exact ⟨hZ, h.eq_neighborsOf hZ.1.1 hZ.1.2.1 hZ.not_mem_pSystem hZ.not_transversal hB hs⟩
 
 /-- **The images of the internal t-cuts of the bundle are the t-cuts of `G_S`** (`gs-tcuts`), p. 5. -/
 theorem shrunkGraph_isTCut_iff (hB : IsBundle (pSystem G) B) (hne : B.Nonempty) :
