@@ -39,6 +39,24 @@
    "configFile": "lakefile.toml"
   },
   {
+   "type": "path",
+   "scope": "",
+   "name": "PlaneGraphs",
+   "manifestFile": "lake-manifest.json",
+   "inherited": false,
+   "dir": "../../../../lean4-plane-graphs",
+   "configFile": "lakefile.toml"
+  },
+  {
+   "type": "path",
+   "scope": "",
+   "name": "ContinuumTheory",
+   "manifestFile": "lake-manifest.json",
+   "inherited": true,
+   "dir": "../../../../lean4-plane-graphs/../lean4-continuum-theory",
+   "configFile": "lakefile.toml"
+  },
+  {
    "url": "https://github.com/leanprover-community/plausible",
    "type": "git",
    "subDir": null,

@@ -21,6 +21,11 @@ name = "NetSciGraphTheory"
 git = "https://github.com/formal-network-science/lean4-netsci-graph-theory"
 rev = "9398f76f922dfb7d16849725dc5824c87f5badb1"
 
+# Plane drawings of graphs, for the proof of the theorem on circumference disposition.
+[[require]]
+name = "PlaneGraphs"
+path = "../../../../lean4-plane-graphs"
+
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
