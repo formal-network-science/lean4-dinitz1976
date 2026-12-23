@@ -4,7 +4,7 @@ public import Dinitz1976.Cuts
 
 /-! # Section 1: plants and their proper cuts
 
-Properties I and II of p. 1, the proper cuts of a plant, and the minimum cuts of a `c`-plant. -/
+Properties I and II of a plant (p. 290), its proper cuts, and the minimum cuts of a `c`-plant (p. 291). -/
 
 @[expose] public section
 
@@ -52,7 +52,7 @@ theorem exists_cycle_of_not_isBridge {H : SimpleGraph W} (hle : H ≤ Γ) {e : S
   · rw [SimpleGraph.Walk.edges_mapLe_eq_edges] at hf
     exact K.edges_subset_edgeSet hf
 
-/-- **Properties I and II are equivalent** (`plant-equiv`), p. 1. -/
+/-- **Properties I and II are equivalent** (`plant-equiv`), p. 290. -/
 theorem isPlant_iff_edgeInOneCycle : IsPlant Γ ↔ Γ.Connected ∧ EdgeInOneCycle Γ := by
   classical
   refine and_congr_right fun _ => ⟨fun h u v C D hC hD e heC heD => ?_, fun h u v C D hC hD hne => ?_⟩
@@ -155,8 +155,9 @@ theorem IsPlant.edgeInOneCycle (hΓ : IsPlant Γ) : EdgeInOneCycle Γ :=
 theorem isPlant_of_isTree (h : Γ.IsTree) : IsPlant Γ :=
   ⟨h.connected, fun _ _ C _ hC => (h.isAcyclic C hC).elim⟩
 
-/-- **Plants generalize trees and cactuses** (`plant-generalizes`), p. 1. A cactus is a connected graph in
-which each edge belongs to exactly one simple cycle (footnote 2). -/
+/-- **Plants generalize trees and cactuses** (`plant-generalizes`), p. 290. The original does not define a
+cactus; the definition used here, a connected graph in which each edge belongs to exactly one simple cycle,
+is the translation's footnote 2. -/
 theorem isPlant_of_isTree_or_cactus (h : Γ.IsTree ∨ Γ.Connected ∧ ∀ e ∈ Γ.edgeSet,
     ∃! H : Γ.Subgraph, ∃ (u : W) (C : Γ.Walk u u), C.IsCycle ∧ e ∈ C.edges ∧ C.toSubgraph = H) :
     IsPlant Γ := by
@@ -369,7 +370,7 @@ theorem exists_cycle_of_isProperCut (hΓ : Γ.Connected) {c : ℝ} (hX : (cPlant
   have hfg := (honly f hf ⟨K.edges_subset_edgeSet hf, hfX⟩).resolve_left hfe
   exact ⟨u, K, hK, heK, hfg ▸ hf, honly⟩
 
-/-- **The proper cuts of a plant** (`plant-cuts`), p. 1. They are the one-edge cuts, whose edge is not
+/-- **The proper cuts of a plant** (`plant-cuts`), p. 291. They are the one-edge cuts, whose edge is not
 cyclic, and the two-edge cuts, whose two edges are in one simple cycle. -/
 theorem IsPlant.isProperCut_iff (hΓ : IsPlant Γ) (c : ℝ) (X : Set W) :
     (cPlant Γ c).IsProperCut X ↔
@@ -412,7 +413,7 @@ theorem sym2_eq_of_cutEdgeSet_eq (hΓ : Γ.Connected) (h : cutEdgeSet Γ X = cut
   · rfl
   · rw [compl_compl, Sym2.eq_swap]
 
-/-- **Each non-cyclic edge of a plant is the edge of one proper cut** (`plant-cuts-one`), p. 1. -/
+/-- **Each non-cyclic edge of a plant is the edge of one proper cut** (`plant-cuts-one`), p. 291. -/
 theorem IsPlant.existsUnique_cut_one (hΓ : IsPlant Γ) (c : ℝ) {e : Sym2 W}
     (he : e ∈ Γ.edgeSet) (hc : ¬ IsCyclicEdge Γ e) :
     ∃! R, R ∈ (cPlant Γ c).properCuts ∧ ∃ X, R = s(X, Xᶜ) ∧ cutEdgeSet Γ X = {e} := by
@@ -422,7 +423,7 @@ theorem IsPlant.existsUnique_cut_one (hΓ : IsPlant Γ) (c : ℝ) {e : Sym2 W}
   exact sym2_eq_of_cutEdgeSet_eq hΓ.1 (hY.trans hX.symm)
 
 /-- **Each pair of edges of a simple cycle of a plant is the set of edges of one proper cut**
-(`plant-cuts-two`), p. 1. -/
+(`plant-cuts-two`), p. 291. -/
 theorem IsPlant.existsUnique_cut_two (hΓ : IsPlant Γ) (c : ℝ) {u : W} {C : Γ.Walk u u}
     (hC : C.IsCycle) {e f : Sym2 W} (he : e ∈ C.edges) (hf : f ∈ C.edges) (hef : e ≠ f) :
     ∃! R, R ∈ (cPlant Γ c).properCuts ∧ ∃ X, R = s(X, Xᶜ) ∧ cutEdgeSet Γ X = {e, f} := by
@@ -498,7 +499,7 @@ theorem IsPlant.cutWeight_eq (hΓ : IsPlant Γ) (hc : 0 < c) (hX : (cPlant Γ c)
   hΓ.cutWeight_of_isProperCut
     (hX.isProperCut ((cPlant_connected c).2 hΓ.1) (cPlant_positive hc))
 
-/-- **The least weight of a cut of a `c`-plant is `c`** (`plant-min-weight`), p. 1. -/
+/-- **The least weight of a cut of a `c`-plant is `c`** (`plant-min-weight`), p. 291. -/
 theorem IsPlant.minWeight_eq [Nontrivial W] (hΓ : IsPlant Γ) (hc : 0 < c) :
     (cPlant Γ c).minWeight = c := by
   obtain ⟨X, hX⟩ := (cPlant Γ c).exists_isMinCut
@@ -516,7 +517,7 @@ theorem IsPlant.isMinCut_iff (hΓ : IsPlant Γ) (hc : 0 < c) :
   exact WeightedGraph.isMinCut_iff.2
     ⟨hX, hXc, (hΓ.cutWeight_of_isProperCut h).trans (hΓ.minWeight_eq hc).symm⟩
 
-/-- **The minimum cuts of a `c`-plant** (`plant-min`), p. 1: they are its proper cuts. -/
+/-- **The minimum cuts of a `c`-plant** (`plant-min`), p. 291: they are its proper cuts. -/
 theorem IsPlant.minCuts_eq (hΓ : IsPlant Γ) (hc : 0 < c) :
     (cPlant Γ c).minCuts = (cPlant Γ c).properCuts := by
   simp only [WeightedGraph.minCuts, WeightedGraph.properCuts, hΓ.isMinCut_iff hc]

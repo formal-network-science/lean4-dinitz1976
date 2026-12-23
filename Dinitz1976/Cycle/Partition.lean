@@ -347,7 +347,7 @@ theorem split (h : IsCyclicPartition H H.minWeight k f) (hw : H.Positive) {R : S
             (h.other i (k + 2) (by omega) (by omega) (by omega) (by omega))
             subset_rfl Set.inter_subset_left
 
-/-- **A minimum cut parts at most two classes** (p. 5). The weight between the two parts of a class that a
+/-- **A minimum cut parts at most two classes** (p. 300). The weight between the two parts of a class that a
 minimum cut `R` parts is `ĉ / 2`, and `c(R) = ĉ`: `R` does not part three disjoint sets in this way. -/
 theorem not_parts_three (hw : H.Positive) (hpos : 0 < H.minWeight) {R A B C : Set N}
     (hR : H.IsMinCut R) (hAB : Disjoint A B) (hAC : Disjoint A C) (hBC : Disjoint B C)

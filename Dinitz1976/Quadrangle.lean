@@ -13,7 +13,7 @@ universe u v
 
 variable {V : Type u} {E : Type v} {G : WeightedGraph V E}
 
-/-- **Lemma on a quadrangle** (`quadrangle`), p. 4. Two transversal minimum cuts
+/-- **Lemma on a quadrangle** (`quadrangle`), pp. 296-297. Two transversal minimum cuts
 `(A₁ ∪ A₂, A₃ ∪ A₄)` and `(A₁ ∪ A₄, A₂ ∪ A₃)` part the vertices into four nonempty sets. The opposite
 ones are joined by no weight, the consecutive ones by `ĉ / 2`, and each is a side of a minimum cut. -/
 theorem quadrangle [Finite E] (hw : G.Positive) {A₁ A₂ A₃ A₄ : Set V}
@@ -122,8 +122,11 @@ theorem quadrangle [Finite E] (hw : G.Positive) {A₁ A₂ A₃ A₄ : Set V}
   exact ⟨⟨o₁₃, o₂₄, by linarith, by linarith, by linarith, by linarith⟩, min_of h₁ n₁ c₁,
     min_of h₂ n₂ c₂, min_of h₃ n₃ c₃, min_of h₄ n₄ c₄⟩
 
-/-- **Theorem on crossing minimum cuts** (`crossing`), p. 4. The translation prints the second condition with
-the complement of `Y` twice, for `Xᶜ ∩ Yᶜ`. -/
+/-- **Theorem on crossing minimum cuts** (`crossing`), p. 297, in its closest correct form. The original
+prints it with the one condition that `X ∩ Y` is nonempty, and concludes that `(X ∪ Y, Xᶜ ∪ Yᶜ)` is a
+minimum cut, a pair of sets that is a partition only when `X = Y`. As printed it is false
+(`crossing_false`). Here the condition that `Xᶜ ∩ Yᶜ` is nonempty is added, and the conclusion is for
+`(X ∩ Y, Xᶜ ∪ Yᶜ)`, as the proof of the proposition on the classes (p. 298) applies the theorem. -/
 theorem crossing [Finite E] (hw : G.Positive) {X Y : Set V} (hX : G.IsMinCut X) (hY : G.IsMinCut Y)
     (h₁ : (X ∩ Y).Nonempty) (h₂ : (Xᶜ ∩ Yᶜ).Nonempty) : G.IsMinCut (X ∩ Y) := by
   rcases (X ∩ Yᶜ).eq_empty_or_nonempty with h₃ | h₃
@@ -266,7 +269,7 @@ theorem isCutClass_iff (L : Set (Set V)) (C : Set V) :
   · rintro ⟨v, rfl⟩
     exact ⟨⟨v, fun _ _ => Iff.rfl⟩, hclass v, fun D hD hle => hsub v D hD (hle fun _ _ => Iff.rfl)⟩
 
-/-- **The `L`-classes partition the vertices** (`classes-partition`), p. 4. -/
+/-- **The `L`-classes partition the vertices** (`classes-partition`), p. 298. -/
 theorem isPartition_cutClass (L : Set (Set V)) : Setoid.IsPartition {C | IsCutClass L C} := by
   let r : Setoid V :=
     { r := fun v w => ∀ X ∈ L, v ∈ X ↔ w ∈ X
@@ -320,7 +323,7 @@ theorem forall_isPCut_iff [Finite V] [Finite E] (hw : G.Positive) (v₁ v₂ : V
   · obtain ⟨X, hX, hwX, hvX⟩ := exists_pCut_of_isMinCut hw hZ (hcon.1 hv) hv
     exact hvX ((h X hX).2 hwX)
 
-/-- **The p-cuts and the minimum cuts have the same classes** (`classes`), p. 4. -/
+/-- **The p-cuts and the minimum cuts have the same classes** (`classes`), p. 298. -/
 theorem isCutClass_pCut_iff [Finite V] [Finite E] (hw : G.Positive) (C : Set V) :
     IsCutClass (pSystem G) C ↔ IsCutClass {X | G.IsMinCut X} C := by
   rw [isCutClass_iff, isCutClass_iff]

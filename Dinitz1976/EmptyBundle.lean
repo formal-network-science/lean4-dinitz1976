@@ -35,7 +35,7 @@ theorem isPCut_singleton_weightedCycle (hn : 2 ≤ n) {w : ℝ} (hw : 0 < w) (v 
   exact_mod_cast ((Set.ncard_le_ncard hsub (Set.toFinite _)).trans (ncard_pair_le v (v - 1))).trans
     (two_le_ncard_crosses hY hYc)
 
-/-- **The set of the vertices attributed to a bundle can be empty** (`empty-bundle`), p. 3: it is, for a
+/-- **The set of the vertices attributed to a bundle can be empty** (`empty-bundle`), p. 294: it is, for a
 bundle of the p-cuts of a cycle with three vertices or more. -/
 theorem exists_isBundle_forall_not_attributed (hn : 3 ≤ n) {w : ℝ} (hw : 0 < w) :
     ∃ B, IsBundle (pSystem (weightedCycle n w)) B ∧ ∀ v, ¬ Attributed B v := by

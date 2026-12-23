@@ -5,7 +5,7 @@ public import Dinitz1976.Structural.Main
 /-! # Section 6: the p-cuts and the t-cuts of the structural graph
 
 The map `φ` of the main result brings the p-cuts of the structural graph `Γ` onto those of `G`, and its
-t-cuts onto those of `G` (p. 303 of the Russian original, whose Section 6 the translation lacks). -/
+t-cuts onto those of `G` (p. 303). -/
 
 @[expose] public section
 

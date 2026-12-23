@@ -4,14 +4,14 @@
 #
 # Section 1
 plant-min	+plant-min-weight	The paper states the two properties of a plant together, (a) that the least weight of a cut is `ĉ` and (b) that the minimum cuts are the proper cuts; the second is about the cuts of the weight that the first finds.
-fn3	+number-attained	The footnote gives no proof. That these graphs attain the bound is the statement on the cycle, for the graph in which parallel edges are merged.
-fn3	+quadrangle	The footnote gives no proof. When every pair of gaps between the vertices on the circle gives a minimum cut, the lemma on a quadrangle gives the weights between the vertices when there are four or more.
+fn1	+number-attained	The footnote gives no proof. That these graphs attain the bound is the statement on the cycle, for the graph in which parallel edges are merged.
+fn1	+quadrangle	The footnote gives no proof. When every pair of gaps between the vertices on the circle gives a minimum cut, the lemma on a quadrangle gives the weights between the vertices when there are four or more.
 # Section 2
 pcuts	-pcuts-tree-cuts	The paper says in this proof that the proper cuts of the tree are its minimum cuts and its p-cuts, which explains the words "(=minimal, =one-edge)" of (b). The correspondence `ψ*` needs only that the proper cuts are the one-edge cuts, and has it from `tree-one-edge`; the rest is the claim `pcuts-constructed-cuts`.
 pcuts	+attributed	The map `ψ` of the proposition brings a vertex to the bundle to which it is attributed; that there is exactly one is a claim of p. 3 that the proof does not repeat.
 pcuts	+shared-cut	The edges of the constructed tree are the p-cuts, which part (b) of the second proposition says and the paper does not repeat.
 pcuts	+two-bundles	The edges of the constructed tree are the p-cuts, which part (b) of the second proposition says and the paper does not repeat.
-fn5	+attributed	The map of the footnote brings an element to the bundle to which it is attributed, as that of the proposition does.
+fn2	+attributed	The map of the footnote brings an element to the bundle to which it is attributed, as that of the proposition does.
 pcuts-construction-a	+shared-cut	The weight of an edge of the tree is that of the p-cut that its two bundles share, and part (b) says which cut this is.
 pcuts-construction-a	+two-bundles	The weight of an edge of the tree is that of the p-cut that its two bundles share, and part (b) says which cut this is.
 pcuts-tree-cuts	+plant-cuts	A tree is a plant without simple cycles: the paper repeats for it the argument on the proper cuts of a plant.

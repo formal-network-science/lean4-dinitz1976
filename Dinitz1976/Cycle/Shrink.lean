@@ -185,7 +185,10 @@ theorem shrunkGraph_isMinCut_iff (hB : IsBundle (pSystem G) B) (hne : B.Nonempty
   rw [shrunkGraph_cutWeight, shrunkGraph_cutWeight] at h₁
   exact h₁.trans (hXm.2.2 Y hY hYc)
 
-/-- The least weight of a cut of `G_S` is that of `G` (`gs-weight`), p. 5. -/
+/-- The least weight of a cut of `G_S` is that of `G` (`gs-weight`), p. 299. The original does not state
+it. It is implicit when the original calls the images of the cuts of the bundle the p-cuts of `G_S` (the
+translation adds "(minimum)" to these p-cuts), and when it applies the lemma on a quadrangle in `G_S`
+with the weight `c` of `G` (p. 300). -/
 theorem shrunkGraph_minWeight (hB : IsBundle (pSystem G) B) (hne : B.Nonempty) :
     (shrunkGraph G B).minWeight = G.minWeight := by
   have h := isParallelSystem_pSystem G
@@ -195,7 +198,7 @@ theorem shrunkGraph_minWeight (hB : IsBundle (pSystem G) B) (hne : B.Nonempty) :
   rw [← hXm.cutWeight_eq, ← hXm.shrunkGraph.cutWeight_eq, shrunkGraph_cutWeight]
 
 omit [Finite V] in
-/-- **Transversal internal t-cuts have transversal images** (`gs-transversal`), p. 5. -/
+/-- **Transversal internal t-cuts have transversal images** (`gs-transversal`), p. 299. -/
 theorem transversal_unshrink {P Q : Set (ShrunkVertex B)} :
     Transversal (unshrink B P) (unshrink B Q) ↔ Transversal P Q := by
   simp only [Transversal, ← unshrink_compl, ← unshrink_inter, unshrink_nonempty]
@@ -240,7 +243,7 @@ theorem isPCut_singleton_shrunkGraph (hB : IsBundle (pSystem G) B) (x : ShrunkVe
   rw [← unshrink_singleton (h.pairwise_disjoint hB) x hx] at hxm
   exact ⟨hxm.shrunkGraph, fun Y _ => not_transversal_singleton x Y⟩
 
-/-- **The images of the cuts of the bundle are the p-cuts of `G_S`** (`gs-pcuts`), p. 5. Each of them
+/-- **The images of the cuts of the bundle are the p-cuts of `G_S`** (`gs-pcuts`), p. 299. Each of them
 separates one vertex `x_R` from the others, and `G_S` has no other p-cut. -/
 theorem shrunkGraph_isPCut_iff (hB : IsBundle (pSystem G) B) (hne : B.Nonempty)
     (P : Set (ShrunkVertex B)) :
@@ -292,7 +295,7 @@ theorem isInternal_iff_saturated (hB : IsBundle (pSystem G) B) {Z : Set V} :
   · rintro ⟨hZ, hs⟩
     exact ⟨hZ, h.eq_neighborsOf hZ.1.1 hZ.1.2.1 hZ.not_mem_pSystem hZ.not_transversal hB hs⟩
 
-/-- **The images of the internal t-cuts of the bundle are the t-cuts of `G_S`** (`gs-tcuts`), p. 5. -/
+/-- **The images of the internal t-cuts of the bundle are the t-cuts of `G_S`** (`gs-tcuts`), p. 299. -/
 theorem shrunkGraph_isTCut_iff (hB : IsBundle (pSystem G) B) (hne : B.Nonempty) :
     (∀ P : Set (ShrunkVertex B), (shrunkGraph G B).IsTCut P ↔ G.IsInternal B (unshrink B P)) ∧
       ∀ Z, G.IsInternal B Z → ∃! P : Set (ShrunkVertex B), unshrink B P = Z := by

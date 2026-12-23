@@ -87,8 +87,8 @@ theorem WeightedGraph.IsInternal.nonempty (hw : G.Positive) {Z : Set V} (hZ : G.
   obtain ⟨Y, hY, -⟩ := (hZ.1.exists_neighbors hw).1
   exact ⟨Y, hZ.2 ▸ hY⟩
 
-/-- **Theorem on cycle** (`cycle`), p. 5. When a bundle has an internal t-cut, the graph `G_S` is a
-`ĉ`-cycle on the vertices `x_R` of the cuts of the bundle. -/
+/-- **Theorem on cycle** (`cycle`), p. 299, proved on pp. 299-301. When a bundle has an internal t-cut,
+the graph `G_S` is a `ĉ`-cycle on the vertices `x_R` of the cuts of the bundle. -/
 theorem cycle_theorem (hG : G.Connected) (hw : G.Positive) (hB : IsBundle (pSystem G) B) {Z : Set V}
     (hZ : G.IsInternal B Z) :
     IsCCycle (shrunkGraph G B) G.minWeight ∧ ∀ x : ShrunkVertex B, x.1 ∈ B := by
@@ -152,7 +152,7 @@ theorem shrunkGraph_connected (hG : G.Connected) : (shrunkGraph G B).Connected :
   have := hG _ (unshrink_nonempty.2 hP) (unshrink_nonempty.2 hPc)
   rwa [WeightedGraph.cutEdges, shrunkGraph, WeightedGraph.edgesBetween_mapVertices]
 
-/-- **Remark on the t-cuts of `G_S`** (`cycle-remark`), p. 6. They are the cuts that separate the cycle
+/-- **Remark on the t-cuts of `G_S`** (`cycle-remark`), p. 301. They are the cuts that separate the cycle
 `G_S` into two connected parts with at least two vertices each. -/
 theorem cycle_remark (hG : G.Connected) (hw : G.Positive) (hB : IsBundle (pSystem G) B) {Z : Set V}
     (hZ : G.IsInternal B Z) (P : Set (ShrunkVertex B)) :

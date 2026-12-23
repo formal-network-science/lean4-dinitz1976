@@ -134,7 +134,7 @@ end InsertedVertex
 
 open InsertedVertex
 
-/-- **The graph `Δ'` is a tree** (`inserted-tree`), p. 6. -/
+/-- **The graph `Δ'` is a tree** (`inserted-tree`), p. 301. -/
 theorem IsParallelSystem.insertedTree_isTree (h : IsParallelSystem 𝓛) :
     (insertedTree 𝓛 Lab).IsTree := by
   have hΔ := h.structuralTree_isTree
@@ -228,7 +228,7 @@ def StructuralVertex.toInserted : StructuralVertex 𝓛 Lab → InsertedVertex �
   | .inl B => .bundle ⟨B.1, B.2.1⟩
   | .inr p => .inserted ⟨p.1.1, p.2.1⟩ p.2.2.1 p.1.2 p.2.2.2
 
-/-- **The construction of `Γ'` from `Δ'`** (`gamma-construction`), p. 6. The vertices of `Γ'` are those of
+/-- **The construction of `Γ'` from `Δ'`** (`gamma-construction`), p. 301. The vertices of `Γ'` are those of
 `Δ'` other than the labeled ones. Its edges are the edges of `Δ'` between these, and the edges between
 vertices inserted near one labeled vertex whose sides `cyc` relates. -/
 theorem structuralGraph_from_insertedTree :

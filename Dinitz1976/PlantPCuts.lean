@@ -5,10 +5,10 @@ public import Dinitz1976.Plants
 
 /-! # Section 6: the p-cuts and the t-cuts of a plant
 
-Section 6 of the Russian original (pp. 302-303), which the translation lacks, studies the proper cuts
-of the structural graph. In a `c`-plant with `c > 0`, the p-cuts are the one-edge cuts and the
-two-edge cuts by two adjacent edges of one simple cycle (`IsPlant.isPCut_iff`), and a two-edge cut by
-two non-adjacent edges is a t-cut (`IsPlant.isTCut_of_not_adj`).
+Section 6 (pp. 302-303) studies the proper cuts of the structural graph. In a `c`-plant with `c > 0`,
+the p-cuts are the one-edge cuts and the two-edge cuts by two adjacent edges of one simple cycle
+(`IsPlant.isPCut_iff`), and a two-edge cut by two non-adjacent edges is a t-cut
+(`IsPlant.isTCut_of_not_adj`).
 
 When two cuts are transversal and one of them is proper, the other has an edge with both ends on
 each side of it (`exists_adj_of_transversal`). Each corner of two transversal proper cuts of a plant

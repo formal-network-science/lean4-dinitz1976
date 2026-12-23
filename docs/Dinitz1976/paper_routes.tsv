@@ -32,14 +32,14 @@ number-attained	claim	0
 # "Using the proof of this theorem given later, one can show": the equality case of the bound. The
 # original's footnote (p. 292) reads "using the theorem and its proof given below": the theorem on
 # circumference disposition, whose proof is in Section 7.
-fn3	footnote	1	circumference
+fn1	footnote	1	circumference
 # Section 2
 # The proof is that of the second proposition (p. 3), for the constructed tree: it says which cuts of the tree
 # are proper, that these are its minimum cuts, and that psi* is bijective.
 pcuts	proposition	1	pcuts-construction-a,pcuts-tree-cuts,psi-star
 # "From the further description the reader can realize": the construction uses only that the partitions
 # are parallel.
-fn5	footnote	1	tree,psi-star
+fn2	footnote	1	tree,psi-star
 not-both	claim	0
 neighboring	claim	0
 # "Therefore, each (maximal) collection of pairwise neighboring p-cuts is constructed canonically": that
@@ -82,7 +82,7 @@ crossing	theorem	1	quadrangle
 # the path of three vertices, and it uses no other claim.
 crossing-false	counterexample	1
 # "Below we prove in essence": no separate proof is given.
-fn6	footnote	0
+fn3	footnote	0
 classes-partition	claim	0
 classes	proposition	1	crossing
 # Section 4

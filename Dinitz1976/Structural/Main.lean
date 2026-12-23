@@ -102,8 +102,8 @@ theorem exists_labeling (hG : G.Connected) (hw : G.Positive) :
     fun L : labeledBundles G => exists_cyclic_order hG hw L.2
   exact ⟨⟨isParallelSystem_pSystem G, fun L => L.2.1, k, x, hinj, hrange, hadj⟩, hcov, hmin, hint⟩
 
-/-- **The structural graph `Γ'` is a `ĉ`-plant** (`gamma-prime`), p. 6: it is a plant, and its cyclic edges are
-those between the vertices inserted for one labeled bundle. -/
+/-- **The structural graph `Γ'` is a `ĉ`-plant** (`gamma-prime`), p. 301: it is a plant, and its cyclic edges
+are those between the vertices inserted for one labeled bundle. -/
 theorem structuralGraphOf_isPlant (hG : G.Connected) (hw : G.Positive) :
     IsPlant (structuralGraphOf G) ∧
       ∀ p q, (structuralGraphOf G).Adj p q →
@@ -122,9 +122,9 @@ theorem saturated_of_arcUnion_eq
   · exact hs
   · exact hs.compl
 
-/-- **The structural graph `Γ'` represents the minimum cuts** (`structural-main-prime`), pp. 2 and 6. With the map
-`φ` that brings a vertex of `G` to the bundle to which it is attributed, the structural graph `Γ'` of
-Section 5 has the properties (a) and (b) of the main result. The correspondence `φ*` is almost
+/-- **The structural graph `Γ'` represents the minimum cuts** (`structural-main-prime`), pp. 291, 301. With
+the map `φ` that brings a vertex of `G` to the bundle to which it is attributed, the structural graph
+`Γ'` of Section 5 has the properties (a) and (b) of the main result. The correspondence `φ*` is almost
 one-to-one: a t-cut is the image of one proper cut of `Γ'`, and a p-cut that of at most three. -/
 theorem structuralGraphOf_represents (hG : G.Connected) (hw : G.Positive) :
     ∃ φ : V → StructuralVertex (pSystem G) (labeledBundles G),
@@ -490,18 +490,18 @@ theorem gammaOf_almost_injective (hG : G.Connected) (hw : G.Positive) :
       have h₃ := hT (branches (pSystem G) Xᶜ)
       omega
 
-/-- **Main result** (`main`), p. 2. The plant is the structural graph `Γ` of Section 5 of the original,
-which contracts edges of `Γ'`, with the map `φ = φ' ∘ ψ` (`gammaOf_represents`). The translation ends
-with the construction of `Γ'`, before the contraction and the proof of the properties (a) and (b). -/
+/-- **Main result** (`main`), p. 291, proved on pp. 301-303. The plant is the structural graph `Γ` that
+the original obtains at the end of Section 5 by contracting edges of `Γ'`, with the map `φ = φ' ∘ ψ`; the
+original proves the properties (a) and (b) in Section 6 (`gammaOf_represents`). -/
 theorem main_result (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Positive) :
     ∃ (W : Type u) (_ : Finite W) (Γ : SimpleGraph W) (φ : V → W), IsPlant Γ ∧
       (∀ v₁ v₂, φ v₁ = φ v₂ ↔ ∀ X, G.IsMinCut X → (v₁ ∈ X ↔ v₂ ∈ X)) ∧
       pullCut φ '' (cPlant Γ G.minWeight).properCuts = G.minCuts :=
   ⟨_, inferInstance, gammaOf G, gammaPhi hG hw, gammaOf_isPlant hG hw, gammaOf_represents hG hw⟩
 
-/-- **The correspondence `φ*` is almost one-to-one** (`almost`), p. 2. The plant and the map can be chosen
-so that each t-cut is the image of one proper cut, and each p-cut that of at most three. The structural
-graph `Γ` of the original and its map `φ` give at most two (`gammaOf_almost_injective`). -/
+/-- **The correspondence `φ*` is almost one-to-one** (`almost`), p. 291. The plant and the map can be
+chosen so that each t-cut is the image of one proper cut, and each p-cut that of at most three. The
+structural graph `Γ` of the original and its map `φ` give at most two (`gammaOf_almost_injective`). -/
 theorem main_result_almost_injective (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Positive) :
     ∃ (W : Type u) (_ : Finite W) (Γ : SimpleGraph W) (φ : V → W), IsPlant Γ ∧
       (∀ v₁ v₂, φ v₁ = φ v₂ ↔ ∀ X, G.IsMinCut X → (v₁ ∈ X ↔ v₂ ∈ X)) ∧

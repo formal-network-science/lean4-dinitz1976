@@ -2,7 +2,7 @@ module
 
 public import Dinitz1976.Number
 
-/-! # Footnote 6: systems of partitions with the crossing property
+/-! # Footnote 3: systems of partitions with the crossing property
 
 The structural graph of a system of partitions of a set into two parts. The proof is that of the theorem on
 cycle without the weights: the four corners of two transversal partitions are refined to a cyclic
@@ -520,9 +520,9 @@ theorem IsCrossingSystem.exists_cyclic_order (hF : IsCrossingSystem 𝓕)
     exact ⟨⟨i, hij.trans hj⟩, ⟨j, hj⟩, hij, h.imp (fun h => h.trans he.symm)
       (fun h => h.trans (congr_arg compl he.symm))⟩
 
-/-- **The structural graph of a system of partitions** (`fn6`), footnote 6, in corrected form. A system
-with the crossing property in which, for transversal partitions `(X, Xᶜ)` and `(Y, Yᶜ)`, the opposite
-parts never form a partition of the system, is represented by a plant. -/
+/-- **The structural graph of a system of partitions** (`fn3`), footnote 3, p. 297, in corrected form. A
+system with the crossing property in which, for transversal partitions `(X, Xᶜ)` and `(Y, Yᶜ)`, the
+opposite parts never form a partition of the system, is represented by a plant. -/
 theorem IsCrossingSystem.exists_plant {𝓕 : Set (Set V)} (h : IsCrossingSystem 𝓕)
     (hdiag : ∀ X ∈ 𝓕, ∀ Y ∈ 𝓕, Transversal X Y → (X ∩ Y) ∪ (Xᶜ ∩ Yᶜ) ∉ 𝓕) :
     ∃ (W : Type u) (_ : Finite W) (Γ : SimpleGraph W) (φ : V → W), Represents Γ φ 𝓕 := by
@@ -588,7 +588,7 @@ theorem IsCrossingSystem.exists_plant {𝓕 : Set (Set V)} (h : IsCrossingSystem
         · exact Or.inr ⟨L, i, j, hij, rfl⟩
         · exact Or.inr ⟨L, i, j, hij, by rw [compl_compl, Sym2.eq_swap]⟩
 
-/-- **The added condition is necessary** (`fn6-necessary`): in a system that a plant represents, the
+/-- **The added condition is necessary** (`fn3-necessary`), p. 297: in a system that a plant represents, the
 opposite parts of transversal partitions never form a partition of the system. -/
 theorem Represents.opposite_notMem {W : Type u} [Finite W] {Γ : SimpleGraph W} {φ : V → W}
     (h : Represents Γ φ 𝓕) (hne : ∀ X ∈ 𝓕, X.Nonempty) (hcompl : ∀ X ∈ 𝓕, Xᶜ ∈ 𝓕) {X Y : Set V}
@@ -629,9 +629,9 @@ theorem Represents.opposite_notMem {W : Type u} [Finite W] {Γ : SimpleGraph W} 
     rw [hD'] at hDa hDb hDc hDd
     omega
 
-/-- **Footnote 6 is false as printed** (`fn6-false`): all the partitions of a set of four elements into
-two nonempty sets form a system with the crossing property that no plant represents. -/
-theorem fn6_false :
+/-- **Footnote 3 is false as printed** (`fn3-false`), p. 297: all the partitions of a set of four elements
+into two nonempty sets form a system with the crossing property that no plant represents. -/
+theorem fn3_false :
     IsCrossingSystem {X : Set (Fin 4) | X.Nonempty ∧ Xᶜ.Nonempty} ∧
       ¬ ∃ (W : Type) (_ : Finite W) (Γ : SimpleGraph W) (φ : Fin 4 → W),
         Represents Γ φ {X : Set (Fin 4) | X.Nonempty ∧ Xᶜ.Nonempty} := by
@@ -647,7 +647,7 @@ theorem fn6_false :
     (hmem 1 0 (by simp) (by simp)) ⟨⟨1, by simp⟩, ⟨0, by simp⟩, ⟨2, by simp⟩, ⟨3, by simp⟩⟩
     (hmem 1 0 (by simp) (by simp))
 
-/-! ### The main result from footnote 6 -/
+/-! ### The main result from footnote 3 -/
 
 /-- The unions of the opposite parts of two transversal minimum cuts have the weight `2ĉ` between them. -/
 theorem not_isMinCut_opposite {E : Type*} [Finite E] {G : WeightedGraph V E}
@@ -683,7 +683,7 @@ theorem not_isMinCut_opposite {E : Type*} [Finite E] {G : WeightedGraph V E}
   linarith [hG.minWeight_pos hw]
 
 /-- **The main result, by another argument**: the minimum cuts satisfy the two conditions of the corrected
-footnote 6, by the lemma on a quadrangle, so a plant represents them. The proof of the paper is that of
+footnote 3, by the lemma on a quadrangle, so a plant represents them. The proof of the paper is that of
 `main_result`. Dinitz and Nutov derive the main result in this way. -/
 theorem main_result_of_exists_plant {E : Type*} [Finite E] (G : WeightedGraph V E)
     (hG : G.Connected) (hw : G.Positive) :

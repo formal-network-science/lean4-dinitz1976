@@ -130,7 +130,7 @@ theorem IsParallelSystem.tops_sidesWithin {𝓛 : Set (Set V)} (h : IsParallelSy
     · exact (key₂ Y hY𝓛 hYZ).2 (h'.neighboring_compl_left.2 hn)
 
 /-- **The cuts that neighbor a further parallel cut form a bundle, and it separates no two cuts of any
-other bundle** (`internal`), p. 4. The cut `(Z, Zᶜ)` is not in the system `𝓛` and is parallel to its
+other bundle** (`internal`), p. 296. The cut `(Z, Zᶜ)` is not in the system `𝓛` and is parallel to its
 cuts. -/
 theorem IsParallelSystem.internal {𝓛 : Set (Set V)} (h : IsParallelSystem 𝓛) {Z : Set V}
     (hZ : Z.Nonempty) (hZc : Zᶜ.Nonempty) (hmem : Z ∉ 𝓛) (hpar : ∀ X ∈ 𝓛, ¬ Transversal Z X) :
@@ -187,17 +187,17 @@ neighbor it. -/
 def WeightedGraph.IsInternal (G : WeightedGraph V E) (B : Set (Set V)) (Z : Set V) : Prop :=
   G.IsTCut Z ∧ B = neighborsOf (pSystem G) Z
 
-/-- **Every t-cut is internal for one bundle of p-cuts** (`internal-tcut`), p. 4. -/
+/-- **Every t-cut is internal for one bundle of p-cuts** (`internal-tcut`), p. 296. -/
 theorem existsUnique_isInternal [Finite V] (G : WeightedGraph V E) {Z : Set V} (hZ : G.IsTCut Z) :
     ∃! B, IsBundle (pSystem G) B ∧ G.IsInternal B Z := by
   have h := isParallelSystem_pSystem G
   refine ⟨neighborsOf (pSystem G) Z, ⟨?_, hZ, rfl⟩, fun B hB => hB.2.2⟩
   exact (h.internal hZ.1.1 hZ.1.2.1 hZ.not_mem_pSystem hZ.not_transversal).1
 
-/-- **A t-cut has neighboring p-cuts on both sides** (`internal-both`), p. 4. The paper selects "the cuts
-neighboring to `R` (from both sides)" and does not say why there are any. A minimum cut transversal to
-`(Z, Zᶜ)` separates two vertices of `Z`, so that a p-cut separates them (`exists_pCut_of_isMinCut`), and
-one of its sides is contained in `Z`. -/
+/-- **A t-cut has neighboring p-cuts on both sides** (`internal-both`), p. 296. The paper selects "all the
+cuts that neighbor `R` (on both sides)" and does not say why there are any. A minimum cut transversal to
+`(Z, Zᶜ)` separates two vertices of `Z`, so that a p-cut separates them (`exists_pCut_of_isMinCut`), and one
+of its sides is contained in `Z`. -/
 theorem WeightedGraph.IsTCut.exists_neighbors [Finite V] [Finite E] {G : WeightedGraph V E}
     (hw : G.Positive) {Z : Set V} (hZ : G.IsTCut Z) :
     (∃ Y ∈ neighborsOf (pSystem G) Z, Y ⊆ Z) ∧ ∃ Y ∈ neighborsOf (pSystem G) Z, Y ⊆ Zᶜ := by

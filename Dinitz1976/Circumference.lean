@@ -154,15 +154,15 @@ theorem circumference_of_traversal (G : WeightedGraph V E) (hG : G.Connected) (h
     · exact ⟨_, _, hne, h₁, h₂⟩
     · exact ⟨_, _, hne.symm, h₂, by rw [h₁, compl_compl]⟩
 
-/-- **Theorem on circumference disposition** (`circumference`), p. 2. The vertices can be placed at
-distinct points of a circle so that the two sides of each minimum cut are the vertices on the two open
-arcs between two points of the circle. The translation says that the main result implies the theorem
-and does not contain the proof; the proof is that of the Russian original, Section 7, pp. 303-306. The
-theorem is proved for an arbitrary plant (`IsPlant.circumference`): a regular plane representation of
-the plant (`IsPlant.exists_isRegular`, from its planarity `IsPlant.nonempty_planeDrawing`), thickened
-into a region bounded by a polygon homeomorphic to the circle (`IsPlant.thick`), whose two arcs between
-the ends of a cross-cut carry the vertices of the two sides of a proper cut (`IsPlant.cut_parts`). The
-main result brings it to `G` (`circumference_of_plants`). -/
+/-- **Theorem on circumference disposition** (`circumference`), p. 292, proved on pp. 303-306. The vertices
+can be placed at distinct points of a circle so that the two sides of each minimum cut are the vertices on
+the two open arcs between two points of the circle. The original announces that the theorem follows from the
+main result, and proves it in Section 7, which this proof follows. The theorem is proved for an arbitrary
+plant (`IsPlant.circumference`): a regular plane representation of the plant (`IsPlant.exists_isRegular`,
+from its planarity `IsPlant.nonempty_planeDrawing`), thickened into a region bounded by a polygon
+homeomorphic to the circle (`IsPlant.thick`), whose two arcs between the ends of a cross-cut carry the
+vertices of the two sides of a proper cut (`IsPlant.cut_parts`). The main result brings it to `G`
+(`circumference_of_plants`). -/
 theorem circumference (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Positive) :
     ∃ p : V → AddCircle (1 : ℝ), Function.Injective p ∧ ∀ X, G.IsMinCut X →
       ∃ a b, a ≠ b ∧ p ⁻¹' Set.cIoo a b = X ∧ p ⁻¹' Set.cIoo b a = Xᶜ :=

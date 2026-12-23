@@ -160,7 +160,7 @@ theorem exists_eq_of_mem_edgeSet (h : IsParallelSystem 𝓛) {e : Sym2 (Bundle �
     rw [Sym2.eq_swap]
     exact congr_arg₂ (fun a b => s(a, b)) (Subtype.ext h₂) (Subtype.ext h₁)
 
-/-- The structural graph of a system of parallel cuts is a tree (`tree`), p. 3. -/
+/-- The structural graph of a system of parallel cuts is a tree (`tree`), p. 296. -/
 theorem IsParallelSystem.structuralTree_isTree (h : IsParallelSystem 𝓛) :
     (structuralTree 𝓛).IsTree := by
   constructor
@@ -217,7 +217,7 @@ theorem IsParallelSystem.structuralTree_isTree (h : IsParallelSystem 𝓛) :
 theorem not_isCyclicEdge_of_isTree {W : Type u} {Δ : SimpleGraph W} (hΔ : Δ.IsTree) (e : Sym2 W) :
     ¬ IsCyclicEdge Δ e := fun ⟨_, C, hC, _⟩ => hΔ.isAcyclic C hC
 
-/-- **The proper cuts of a tree are its one-edge cuts** (`tree-one-edge`), p. 3. -/
+/-- **The proper cuts of a tree are its one-edge cuts** (`tree-one-edge`), p. 296. -/
 theorem isProperCut_iff_of_isTree {W : Type u} {Δ : SimpleGraph W} (hΔ : Δ.IsTree) (c : ℝ)
     (X : Set W) : (cPlant Δ c).IsProperCut X ↔ ∃ e, cutEdgeSet Δ X = {e} := by
   rw [(isPlant_of_isTree hΔ).isProperCut_iff]
@@ -279,7 +279,7 @@ theorem IsParallelSystem.bijOn_pullCut_psi (h : IsParallelSystem 𝓛) (c : ℝ)
   · rintro _ ⟨X, hX, rfl⟩
     exact ⟨_, ⟨X, hX, rfl⟩, h.pullCut_bundleSide hX⟩
 
-/-- **The map `ψ*`** (`psi-star`), p. 4. The vertices merged by `ψ` are those that no cut separates, `ψ*`
+/-- **The map `ψ*`** (`psi-star`), p. 296. The vertices merged by `ψ` are those that no cut separates, `ψ*`
 is a one-to-one correspondence between the proper cuts of the structural tree and the cuts of the
 system, and it brings the one-edge cut determined by the edge `{x_S', x_S''}` to the cut
 `R(S', S'')` that the two bundles share. -/
@@ -297,10 +297,10 @@ theorem IsParallelSystem.psi_star (h : IsParallelSystem 𝓛) (c : ℝ) :
   rw [cutEdgeSet_bundleSide h hX]
   exact congr_arg _ (congr_arg₂ (fun a b => s(a, b)) (Subtype.ext hB) (Subtype.ext hB'))
 
-/-- **The structure of a finite system of parallel partitions of a set** (`fn5`), footnote 5. There is a
-finite tree `Δ` and a map `ψ` from the set to its vertices such that two elements have the same image
-when no partition of the system separates them, and `ψ*` is a one-to-one correspondence between the
-proper cuts of `Δ` and the partitions of the system. -/
+/-- **The structure of a finite system of parallel partitions of a set** (`fn2`), footnote 2, p. 293.
+There is a finite tree `Δ` and a map `ψ` from the set to its vertices such that two elements have the
+same image when no partition of the system separates them, and `ψ*` is a one-to-one correspondence
+between the proper cuts of `Δ` and the partitions of the system. -/
 theorem IsParallelSystem.exists_tree (h : IsParallelSystem 𝓛) (c : ℝ) :
     ∃ (W : Type u) (_ : Finite W) (Δ : SimpleGraph W) (ψ : V → W), Δ.IsTree ∧
       (∀ v₁ v₂, ψ v₁ = ψ v₂ ↔ ∀ X ∈ 𝓛, v₁ ∈ X ↔ v₂ ∈ X) ∧
@@ -332,7 +332,7 @@ theorem not_transversal_of_cutEdgeSet_eq_singleton {W : Type u} {Δ : SimpleGrap
   · exact hp' hp
   · exact hq' hp
 
-/-- **The proper cuts of a tree** (`pcuts-tree-cuts`), p. 3: when all the edges have the weight `c`, the
+/-- **The proper cuts of a tree** (`pcuts-tree-cuts`), p. 296: when all the edges have the weight `c`, the
 proper cuts, the minimum cuts, the p-cuts and the one-edge cuts are the same. -/
 theorem tree_cuts {W : Type u} [Finite W] {Δ : SimpleGraph W} (hΔ : Δ.IsTree) {c : ℝ} (hc : 0 < c) :
     (cPlant Δ c).properCuts = (cPlant Δ c).minCuts ∧ (cPlant Δ c).minCuts = (cPlant Δ c).pCuts ∧

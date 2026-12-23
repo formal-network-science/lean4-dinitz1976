@@ -4,7 +4,7 @@ public import Dinitz1976.Defs
 
 /-! # Section 2: finite systems of parallel cuts, and their bundles
 
-The paper studies the p-cuts of a graph, and remarks (footnote 5) that only a finite system of parallel
+The paper studies the p-cuts of a graph, and remarks (footnote 2) that only a finite system of parallel
 partitions of a set matters. This file is about such a system `𝓛` on a set `V`, given by the sides of
 its cuts: `X ∈ 𝓛` stands for the cut `(X, Xᶜ)` with its side `X` distinguished.
 
@@ -316,13 +316,14 @@ theorem IsOrientation.attributed_iff {O : Set (Set V)} (hO : IsOrientation 𝓛 
 
 /-! ### The claims of Section 2 on bundles -/
 
-/-- **A cut of the system that separates `X` does not separate `Xᶜ`** (`not-both`), p. 3. -/
+/-- **A cut of the system that separates `X` does not separate `Xᶜ`** (`not-both`), p. 294. The
+original gives the reason, the definition of a p-cut: the cuts of the system are parallel. -/
 theorem IsParallelSystem.not_separate_both (h : IsParallelSystem 𝓛) {X Y : Set V} (hX : X ∈ 𝓛)
     (hY : Y ∈ 𝓛) (h₁ : (X ∩ Y).Nonempty) (h₂ : (X ∩ Yᶜ).Nonempty) :
     ¬ ((Xᶜ ∩ Y).Nonempty ∧ (Xᶜ ∩ Yᶜ).Nonempty) := fun h₃ =>
   h.parallel X hX Y hY ⟨h₁, h₂, h₃.1, h₃.2⟩
 
-/-- **The cuts of a bundle are pairwise neighboring** (`neighboring`), p. 3. -/
+/-- **The cuts of a bundle are pairwise neighboring** (`neighboring`), p. 294. -/
 theorem IsParallelSystem.neighboring_of_mem_branches (h : IsParallelSystem 𝓛) {X Y Z : Set V}
     (hX : X ∈ 𝓛) (hY : Y ∈ branches 𝓛 X) (hZ : Z ∈ branches 𝓛 X) (hYZ : Y ≠ Z) :
     Neighboring 𝓛 Y Z := by
@@ -344,7 +345,8 @@ theorem IsParallelSystem.neighboring_of_mem_branches (h : IsParallelSystem 𝓛)
     rw [hZW.antisymm (hZ.le_of_ge hWO' hZW), compl_compl]
 
 /-- **A bundle is determined by each of its cuts and the side that contains it** (`canonical`),
-p. 3. -/
+p. 294: the original's identity `S(X') ∪ R' = S(X) ∪ R` for a cut `R' = (X', X̄')` of `S(X)` such that
+`R` separates `X'`. -/
 theorem IsParallelSystem.branches_eq_of_mem (h : IsParallelSystem 𝓛) {X Y : Set V} (hX : X ∈ 𝓛)
     (hY : Y ∈ branches 𝓛 X) : branches 𝓛 Yᶜ = branches 𝓛 X := by
   -- The cuts of the bundle neighbor `(Y, Yᶜ)` and are on its side `Yᶜ`.
@@ -370,7 +372,11 @@ theorem exists_isBundle (𝓛 : Set (Set V)) : ∃ B, IsBundle 𝓛 B := by
   · obtain ⟨X, hX⟩ := Set.ne_empty_iff_nonempty.1 hL
     exact ⟨_, Or.inl ⟨X, hX, rfl⟩⟩
 
-/-- **Pairwise neighboring cuts are in one bundle** (`maximal-in-bundle`), p. 3. -/
+/-- **Pairwise neighboring cuts are in one bundle** (`maximal-in-bundle`), p. 294. The claim is the
+translation's: it adds the word "(maximal)" to the sentence that defines the bundle ("each (maximal)
+collection of pairwise neighboring p-cuts is constructed canonically"). The original defines the bundle
+as the collection `S(X) ∪ R`, the neighbors of `R` being taken on one side only, and does not state
+the claim. -/
 theorem IsParallelSystem.exists_bundle_of_pairwise (h : IsParallelSystem 𝓛)
     {𝓡 : Set (Sym2 (Set V))} (h𝓡 : ∀ R ∈ 𝓡, ∃ X ∈ 𝓛, R = s(X, Xᶜ))
     (hp : ∀ X Y : Set V, s(X, Xᶜ) ∈ 𝓡 → s(Y, Yᶜ) ∈ 𝓡 → s(X, Xᶜ) ≠ s(Y, Yᶜ) → Neighboring 𝓛 X Y) :
@@ -451,7 +457,7 @@ theorem IsParallelSystem.exists_bundle_of_pairwise (h : IsParallelSystem 𝓛)
       simp only [compl_compl]
       rw [Sym2.eq_swap, hsub X Y hR hR' hX hY]
 
-/-- **Every vertex is attributed to exactly one bundle** (`attributed`), p. 3. -/
+/-- **Every vertex is attributed to exactly one bundle** (`attributed`), p. 294. -/
 theorem IsParallelSystem.existsUnique_attributed (h : IsParallelSystem 𝓛) (v : V) :
     ∃! B, IsBundle 𝓛 B ∧ Attributed B v := by
   have hO := h.isOrientation_sidesAvoiding v
@@ -546,9 +552,10 @@ theorem IsParallelSystem.disjoint_of_mem (h : IsParallelSystem 𝓛) {B : Set (S
   obtain ⟨O, hO, rfl⟩ := h.isBundle_iff.1 hB
   exact hO.disjoint_tops h hX hY hne
 
-/-- **The attributed vertices are those between any two cuts of the bundle** (`attributed-between`), p. 3.
+/-- **The attributed vertices are those between any two cuts of the bundle** (`attributed-between`), p. 294.
 A vertex lies between the cuts of two disjoint sides `Y` and `Y'` when it is in neither. For a bundle with
-one cut, given by its side `Y`, the attributed vertices are those of `Yᶜ`. -/
+one cut, given by its side `Y`, the attributed vertices are those of `Yᶜ`: the translation adds this rule,
+and for such a bundle the original's condition holds for every vertex (`attributed_false`). -/
 theorem attributed_iff_between {B : Set (Set V)} {v : V} :
     (B.Nontrivial → (Attributed B v ↔ ∀ Y ∈ B, ∀ Y' ∈ B, Y ≠ Y' → v ∈ Yᶜ ∩ Y'ᶜ)) ∧
       ∀ Y, B = {Y} → (Attributed B v ↔ v ∈ Yᶜ) := by
@@ -558,7 +565,7 @@ theorem attributed_iff_between {B : Set (Set V)} {v : V} :
   · rintro Y rfl
     simp [Attributed]
 
-/-- **Two distinct bundles share at most one cut** (`shared-cut`), p. 3. -/
+/-- **Two distinct bundles share at most one cut** (`shared-cut`), p. 294. -/
 theorem IsParallelSystem.shared_cut_unique (h : IsParallelSystem 𝓛) {B B' : Set (Set V)}
     (hB : IsBundle 𝓛 B) (hB' : IsBundle 𝓛 B') (hne : B ≠ B') {X Y : Set V}
     (hX : (X ∈ B ∨ Xᶜ ∈ B) ∧ (X ∈ B' ∨ Xᶜ ∈ B')) (hY : (Y ∈ B ∨ Yᶜ ∈ B) ∧ (Y ∈ B' ∨ Yᶜ ∈ B')) :
@@ -586,7 +593,7 @@ theorem IsParallelSystem.shared_cut_unique (h : IsParallelSystem 𝓛) {B B' : S
     have : X' = Y'ᶜ := h₁.antisymm (Set.compl_subset_comm.1 h₂)
     rw [this, compl_compl, Sym2.eq_swap]
 
-/-- **Every cut belongs to two bundles, on its two sides** (`two-bundles`), p. 3. -/
+/-- **Every cut belongs to two bundles, on its two sides** (`two-bundles`), p. 294. -/
 theorem IsParallelSystem.bundles_of_cut (h : IsParallelSystem 𝓛) {X : Set V} (hX : X ∈ 𝓛) :
     branches 𝓛 X ≠ branches 𝓛 Xᶜ ∧
       ∀ B, IsBundle 𝓛 B ∧ (X ∈ B ∨ Xᶜ ∈ B) ↔ B = branches 𝓛 X ∨ B = branches 𝓛 Xᶜ := by
@@ -611,7 +618,7 @@ theorem IsParallelSystem.bundles_of_cut (h : IsParallelSystem 𝓛) {X : Set V} 
 /-- The cuts of `𝓛` that separate `v₁` from `v₂`, each by its side that contains `v₁`. -/
 def chain (𝓛 : Set (Set V)) (v₁ v₂ : V) : Set (Set V) := {X ∈ 𝓛 | v₁ ∈ X ∧ v₂ ∉ X}
 
-/-- **The cuts that separate two vertices form a chain** (`chain`), p. 3. -/
+/-- **The cuts that separate two vertices form a chain** (`chain`), p. 295. -/
 theorem IsParallelSystem.chain_total (h : IsParallelSystem 𝓛) {v₁ v₂ : V} {X Y : Set V}
     (hX : X ∈ chain 𝓛 v₁ v₂) (hY : Y ∈ chain 𝓛 v₁ v₂) : X ⊆ Y ∨ Y ⊆ X := by
   rcases h.cases hX.1 hY.1 with h' | h' | h' | h'
@@ -620,8 +627,9 @@ theorem IsParallelSystem.chain_total (h : IsParallelSystem 𝓛) {v₁ v₂ : V}
   · exact absurd hY.2.1 (Set.disjoint_left.1 h' hX.2.1)
   · exact absurd (h' hX.2.2) hY.2.2
 
-/-- **Consecutive cuts of the chain belong to one bundle** (`chain-consecutive`), p. 3:
-`S(X_i) ∪ {R_i} = S(X̄_{i-1}) ∪ {R_{i-1}}`. -/
+/-- **Consecutive cuts of the chain belong to one bundle** (`chain-consecutive`), p. 295: they neighbor
+each other, and `R_{i-1}` and `R_i` belong to `S(X_i) ∪ {R_i}`. The second part of the conclusion is the
+identity `S(X_i) ∪ {R_i} = S(X̄_{i-1}) ∪ {R_{i-1}}`, whose second expression the translation adds. -/
 theorem IsParallelSystem.chain_consecutive (h : IsParallelSystem 𝓛) {v₁ v₂ : V} {X Y : Set V}
     (hX : X ∈ chain 𝓛 v₁ v₂) (hY : Y ∈ chain 𝓛 v₁ v₂) (hXY : X ⊂ Y)
     (hcons : ∀ Z ∈ chain 𝓛 v₁ v₂, X ⊆ Z → Z ⊆ Y → Z = X ∨ Z = Y) :
@@ -630,7 +638,7 @@ theorem IsParallelSystem.chain_consecutive (h : IsParallelSystem 𝓛) {v₁ v�
     hcons Z ⟨hZ, hXZ hX.2.1, fun hv => hY.2.2 (hZY hv)⟩ hXZ hZY
   exact ⟨hn, (h.branches_eq_of_mem hY.1 (Or.inr ⟨hXY, hn.symm⟩)).symm⟩
 
-/-- **The ends of the chain** (`chain-ends`), p. 3: `v₁` is attributed to the bundle of the least set of
+/-- **The ends of the chain** (`chain-ends`), p. 295: `v₁` is attributed to the bundle of the least set of
 the chain, and `v₂` to that of the complement of the greatest. -/
 theorem IsParallelSystem.chain_ends (h : IsParallelSystem 𝓛) {v₁ v₂ : V} {X Y : Set V}
     (hX : X ∈ chain 𝓛 v₁ v₂) (hXmin : ∀ Z ∈ chain 𝓛 v₁ v₂, X ⊆ Z)

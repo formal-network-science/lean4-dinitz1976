@@ -167,10 +167,10 @@ theorem exists_arc_order_minCuts_of_circumference (G : WeightedGraph V E) (hG : 
   subst hab
   exact hr a b hX.1 hX.2.1
 
-/-- **Theorem on the number of minimum cuts** (`number`), p. 2: the bound. The original states it as a
-corollary of the theorem on circumference disposition (p. 292); the translation says that the main
-result implies it. In the order of the points of the vertices on the circle, a minimum cut is given by
-the two gaps between the vertices of its sides, and there are `n (n - 1) / 2` pairs of gaps. -/
+/-- **Theorem on the number of minimum cuts** (`number`), p. 292: the bound. The original states it as a
+corollary of the theorem on circumference disposition, with no further argument. In the order of the points
+of the vertices on the circle, a minimum cut is given by the two gaps between the vertices of its sides, and
+there are `n (n - 1) / 2` pairs of gaps. -/
 theorem number_le (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Positive) :
     G.minCuts.ncard ≤ Nat.card V * (Nat.card V - 1) / 2 := by
   obtain ⟨r, hr⟩ := exists_arc_order_minCuts_of_circumference G hG hw
@@ -222,7 +222,7 @@ omit [Finite V] in
 theorem ncard_pair_le (a b : V) : ({a, b} : Set V).ncard ≤ 2 :=
   (Set.ncard_insert_le a {b}).trans (by rw [Set.ncard_singleton])
 
-/-- **Theorem on the number of minimum cuts** (`number-attained`), p. 2: the cycle whose edges have equal
+/-- **Theorem on the number of minimum cuts** (`number-attained`), p. 292: the cycle whose edges have equal
 weights attains the bound. -/
 theorem number_weightedCycle {n : ℕ} (hn : 0 < n) {w : ℝ} (hw : 0 < w) :
     (weightedCycle n w).minCuts.ncard = n * (n - 1) / 2 := by
@@ -488,11 +488,11 @@ theorem between_of_forall_isMinCut {G : WeightedGraph V E} (hw : G.Positive) {k 
     · exact h₃ rfl
     · exact h₁ rfl
 
-/-- **The graphs that attain the bound** (`fn3`), footnote 3: they are the graphs that become a cycle
-whose edges have the same weight when parallel edges are merged. A single vertex, and two joined
+/-- **The graphs that attain the bound** (`fn1`), footnote 1, p. 292: they are the graphs that become a
+cycle whose edges have the same weight when parallel edges are merged. A single vertex, and two joined
 vertices, count as cycles here. The footnote says that the theorem on circumference disposition and its
-proof given later show this, and gives no argument. The proof here counts the pairs of gaps in the
-order of the vertices on the circle of that theorem (`exists_arc_order_minCuts_of_circumference`). -/
+proof given below (Section 7) show this, and gives no argument. The proof here counts the pairs of gaps in
+the order of the vertices on the circle of that theorem (`exists_arc_order_minCuts_of_circumference`). -/
 theorem number_eq_iff (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Positive) :
     G.minCuts.ncard = Nat.card V * (Nat.card V - 1) / 2 ↔
       ∃ (x : ZMod (Nat.card V) ≃ V) (w : ℝ), 0 < w ∧ ∀ i j, i ≠ j →

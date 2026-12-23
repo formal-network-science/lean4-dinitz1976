@@ -6,7 +6,7 @@ public import Dinitz1976.Plants
 
 Two weighted graphs whose vertices correspond, with the same weight between corresponding pairs, have
 corresponding minimum cuts and proper cuts. This relates a cycle whose parallel edges are not merged
-(the graph `G_S`, or a graph of footnote 3) to a cycle in the usual sense. -/
+(the graph `G_S`, or a graph of footnote 1) to a cycle in the usual sense. -/
 
 @[expose] public section
 

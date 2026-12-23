@@ -6,9 +6,9 @@ public import PlaneGraphs.Subdivision
 
 /-! # Section 7: a plant is planar
 
-The first steps of the proof of the theorem on circumference disposition in Section 7 of the Russian
-original, whose pages are cited here: a plant has no part homeomorphic to `K₅` or `K₃,₃`, hence it is
-planar, by the Pontryagin-Kuratowski theorem; footnote 4 adds that a plane realization can be obtained
+The first steps of the proof of the theorem on circumference disposition in Section 7 (p. 304): a plant
+has no part homeomorphic to `K₅` or `K₃,₃`, hence it is planar, by the Pontryagin-Kuratowski theorem;
+footnote 4 adds that a plane realization can be obtained
 directly. A plane representation is read as a straight-line plane drawing (`SimpleGraph.PlaneDrawing`),
 and a plant is a cactus in the sense of `SimpleGraph.IsCactus` (`isPlant_iff_isCactus`). -/
 

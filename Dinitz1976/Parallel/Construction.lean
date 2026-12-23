@@ -118,7 +118,7 @@ theorem constructedTree_eq [Finite V] (hG : G.Connected) :
   rw [constructedTree_adj_iff hG, structuralTree_adj_iff_exists (isParallelSystem_pSystem G)]
   rfl
 
-/-- **Proposition, (a)** (`pcuts-construction-a`), p. 3. The graph that the paper constructs is a tree,
+/-- **Proposition, (a)** (`pcuts-construction-a`), p. 296. The graph that the paper constructs is a tree,
 and the weights of the edges of `G` merged into each of its edges add up to `ĉ`. -/
 theorem constructedTree_isTree [Finite V] (hG : G.Connected) :
     (constructedTree G).IsTree ∧ ∀ B B', (constructedTree G).Adj B B' →
@@ -131,7 +131,7 @@ theorem constructedTree_isTree [Finite V] (hG : G.Connected) :
     rw [routedEdges_eq hX h₁ h₂]
     exact hX.1.cutWeight_eq
 
-/-- **Proposition, (b)** (`pcuts-construction-b`), p. 3. The vertices of the constructed graph are the
+/-- **Proposition, (b)** (`pcuts-construction-b`), p. 296. The vertices of the constructed graph are the
 bundles, and its edges are the pairs of bundles that share a p-cut: each p-cut gives one edge, and each
 edge comes from one p-cut. -/
 theorem constructedTree_edges [Finite V] (hG : G.Connected) :
@@ -146,8 +146,8 @@ theorem constructedTree_edges [Finite V] (hG : G.Connected) :
   · rintro ⟨X, hX, -⟩
     exact ⟨X, hX⟩
 
-/-- **The cuts of the constructed tree** (`pcuts-constructed-cuts`), p. 3: `ĉ(Δ) = ĉ(G)`, and the proper cuts
-of `Δ`, its minimum cuts, its p-cuts and its one-edge cuts are the same. -/
+/-- **The cuts of the constructed tree** (`pcuts-constructed-cuts`), p. 296: `ĉ(Δ) = ĉ(G)`, and the proper
+cuts of `Δ`, its minimum cuts, its p-cuts and its one-edge cuts are the same. -/
 theorem constructedTree_cuts [Finite V] [Finite E] [Nontrivial V] (hG : G.Connected) (hw : G.Positive) :
     (cPlant (constructedTree G) G.minWeight).minWeight = G.minWeight ∧
       (cPlant (constructedTree G) G.minWeight).properCuts =
@@ -171,7 +171,7 @@ theorem constructedTree_cuts [Finite V] [Finite E] [Nontrivial V] (hG : G.Connec
   obtain ⟨h₁, h₂, h₃, -⟩ := tree_cuts hT hpos
   exact ⟨(isPlant_of_isTree hT).minWeight_eq hpos, h₁, h₂, h₃⟩
 
-/-- **Proposition on the structure of the system of p-cuts** (`pcuts`), p. 2. -/
+/-- **Proposition on the structure of the system of p-cuts** (`pcuts`), p. 293, proved on p. 296. -/
 theorem pcuts_structure [Finite V] (G : WeightedGraph V E) (hG : G.Connected) :
     ∃ (W : Type u) (_ : Finite W) (Δ : SimpleGraph W) (ψ : V → W), Δ.IsTree ∧
       (∀ e, (cPlant Δ G.minWeight).weight e = G.minWeight) ∧
