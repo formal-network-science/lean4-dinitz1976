@@ -228,18 +228,6 @@ theorem shrunkGraph_isTCut_iff_isTCut (hB : IsBundle (pSystem G) B) (hne : B.Non
     exact ⟨hP.shrunkGraph, Q, hY.shrunkGraph, transversal_unshrink.1 hPY⟩
 
 omit [Finite V] in
-theorem WeightedGraph.IsMinCut.isPCut_or_isTCut {X : Set V} (hX : G.IsMinCut X) :
-    G.IsPCut X ∨ G.IsTCut X := by
-  by_cases h : ∃ Y, G.IsMinCut Y ∧ Transversal X Y
-  · exact Or.inr ⟨hX, h⟩
-  · push Not at h
-    exact Or.inl ⟨hX, h⟩
-
-omit [Finite V] in
-theorem WeightedGraph.IsPCut.not_isTCut {X : Set V} (hX : G.IsPCut X) : ¬ G.IsTCut X :=
-  fun ⟨_, Y, hY, hXY⟩ => hX.2 Y hY hXY
-
-omit [Finite V] in
 /-- A cut with one vertex on one side is parallel to every cut. -/
 theorem not_transversal_singleton (x : V) (Y : Set V) : ¬ Transversal {x} Y := by
   rintro ⟨⟨a, rfl, ha⟩, ⟨b, rfl, hb⟩, -⟩

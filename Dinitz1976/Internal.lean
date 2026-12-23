@@ -164,6 +164,16 @@ theorem IsParallelSystem.internal {𝓛 : Set (Set V)} (h : IsParallelSystem �
 def WeightedGraph.IsTCut (G : WeightedGraph V E) (Z : Set V) : Prop :=
   G.IsMinCut Z ∧ ∃ Y, G.IsMinCut Y ∧ Transversal Z Y
 
+theorem WeightedGraph.IsMinCut.isPCut_or_isTCut {G : WeightedGraph V E} {X : Set V} (hX : G.IsMinCut X) :
+    G.IsPCut X ∨ G.IsTCut X := by
+  by_cases h : ∃ Y, G.IsMinCut Y ∧ Transversal X Y
+  · exact Or.inr ⟨hX, h⟩
+  · push Not at h
+    exact Or.inl ⟨hX, h⟩
+
+theorem WeightedGraph.IsPCut.not_isTCut {G : WeightedGraph V E} {X : Set V} (hX : G.IsPCut X) : ¬ G.IsTCut X :=
+  fun ⟨_, Y, hY, hXY⟩ => hX.2 Y hY hXY
+
 theorem WeightedGraph.IsTCut.not_mem_pSystem {G : WeightedGraph V E} {Z : Set V} (hZ : G.IsTCut Z) :
     Z ∉ pSystem G := fun h => by
   obtain ⟨Y, hY, hZY⟩ := hZ.2

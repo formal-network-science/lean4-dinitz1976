@@ -82,6 +82,17 @@ theorem between_union_right [Finite E] (h : Disjoint B B') (hB : Disjoint A B) :
     G.between A (B ∪ B') = G.between A B + G.between A B' := by
   rw [between_comm, between_union_left h hB.symm, between_comm B, between_comm B']
 
+/-- The weight between two disjoint sets of vertices is at least that between subsets of them. -/
+theorem between_mono [Finite E] (hw : G.Positive) (hA : A ⊆ A') (hB : B ⊆ B') (h : Disjoint A' B') :
+    G.between A B ≤ G.between A' B' := by
+  have h₁ : G.between A' B' = G.between A B' + G.between (A' \ A) B' := by
+    rw [← between_union_left Set.disjoint_sdiff_right (h.mono_left hA), Set.union_sdiff_cancel hA]
+  have h₂ : G.between A B' = G.between A B + G.between A (B' \ B) := by
+    rw [← between_union_right Set.disjoint_sdiff_right (h.mono hA hB), Set.union_sdiff_cancel hB]
+  have := between_nonneg hw (A' \ A) B'
+  have := between_nonneg hw A (B' \ B)
+  linarith
+
 theorem between_pos_iff [Finite E] (hw : G.Positive) :
     0 < G.between A B ↔ (G.edgesBetween A B).Nonempty := by
   constructor
