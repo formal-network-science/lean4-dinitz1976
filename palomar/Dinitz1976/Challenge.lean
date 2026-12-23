@@ -11,8 +11,8 @@ public import Mathlib.Topology.Instances.AddCircle.Defs
 
 E. A. Dinitz, A. V. Karzanov and M. V. Lomonosov, *On the structure of the system of minimum edge cuts of
 a graph* (in Russian), in A. A. Fridman (ed.), *Issledovaniya po Diskretnoi Optimizatsii*, Nauka,
-Moscow, 1976, pp. 290–306; page numbers are those of A. V. Karzanov's English translation,
-<https://alexander-karzanov.net/ScannedOld/76_cactus_transl.pdf>.
+Moscow, 1976, pp. 290–306, whose pages are cited here. A. V. Karzanov's English translation, which ends
+in Section 5, is at <https://alexander-karzanov.net/ScannedOld/76_cactus_transl.pdf>.
 
 A graph has finitely many vertices and edges, is connected, and has a positive real weight on each edge;
 parallel edges and loops are allowed. A *cut* is a partition of the vertices into two sets. Its weight is
@@ -24,20 +24,21 @@ cuts are counted or mapped, a cut is the unordered pair `s(X, Xᶜ)`.
 A *plant* is a connected graph in which two distinct simple cycles share at most one vertex: every edge is
 in at most one simple cycle. It is a `c`-plant when its edges on no cycle have the weight `c` and those on
 a cycle `c / 2`. The main result represents all the minimum cuts of a graph by the proper cuts of a plant,
-known as the cactus representation of the minimum cuts. The theorems on the disposition of the vertices
-on a circle and on the number of minimum cuts follow from it.
+known as the cactus representation of the minimum cuts. The theorem on the disposition of the vertices
+on a circle follows from it, and the bound on the number of minimum cuts is a corollary of that theorem.
 
 Two cuts are *transversal* when they part the vertices into four nonempty sets, and *parallel*
 otherwise. A *p-cut* is a minimum cut that is parallel to every minimum cut.
 
-Two misprints of the translation are corrected. Property (a) of the main result is printed for vertices
-`v₁`, `v₂` of `Γ`, and is about those of `G`. The second condition of the theorem on crossing minimum cuts
-is printed with the complement of `Y` twice; `crossing` has the complements of `X` and of `Y`, without
-which it is false.
+The theorem on crossing minimum cuts is printed with the one condition that `X ∩ Y` is nonempty, and
+concludes that `(X ∪ Y, Xᶜ ∪ Yᶜ)` is a minimum cut, a pair of sets that is a partition only when `X = Y`.
+`crossing` is its closest correct form: it adds the condition that `Xᶜ ∩ Yᶜ` is nonempty, without which
+the theorem is false, and concludes that `X ∩ Y` is a side of a minimum cut, as the proof of the
+proposition on the classes applies it.
 
-The library also has the other claims of the paper, among them the theorem on cycle (p. 5) and the
-constructions of the tree and of the structural graph, which need the bundles of p-cuts, and footnotes 5 and 6
-on systems of partitions of a set. Footnote 6 is false as printed, and is proved there in corrected form. -/
+The library also has the other claims of the paper, among them the theorem on cycle (p. 299) and the
+constructions of the tree and of the structural graph, which need the bundles of p-cuts, and footnotes 2 and 3
+on systems of partitions of a set. Footnote 3 is false as printed, and is proved there in corrected form. -/
 
 @[expose] public section
 
@@ -154,7 +155,7 @@ universe u v
 
 variable {V : Type u} {E : Type v} [Finite V] [Finite E]
 
-/-- **Main result** (p. 2). For a connected graph `G` with positive edge weights there are a
+/-- **Main result** (p. 291). For a connected graph `G` with positive edge weights there are a
 `ĉ`-plant `Γ` and a map `φ` from the vertices of `G` to those of `Γ` such that
 
 * (a) `φ v₁ = φ v₂` exactly when no minimum cut of `G` separates `v₁` and `v₂`;
@@ -165,7 +166,7 @@ theorem main_result (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Positive)
       pullCut φ '' (cPlant Γ G.minWeight).properCuts = G.minCuts := by
   sorry
 
-/-- **The cuts of a `c`-plant** (p. 1). Its proper cuts are its minimum cuts, and they have the
+/-- **The cuts of a `c`-plant** (p. 291). Its proper cuts are its minimum cuts, and they have the
 weight `c`. -/
 theorem cPlant_cuts {W : Type u} [Finite W] {Γ : SimpleGraph W} (hΓ : IsPlant Γ) {c : ℝ}
     (hc : 0 < c) :
@@ -173,7 +174,7 @@ theorem cPlant_cuts {W : Type u} [Finite W] {Γ : SimpleGraph W} (hΓ : IsPlant 
       ∀ X, (cPlant Γ c).IsMinCut X → (cPlant Γ c).cutWeight X = c := by
   sorry
 
-/-- **Theorem on circumference disposition** (p. 2). The vertices of `G` can be placed at distinct
+/-- **Theorem on circumference disposition** (p. 292). The vertices of `G` can be placed at distinct
 points of a circle so that the sides of each minimum cut are the sets of the vertices on the two open
 arcs between two points of the circle. -/
 theorem circumference (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Positive) :
@@ -181,18 +182,18 @@ theorem circumference (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Positiv
       ∃ a b, a ≠ b ∧ p ⁻¹' Set.cIoo a b = X ∧ p ⁻¹' Set.cIoo b a = Xᶜ := by
   sorry
 
-/-- **Theorem on the number of minimum cuts** (p. 2), the bound. -/
+/-- **Theorem on the number of minimum cuts** (p. 292), the bound. -/
 theorem number_le (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Positive) :
     G.minCuts.ncard ≤ Nat.card V * (Nat.card V - 1) / 2 := by
   sorry
 
-/-- **Theorem on the number of minimum cuts** (p. 2), the equality. The cycle with `n` vertices whose
+/-- **Theorem on the number of minimum cuts** (p. 292), the equality. The cycle with `n` vertices whose
 edges have equal weights attains the bound. -/
 theorem number_weightedCycle {n : ℕ} (hn : 0 < n) {w : ℝ} (hw : 0 < w) :
     (weightedCycle n w).minCuts.ncard = n * (n - 1) / 2 := by
   sorry
 
-/-- **The graphs that attain the bound** (footnote 3). They are the graphs that become a cycle whose
+/-- **The graphs that attain the bound** (footnote 1, p. 292). They are the graphs that become a cycle whose
 edges have the same weight `w` when each set of parallel edges is merged into one edge: the vertices are
 numbered by `ZMod n` so that the edges between two vertices have the total weight `w` when the vertices
 are consecutive, and there is none otherwise. A single vertex, and two vertices joined by edges, count as
@@ -204,7 +205,7 @@ theorem number_eq_iff (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Positiv
         (¬ (j = i + 1 ∨ i = j + 1) → G.between {x i} {x j} = 0) := by
   sorry
 
-/-- **Proposition on the structure of the system of p-cuts** (p. 2). There are a tree `Δ`, all of whose
+/-- **Proposition on the structure of the system of p-cuts** (p. 293). There are a tree `Δ`, all of whose
 edges have the weight `ĉ`, and a map `ψ` from the vertices of `G` to those of `Δ` such that
 
 * (a) `ψ v₁ = ψ v₂` exactly when no p-cut separates `v₁` and `v₂`;
@@ -217,7 +218,7 @@ theorem pcuts_structure (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Posit
   sorry
 
 omit [Finite V] in
-/-- **Lemma on a quadrangle** (p. 4). Let `(A₁ ∪ A₂, A₃ ∪ A₄)` and `(A₁ ∪ A₄, A₂ ∪ A₃)` be transversal
+/-- **Lemma on a quadrangle** (pp. 296-297). Let `(A₁ ∪ A₂, A₃ ∪ A₄)` and `(A₁ ∪ A₄, A₂ ∪ A₃)` be transversal
 minimum cuts. Then (a) no weight joins `A₁` and `A₃`, nor `A₂` and `A₄`, and the weight `ĉ / 2` joins
 each other pair; and (b) each of the four sets is a side of a minimum cut. -/
 theorem quadrangle (G : WeightedGraph V E) (hw : G.Positive) {A₁ A₂ A₃ A₄ : Set V}
@@ -231,12 +232,12 @@ theorem quadrangle (G : WeightedGraph V E) (hw : G.Positive) {A₁ A₂ A₃ A�
   sorry
 
 omit [Finite V] in
-/-- **Theorem on crossing minimum cuts** (p. 4). -/
+/-- **Theorem on crossing minimum cuts** (p. 297), in its closest correct form. -/
 theorem crossing (G : WeightedGraph V E) (hw : G.Positive) {X Y : Set V} (hX : G.IsMinCut X)
     (hY : G.IsMinCut Y) (h₁ : (X ∩ Y).Nonempty) (h₂ : (Xᶜ ∩ Yᶜ).Nonempty) : G.IsMinCut (X ∩ Y) := by
   sorry
 
-/-- **Proposition on the classes of the p-cuts** (p. 4). Two vertices that no p-cut separates are separated
+/-- **Proposition on the classes of the p-cuts** (p. 298). Two vertices that no p-cut separates are separated
 by no minimum cut: the classes into which the p-cuts part the vertices are those of all the minimum
 cuts. -/
 theorem classes (G : WeightedGraph V E) (hw : G.Positive) (v₁ v₂ : V) :
