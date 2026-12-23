@@ -279,6 +279,24 @@ theorem IsParallelSystem.bijOn_pullCut_psi (h : IsParallelSystem 𝓛) (c : ℝ)
   · rintro _ ⟨X, hX, rfl⟩
     exact ⟨_, ⟨X, hX, rfl⟩, h.pullCut_bundleSide hX⟩
 
+/-- **The map `ψ*`** (`psi-star`), p. 4. The vertices merged by `ψ` are those that no cut separates, `ψ*`
+is a one-to-one correspondence between the proper cuts of the structural tree and the cuts of the
+system, and it brings the one-edge cut determined by the edge `{x_S', x_S''}` to the cut
+`R(S', S'')` that the two bundles share. -/
+theorem IsParallelSystem.psi_star (h : IsParallelSystem 𝓛) (c : ℝ) :
+    (∀ v₁ v₂, h.psi v₁ = h.psi v₂ ↔ ∀ X ∈ 𝓛, v₁ ∈ X ↔ v₂ ∈ X) ∧
+      Set.BijOn (pullCut h.psi) (cPlant (structuralTree 𝓛) c).properCuts
+        {R | ∃ X ∈ 𝓛, R = s(X, Xᶜ)} ∧
+      ∀ X ∈ 𝓛, ∀ (B B' : Bundle 𝓛) (P : Set (Bundle 𝓛)), B.1 = branches 𝓛 X →
+        B'.1 = branches 𝓛 Xᶜ → cutEdgeSet (structuralTree 𝓛) P = {s(B, B')} →
+          pullCut h.psi s(P, Pᶜ) = s(X, Xᶜ) := by
+  refine ⟨fun _ _ => h.psi_eq_iff, h.bijOn_pullCut_psi c, fun X hX B B' P hB hB' hP => ?_⟩
+  rw [← h.pullCut_bundleSide hX]
+  congr 1
+  refine sym2_eq_of_cutEdgeSet_eq h.structuralTree_isTree.connected (hP.trans ?_)
+  rw [cutEdgeSet_bundleSide h hX]
+  exact congr_arg _ (congr_arg₂ (fun a b => s(a, b)) (Subtype.ext hB) (Subtype.ext hB'))
+
 /-- **The structure of a finite system of parallel partitions of a set** (`fn5`), footnote 5. There is a
 finite tree `Δ` and a map `ψ` from the set to its vertices such that two elements have the same image
 when no partition of the system separates them, and `ψ*` is a one-to-one correspondence between the
