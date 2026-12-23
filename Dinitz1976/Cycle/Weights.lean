@@ -93,7 +93,7 @@ end WeightedGraph
 
 /-! ### The cycle -/
 
-theorem crosses_arc_iff {k : ℕ} {i j v : Fin (k + 3)} (hij : i < j) :
+theorem crosses_arc_iff {k : ℕ} {i j v : Fin (k + 1)} (hij : i < j) :
     Sym2.Crosses {u | i < u ∧ u ≤ j} s(v, v + 1) ↔ v = i ∨ v = j := by
   rw [Sym2.crosses_mk]
   simp only [Set.mem_ofPred_eq, Fin.lt_def, Fin.le_def, Fin.ext_iff, Fin.val_add_one, Fin.val_last]
