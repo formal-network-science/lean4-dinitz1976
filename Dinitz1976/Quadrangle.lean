@@ -187,6 +187,18 @@ theorem exists_pCut_of_isMinCut [Finite V] [Finite E] (hw : G.Positive) {Z : Set
     obtain ⟨h₁, h₂, h₃, h₄⟩ := hXY
     exact ⟨h₂, by rwa [compl_compl], h₄, by rwa [compl_compl]⟩
 
+/-- Two vertices that no p-cut separates are separated by no minimum cut. -/
+theorem forall_isPCut_iff [Finite V] [Finite E] (hw : G.Positive) (v₁ v₂ : V) :
+    (∀ X, G.IsPCut X → (v₁ ∈ X ↔ v₂ ∈ X)) ↔ ∀ X, G.IsMinCut X → (v₁ ∈ X ↔ v₂ ∈ X) := by
+  refine ⟨fun h Z hZ => ?_, fun h X hX => h X hX.1⟩
+  by_contra hcon
+  rw [not_iff] at hcon
+  by_cases hv : v₁ ∈ Z
+  · obtain ⟨X, hX, hvX, hwX⟩ := exists_pCut_of_isMinCut hw hZ hv fun hw' => hcon.2 hw' hv
+    exact hwX ((h X hX).1 hvX)
+  · obtain ⟨X, hX, hwX, hvX⟩ := exists_pCut_of_isMinCut hw hZ (hcon.1 hv) hv
+    exact hvX ((h X hX).2 hwX)
+
 /-- **The p-cuts and the minimum cuts have the same classes** (`classes`), p. 4. -/
 theorem isCutClass_pCut_iff [Finite V] [Finite E] (hw : G.Positive) (C : Set V) :
     IsCutClass (pSystem G) C ↔ IsCutClass {X | G.IsMinCut X} C := by
@@ -194,14 +206,7 @@ theorem isCutClass_pCut_iff [Finite V] [Finite E] (hw : G.Positive) (C : Set V) 
   refine exists_congr fun v => ?_
   have : {w | ∀ X ∈ pSystem G, v ∈ X ↔ w ∈ X} = {w | ∀ X ∈ {X | G.IsMinCut X}, v ∈ X ↔ w ∈ X} := by
     ext w
-    refine ⟨fun h Z hZ => ?_, fun h X hX => h X hX.1⟩
-    by_contra hcon
-    rw [not_iff] at hcon
-    by_cases hv : v ∈ Z
-    · obtain ⟨X, hX, hvX, hwX⟩ := exists_pCut_of_isMinCut hw hZ hv fun hw' => hcon.2 hw' hv
-      exact hwX ((h X hX).1 hvX)
-    · obtain ⟨X, hX, hwX, hvX⟩ := exists_pCut_of_isMinCut hw hZ (hcon.1 hv) hv
-      exact hvX ((h X hX).2 hwX)
+    exact forall_isPCut_iff hw v w
   rw [this]
 
 end Dinitz1976

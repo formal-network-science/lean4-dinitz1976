@@ -59,14 +59,4 @@ def structuralGraphOf (G : WeightedGraph V E) :
     SimpleGraph (StructuralVertex (pSystem G) (labeledBundles G)) :=
   structuralGraph (pSystem G) (labeledBundles G) fun Y Y' => (G.edgesBetween Y Y').Nonempty
 
-variable [Finite V] [Finite E] {G : WeightedGraph V E}
-
-/-- **The structural graph is a `ĉ`-plant** (`gamma`), p. 6: it is a plant, its cyclic edges are those of
-the cycles inserted for the labeled bundles, and its other edges are those of the p-cuts. -/
-theorem structuralGraphOf_isPlant (hG : G.Connected) (hw : G.Positive) :
-    IsPlant (structuralGraphOf G) ∧
-      ∀ p q, (structuralGraphOf G).Adj p q →
-        (IsCyclicEdge (structuralGraphOf G) s(p, q) ↔ p.bundle = q.bundle) := by
-  sorry
-
 end Dinitz1976

@@ -186,4 +186,46 @@ theorem between_cPlant_cycleGraph {k : ℕ} (c : ℝ) {i j : Fin (k + 3)} :
       exact h (by have := e.2; rwa [he'] at this)
     rw [WeightedGraph.between, this, finsum_mem_empty]
 
+/-- The arc of the cycle from `i + 1` to `j`. -/
+def arc {k : ℕ} (i j : Fin (k + 3)) : Set (Fin (k + 3)) := {u | i < u ∧ u ≤ j}
+
+theorem cutEdgeSet_arc {k : ℕ} {i j : Fin (k + 3)} (hij : i < j) :
+    cutEdgeSet (SimpleGraph.cycleGraph (k + 3)) (arc i j) = {s(i, i + 1), s(j, j + 1)} := by
+  ext e
+  constructor
+  · rintro ⟨he, hc⟩
+    obtain ⟨z, rfl⟩ := exists_eq_of_mem_cycleGraph he
+    rcases (crosses_arc_iff hij).1 hc with rfl | rfl
+    · exact Or.inl rfl
+    · exact Or.inr rfl
+  · rintro (rfl | rfl)
+    · exact ⟨mem_edgeSet_cycleGraph i, (crosses_arc_iff hij).2 (Or.inl rfl)⟩
+    · exact ⟨mem_edgeSet_cycleGraph j, (crosses_arc_iff hij).2 (Or.inr rfl)⟩
+
+/-- The minimum cuts of a `c`-cycle are the cuts between an arc and the rest of the cycle. -/
+theorem isMinCut_cycleGraph_iff {k : ℕ} {c : ℝ} (hc : 0 < c) {Q : Set (Fin (k + 3))} :
+    (cPlant (SimpleGraph.cycleGraph (k + 3)) c).IsMinCut Q ↔
+      ∃ i j, i < j ∧ (Q = arc i j ∨ Q = (arc i j)ᶜ) := by
+  have hP := isPlant_cycleGraph k
+  rw [hP.isMinCut_iff hc]
+  constructor
+  · intro hQ
+    rcases (hP.isProperCut_iff c Q).1 hQ with ⟨e, he, h⟩ | ⟨e, f, u, C, hef, -, he, hf, h⟩
+    · have heQ : e ∈ cutEdgeSet (SimpleGraph.cycleGraph (k + 3)) Q := h ▸ rfl
+      exact absurd (isCyclicEdge_cycleGraph heQ.1) he
+    · obtain ⟨i, rfl⟩ := exists_eq_of_mem_cycleGraph (C.edges_subset_edgeSet he)
+      obtain ⟨j, rfl⟩ := exists_eq_of_mem_cycleGraph (C.edges_subset_edgeSet hf)
+      have hij : i ≠ j := fun h' => hef (h' ▸ rfl)
+      rcases lt_or_gt_of_ne hij with hlt | hlt
+      · exact ⟨i, j, hlt, eq_or_eq_compl_of_cutEdgeSet_eq hP.1 (h.trans (cutEdgeSet_arc hlt).symm)⟩
+      · exact ⟨j, i, hlt, eq_or_eq_compl_of_cutEdgeSet_eq hP.1
+          (h.trans ((Set.pair_comm _ _).trans (cutEdgeSet_arc hlt).symm))⟩
+  · have key : ∀ i j : Fin (k + 3), i < j →
+        (cPlant (SimpleGraph.cycleGraph (k + 3)) c).IsProperCut (arc i j) := fun i j hij =>
+      isProperCut_of_cutEdgeSet_eq_pair hP.1 c (fun he => hij.ne (eq_of_edge_eq he))
+        (isCyclicEdge_cycleGraph (mem_edgeSet_cycleGraph j)) (cutEdgeSet_arc hij)
+    rintro ⟨i, j, hij, rfl | rfl⟩
+    · exact key i j hij
+    · exact WeightedGraph.isProperCut_compl_iff.2 (key i j hij)
+
 end Dinitz1976

@@ -125,17 +125,23 @@ theorem cycle_theorem (hG : G.Connected) (hw : G.Positive) (hB : IsBundle (pSyst
     rw [Set.ncard_singleton] at h₄
     omega
 
+omit [Finite V] [Finite E] in
+/-- A `c`-cycle has the weights of the plant that consists of one cycle. -/
+theorem IsCCycle.exists_sameWeights {H : WeightedGraph V E} {c : ℝ} (hH : IsCCycle H c) :
+    ∃ (k : ℕ) (x : Fin (k + 3) ≃ V),
+      WeightedGraph.SameWeights (cPlant (SimpleGraph.cycleGraph (k + 3)) c) H x := by
+  obtain ⟨m, x, hm, hx⟩ := hH
+  obtain ⟨k, rfl⟩ : ∃ k, m = k + 3 := ⟨m - 3, by omega⟩
+  refine ⟨k, x, fun i j hij => ?_⟩
+  by_cases hadj : (SimpleGraph.cycleGraph (k + 3)).Adj i j
+  · rw [(hx i j hij).1 hadj, (between_cPlant_cycleGraph c).1 hadj]
+  · rw [(hx i j hij).2 hadj, (between_cPlant_cycleGraph c).2 hadj]
+
 omit [Finite V] in
 /-- A proper cut of a `c`-cycle has the weight `c`. -/
 theorem IsCCycle.cutWeight_eq {H : WeightedGraph V E} (hw : H.Positive) {c : ℝ} (hc : 0 < c)
     (hH : IsCCycle H c) {P : Set V} (hP : H.IsProperCut P) : H.cutWeight P = c := by
-  obtain ⟨m, x, hm, hx⟩ := hH
-  obtain ⟨k, rfl⟩ : ∃ k, m = k + 3 := ⟨m - 3, by omega⟩
-  have hs : WeightedGraph.SameWeights (cPlant (SimpleGraph.cycleGraph (k + 3)) c) H x := by
-    intro i j hij
-    by_cases hadj : (SimpleGraph.cycleGraph (k + 3)).Adj i j
-    · rw [(hx i j hij).1 hadj, (between_cPlant_cycleGraph c).1 hadj]
-    · rw [(hx i j hij).2 hadj, (between_cPlant_cycleGraph c).2 hadj]
+  obtain ⟨k, x, hs⟩ := hH.exists_sameWeights
   obtain ⟨Q, rfl⟩ := x.surjective.image_surjective P
   rw [hs.cutWeight_eq]
   exact (isPlant_cycleGraph k).cutWeight_of_isProperCut
