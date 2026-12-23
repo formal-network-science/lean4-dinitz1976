@@ -129,6 +129,7 @@ meta def paperResults : List (String × Name) :=
    ("Footnote 6, corrected (p. 4)", ``Dinitz1976.IsCrossingSystem.exists_plant),
    ("Footnote 6, the condition is necessary (p. 4)", ``Dinitz1976.Represents.opposite_notMem),
    ("Footnote 6 is false as printed (p. 4)", ``Dinitz1976.fn6_false),
+   ("Main result by footnote 6, another argument", ``Dinitz1976.main_result_of_exists_plant),
    ("Classes partition the vertices (p. 4)", ``Dinitz1976.isPartition_cutClass),
    ("Classes of the p-cuts (p. 4)", ``Dinitz1976.isCutClass_pCut_iff),
    ("Least weight in G_S (p. 5)", ``Dinitz1976.shrunkGraph_minWeight),

@@ -1,12 +1,5 @@
 # The results the paper cites
 
-One directory per source, `Dinitz1976/External/<Source>/`, with modules
-`Dinitz1976.External.<Source>.…`,
-declarations in the namespace `External.<Source>`, and a `README.md` giving the source, the
-statement, and how the paper uses it. Each result is stated in its source's terms and proved
-(formalize-math-paper, Phase 5). These modules import Mathlib, `Dinitz1976/Basic/` and the libraries
-this repository requires, never the paper's library.
-
-A source that another repository of the collection already formalizes (lean4-netsci, a hub's
-library, or the repository of a paper) is not formalized again: its statement here is proved from
-that repository's theorem (lean4-netsci, docs/CONVENTIONS.md, Sections 4 and 6).
+The paper has no list of references, and its proofs use no result of another work. The standard facts that they use
+without citation are in Mathlib or in [`Dinitz1976/Basic/`](../Basic)
+([`REPORT.md`](../../docs/Dinitz1976/REPORT.md), Section 2).

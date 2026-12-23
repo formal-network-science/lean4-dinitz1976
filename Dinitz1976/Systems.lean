@@ -647,4 +647,55 @@ theorem fn6_false :
     (hmem 1 0 (by simp) (by simp)) ⟨⟨1, by simp⟩, ⟨0, by simp⟩, ⟨2, by simp⟩, ⟨3, by simp⟩⟩
     (hmem 1 0 (by simp) (by simp))
 
+/-! ### The main result from footnote 6 -/
+
+/-- The unions of the opposite parts of two transversal minimum cuts have the weight `2ĉ` between them. -/
+theorem not_isMinCut_opposite {E : Type*} [Finite E] {G : WeightedGraph V E}
+    (hG : G.Connected) (hw : G.Positive) {X Y : Set V} (hX : G.IsMinCut X) (hY : G.IsMinCut Y)
+    (hXY : Transversal X Y) : ¬ G.IsMinCut ((X ∩ Y) ∪ (Xᶜ ∩ Yᶜ)) := by
+  intro hD
+  obtain ⟨a, ha⟩ := hX.1
+  obtain ⟨b, hb⟩ := hX.2.1
+  have : Nontrivial V := ⟨a, b, fun h => hb (h ▸ ha)⟩
+  obtain ⟨h₁, h₂, h₃, h₄⟩ := hXY
+  have d₁₂ : Disjoint (X ∩ Y) (X ∩ Yᶜ) := Set.disjoint_left.2 fun z hz hz' => hz'.2 hz.2
+  have d₁₃ : Disjoint (X ∩ Y) (Xᶜ ∩ Yᶜ) := Set.disjoint_left.2 fun z hz hz' => hz'.1 hz.1
+  have d₁₄ : Disjoint (X ∩ Y) (Xᶜ ∩ Y) := Set.disjoint_left.2 fun z hz hz' => hz'.1 hz.1
+  have d₂₃ : Disjoint (X ∩ Yᶜ) (Xᶜ ∩ Yᶜ) := Set.disjoint_left.2 fun z hz hz' => hz'.1 hz.1
+  have d₂₄ : Disjoint (X ∩ Yᶜ) (Xᶜ ∩ Y) := Set.disjoint_left.2 fun z hz hz' => hz'.1 hz.1
+  have d₃₄ : Disjoint (Xᶜ ∩ Yᶜ) (Xᶜ ∩ Y) := Set.disjoint_left.2 fun z hz hz' => hz.2 hz'.2
+  have hcompl : ((X ∩ Y) ∪ (Xᶜ ∩ Yᶜ))ᶜ = (X ∩ Yᶜ) ∪ (Xᶜ ∩ Y) := by
+    ext z
+    simp only [Set.mem_compl_iff, Set.mem_union, Set.mem_inter_iff]
+    tauto
+  obtain ⟨⟨-, -, w₁₂, w₂₃, w₃₄, w₄₁⟩, -⟩ := quadrangle hw h₁ h₂ h₄ h₃
+    (by simp [d₁₂, d₁₃, d₁₄, d₂₃, d₂₄, d₃₄])
+    (by
+      ext z
+      simp only [Set.mem_union, Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_univ, iff_true]
+      tauto)
+    (by rwa [Set.inter_union_compl])
+    (by rwa [Set.inter_comm X, Set.inter_comm Xᶜ, Set.inter_union_compl])
+  have hc := hD.cutWeight_eq
+  rw [WeightedGraph.cutWeight_eq_add hcompl d₂₄, WeightedGraph.between_union_left d₁₃ d₁₂,
+    WeightedGraph.between_union_left d₁₃ d₁₄, w₁₂, WeightedGraph.between_comm (Xᶜ ∩ Yᶜ), w₂₃, w₃₄,
+    WeightedGraph.between_comm, w₄₁] at hc
+  linarith [hG.minWeight_pos hw]
+
+/-- **The main result, by another argument**: the minimum cuts satisfy the two conditions of the corrected
+footnote 6, by the lemma on a quadrangle, so a plant represents them. The proof of the paper is that of
+`main_result`. Dinitz and Nutov derive the main result in this way. -/
+theorem main_result_of_exists_plant {E : Type*} [Finite E] (G : WeightedGraph V E)
+    (hG : G.Connected) (hw : G.Positive) :
+    ∃ (W : Type u) (_ : Finite W) (Γ : SimpleGraph W) (φ : V → W), IsPlant Γ ∧
+      (∀ v₁ v₂, φ v₁ = φ v₂ ↔ ∀ X, G.IsMinCut X → (v₁ ∈ X ↔ v₂ ∈ X)) ∧
+      pullCut φ '' (cPlant Γ G.minWeight).properCuts = G.minCuts := by
+  have h : IsCrossingSystem {X | G.IsMinCut X} :=
+    ⟨fun X hX => hX.compl, fun X hX => hX.1, fun X hX Y hY h₁ h₂ => crossing hw hX hY h₁ h₂⟩
+  obtain ⟨W, hW, Γ, φ, hΓ, hφ, hcuts⟩ :=
+    h.exists_plant fun X hX Y hY hXY => not_isMinCut_opposite hG hw hX hY hXY
+  refine ⟨W, hW, Γ, φ, hΓ, hφ, ?_⟩
+  -- Whether a cut is proper does not depend on the weights.
+  exact hcuts
+
 end Dinitz1976
