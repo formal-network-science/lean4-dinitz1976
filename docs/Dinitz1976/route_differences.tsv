@@ -13,6 +13,7 @@ fn3	+plant-cuts	The footnote refers to the proof of the bound, not to its statem
 fn3	+plant-equiv	The footnote refers to the proof of the bound, not to its statement: see the theorem on the number of minimum cuts.
 fn3	+quadrangle	The footnote gives no proof. When every pair of gaps between the vertices on the circle gives a minimum cut, the lemma on a quadrangle gives the weights between the vertices.
 # Section 2
+pcuts	+attributed	The map `ψ` of the proposition brings a vertex to the bundle to which it is attributed; that there is exactly one is a claim of p. 3 that the proof does not repeat.
 pcuts	+shared-cut	The edges of the constructed tree are the p-cuts, which part (b) of the second proposition says and the paper does not repeat.
 pcuts	+two-bundles	The edges of the constructed tree are the p-cuts, which part (b) of the second proposition says and the paper does not repeat.
 fn5	+attributed	The map of the footnote brings an element to the bundle to which it is attributed, as that of the proposition does.
