@@ -16,11 +16,12 @@ onto a circle `O`.
 Here `τ` is a regular straight-line drawing `D` with its outer face walk `T`, and `M` is the contour
 `D.contour T ε` of the package `PlaneGraphs`: it follows the outer face walk at distance `ε` on the
 outer side, by the offset segment of each outer dart, parallel to its edge at distance `ε` on its right,
-and, at each vertex, by the corner of the gap that the walk passes. At a gap of angle at least `π`,
-the corner is the arc of radius `ε` around the vertex, and there `M` is the boundary of the closed
-`ε`-neighbourhood of `τ` with the insides of the cycles; at a gap of angle less than `π`, the corner
-is the point where the two offset lines meet, and `M` cuts the corner of the neighbourhood there.
-This is the curvature near the vertices that the original neglects. The region `Ω` is `M` with its
+and, at each vertex, by the corner of the gap that the walk passes. At a gap of angle less than `π`, the
+offset segments of its two edges meet in a corner point; at a gap of angle at least `π` (at a vertex of
+degree one, for instance), they end at distance `ε` from the vertex and are joined by the arc of radius
+`ε` around it. These are the pieces of the boundary of the closed `ε`-neighbourhood of `τ` with the
+insides of the cycles: the arcs are the curvature near the vertices that the original neglects, and
+with each arc replaced by its chord `M` is the polygon of the original. The region `Ω` is `M` with its
 inside (`thickRegion`). -/
 
 @[expose] public noncomputable section
@@ -113,7 +114,8 @@ inside, is closed; its interior contains the drawing and the insides of the cycl
 `M`, a simple closed curve homeomorphic to the circle. The sides of `M` are the offset segments of the
 darts of the outer face walk (`SimpleGraph.PlaneDrawing.contour`), parallel to their edges
 (`SimpleGraph.PlaneDrawing.ContourProperties.offsetSeg_eq`): one for each cyclic edge and two for each
-non-cyclic edge. -/
+non-cyclic edge. The arcs of radius `ε` that join the offset segments at the gaps of angle at least
+`π` are the curvature near the vertices that the original neglects. -/
 theorem IsPlant.thick (hΓ : IsPlant Γ) {D : Γ.PlaneDrawing} (hD : D.IsRegular) (T : D.OuterTour)
     {ε : ℝ} (hε : D.ContourProperties T ε) :
     IsClosed (thickRegion D T ε) ∧ frontier (thickRegion D T ε) = D.contour T ε ∧
