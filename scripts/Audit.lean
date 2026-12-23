@@ -108,6 +108,7 @@ meta def paperResults : List (String × Name) :=
    ("Neighboring cuts are in one bundle (p. 3)", ``Dinitz1976.IsParallelSystem.exists_bundle_of_pairwise),
    ("Attributed vertices, between any two cuts (p. 3)", ``Dinitz1976.attributed_iff_between),
    ("Attributed vertices (p. 3)", ``Dinitz1976.IsParallelSystem.existsUnique_attributed),
+   ("Attributed vertices, false as printed in the original (p. 294)", ``Dinitz1976.attributed_false),
    ("A bundle without vertices (p. 3)", ``Dinitz1976.exists_isBundle_forall_not_attributed),
    ("Shared cut of two bundles (p. 3)", ``Dinitz1976.IsParallelSystem.shared_cut_unique),
    ("Two bundles of a cut (p. 3)", ``Dinitz1976.IsParallelSystem.bundles_of_cut),
