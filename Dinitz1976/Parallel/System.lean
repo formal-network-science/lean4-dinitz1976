@@ -347,9 +347,22 @@ theorem IsParallelSystem.neighboring_of_mem_branches (h : IsParallelSystem 𝓛)
 p. 3. -/
 theorem IsParallelSystem.branches_eq_of_mem (h : IsParallelSystem 𝓛) {X Y : Set V} (hX : X ∈ 𝓛)
     (hY : Y ∈ branches 𝓛 X) : branches 𝓛 Yᶜ = branches 𝓛 X := by
-  have hO := h.isOrientation_dart hX
-  rw [← h.tops_dart hX] at hY
-  rw [← h.tops_dart hX, ← h.tops_dart (h.compl_mem Y (hO.subset hY.prop)), ← hO.eq_dart h hY]
+  -- The cuts of the bundle neighbor `(Y, Yᶜ)` and are on its side `Yᶜ`.
+  have key : ∀ {A C : Set V}, A ∈ 𝓛 → C ∈ branches 𝓛 A → branches 𝓛 A ⊆ branches 𝓛 Cᶜ := by
+    intro A C hA hC Z hZ
+    by_cases hZC : Z = C
+    · exact Or.inl (by rw [hZC, compl_compl])
+    · have hn := h.neighboring_of_mem_branches hA hC hZ fun he => hZC he.symm
+      rw [← h.tops_dart hA] at hC hZ
+      have hd := (h.isOrientation_dart hA).disjoint_tops h hZ hC hZC
+      refine Or.inr ⟨(Set.subset_compl_iff_disjoint_right.2 hd).ssubset_of_ne fun he => ?_,
+        h.neighboring_compl_left.2 hn⟩
+      exact hn.2.2.2.1 he
+  have hY𝓛 : Y ∈ 𝓛 := by
+    rw [← h.tops_dart hX] at hY
+    exact hY.prop.1
+  refine Set.Subset.antisymm ?_ (key hX hY)
+  simpa only [compl_compl] using key (h.compl_mem Y hY𝓛) (key hX hY (Or.inl rfl))
 
 theorem exists_isBundle (𝓛 : Set (Set V)) : ∃ B, IsBundle 𝓛 B := by
   by_cases hL : 𝓛 = ∅

@@ -1,0 +1,27 @@
+# label	difference	reason
+# The differences between the routes of the paper's proofs (paper_routes.tsv) and of the formal ones that
+# scripts/route_check.py reports, each with its reason.
+#
+# Section 1
+plant-min	+plant-min-weight	The paper states the two properties of a plant together, (a) that the least weight of a cut is `ĉ` and (b) that the minimum cuts are the proper cuts; the second is about the cuts of the weight that the first finds.
+circumference	+plant-cuts	The proof is missing in the translation, which says that the main result implies the theorem. The arcs come from the description of the proper cuts of a plant, by one edge or by two edges of one cycle.
+circumference	+plant-equiv	The proof is missing in the translation. The closed walk around the plant that gives the order of the vertices uses that an edge is in at most one simple cycle, property II.
+number	+plant-cuts	The bound is proved from the order of the vertices of the theorem on circumference disposition: see that theorem.
+number	+plant-equiv	The bound is proved from the order of the vertices of the theorem on circumference disposition: see that theorem.
+fn3	+number-attained	The footnote gives no proof. That these graphs attain the bound is the statement on the cycle, for the graph in which parallel edges are merged.
+fn3	+plant-cuts	The footnote refers to the proof of the bound, not to its statement: see the theorem on the number of minimum cuts.
+fn3	+plant-equiv	The footnote refers to the proof of the bound, not to its statement: see the theorem on the number of minimum cuts.
+fn3	+quadrangle	The footnote gives no proof. When every pair of gaps between the vertices on the circle gives a minimum cut, the lemma on a quadrangle gives the weights between the vertices.
+# Section 2
+pcuts	+shared-cut	The edges of the constructed tree are the p-cuts, which part (b) of the second proposition says and the paper does not repeat.
+pcuts	+two-bundles	The edges of the constructed tree are the p-cuts, which part (b) of the second proposition says and the paper does not repeat.
+fn5	+attributed	The map of the footnote brings an element to the bundle to which it is attributed, as that of the proposition does.
+pcuts-construction-a	+shared-cut	The weight of an edge of the tree is that of the p-cut that its two bundles share, and part (b) says which cut this is.
+pcuts-construction-a	+two-bundles	The weight of an edge of the tree is that of the p-cut that its two bundles share, and part (b) says which cut this is.
+pcuts-tree-cuts	+plant-cuts	A tree is a plant without simple cycles: the paper repeats for it the argument on the proper cuts of a plant.
+pcuts-tree-cuts	+min-proper	A tree is a plant without simple cycles: the paper repeats for it the argument on the minimum cuts of a plant.
+pcuts-tree-cuts	+plant-min	A tree is a plant without simple cycles: the paper repeats for it the argument on the minimum cuts of a plant.
+pcuts-tree-cuts	+plant-min-weight	A tree is a plant without simple cycles: the paper repeats for it the argument on the minimum cuts of a plant.
+# Section 4
+cycle	+gs-weight	The paper writes `ĉ` for the least weight of a cut of `G_S` and for that of `G`, and does not say that they are equal.
+cycle	+crossing	The paper takes for granted that the bundle has a cut. It has one because two vertices that a minimum cut separates are separated by a p-cut, which the theorem on crossing minimum cuts proves on p. 4.

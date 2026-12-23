@@ -1,0 +1,76 @@
+# label	environment	proved	cited statements
+# Dinitz, Karzanov and Lomonosov 1976 numbers no result, and the translation has no TeX source: the
+# labels are the formalization's, one per claim, in the order of the translation. A claim stated without
+# an argument ("it is easy to see", "one can check", "obviously") has proved = 0, and so do the claims
+# whose proofs the translation does not have: the end of Section 5 is missing in it. The rows were
+# written by hand from the text.
+#
+# Section 1
+min-convention	claim	0
+plant-equiv	claim	0
+min-proper	claim	0
+plant-cuts	claim	0
+plant-cuts-one	claim	0
+plant-cuts-two	claim	0
+# "By the above observations": the description of the proper cuts of a plant, and that a minimum cut is
+# proper.
+plant-min-weight	claim	1	plant-cuts,min-proper
+plant-min	claim	1	plant-cuts,min-proper
+# Its proof is missing in the translation, which ends with the construction of the structural graph.
+main	theorem	0
+almost	claim	0
+# "It will be shown later that the main result implies the following two properties": the proofs are
+# missing, and the rows record what this sentence says.
+circumference	theorem	1	main
+number	theorem	1	main
+number-attained	claim	0
+# "Using the proof of this theorem given later, one can show": the equality case of the bound.
+fn3	footnote	1	number
+# Section 2
+# "It is easy to check that psi* is bijective. This implies the proposition", for the constructed tree.
+pcuts	proposition	1	pcuts-construction-a,psi-star
+# "From the further description the reader can realize": the construction uses only that the partitions
+# are parallel.
+fn5	footnote	1	tree,psi-star
+not-both	claim	0
+neighboring	claim	0
+# "Therefore, each (maximal) collection of pairwise neighboring p-cuts is constructed canonically": that
+# the cuts of a bundle neighbor one another gives that each of them determines it. That pairwise
+# neighboring cuts are in one bundle needs only the definitions.
+canonical	claim	1	neighboring
+maximal-in-bundle	claim	1
+attributed	claim	0
+empty-bundle	claim	0
+shared-cut	claim	0
+two-bundles	claim	0
+chain	claim	0
+chain-consecutive	claim	0
+chain-ends	claim	0
+# That the constructed graph is a tree is asserted without an argument, the proof being about its cuts.
+tree	claim	0
+# The claims on the attributed vertices and on the chain of the p-cuts that separate the ends of an edge
+# are used by the construction, that is, by the definition of the graph, and not by the proof. The
+# correspondence of (b) is that of a p-cut and the two bundles that share it.
+pcuts-construction-a	proposition	1	tree
+pcuts-construction-b	proposition	1	shared-cut,two-bundles
+pcuts-tree-cuts	claim	1
+psi-star	claim	0
+# Section 3
+internal	claim	0
+internal-tcut	claim	1	internal
+quadrangle	lemma	1
+crossing	theorem	1	quadrangle
+# "Below we prove in essence": no separate proof is given.
+fn6	footnote	0
+classes-partition	claim	0
+classes	proposition	1	crossing
+# Section 4
+gs-weight	claim	0
+gs-pcuts	claim	0
+gs-transversal	claim	0
+gs-tcuts	claim	0
+cycle	theorem	1	quadrangle,gs-pcuts,gs-tcuts
+cycle-remark	remark	0
+# Section 5
+gamma	claim	0
+structural-main	claim	0

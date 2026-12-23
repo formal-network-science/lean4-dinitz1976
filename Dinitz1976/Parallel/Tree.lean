@@ -305,8 +305,8 @@ theorem IsParallelSystem.exists_tree (h : IsParallelSystem 𝓛) (c : ℝ) :
     ∃ (W : Type u) (_ : Finite W) (Δ : SimpleGraph W) (ψ : V → W), Δ.IsTree ∧
       (∀ v₁ v₂, ψ v₁ = ψ v₂ ↔ ∀ X ∈ 𝓛, v₁ ∈ X ↔ v₂ ∈ X) ∧
       Set.BijOn (pullCut ψ) (cPlant Δ c).properCuts {R | ∃ X ∈ 𝓛, R = s(X, Xᶜ)} :=
-  ⟨Bundle 𝓛, h.finite_bundle, structuralTree 𝓛, h.psi, h.structuralTree_isTree,
-    fun _ _ => h.psi_eq_iff, h.bijOn_pullCut_psi c⟩
+  ⟨Bundle 𝓛, h.finite_bundle, structuralTree 𝓛, h.psi, h.structuralTree_isTree, (h.psi_star c).1,
+    (h.psi_star c).2.1⟩
 
 /-- Two one-edge cuts of a connected graph are parallel. -/
 theorem not_transversal_of_cutEdgeSet_eq_singleton {W : Type u} {Δ : SimpleGraph W}

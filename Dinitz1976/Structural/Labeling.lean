@@ -223,7 +223,7 @@ theorem cutEdgeSet_side {X : Set V} (hX : X ∈ 𝓛) {p q : StructuralVertex �
         (congr_arg Subtype.val hab.1).symm.trans (haY.bundle_eq h)
       have h₂ : branches 𝓛 Xᶜ = branches 𝓛 Yᶜᶜ :=
         (congr_arg Subtype.val hab.2).symm.trans (hbY.bundle_eq h)
-      obtain rfl := h.eq_of_branches_eq hX (h.compl_mem Y hY) h₁ h₂
+      obtain rfl := h.eq_of_branches_eq hX h₁ h₂
       rw [compl_compl] at hq
       have e₁ : a = q := haY.unique h hq
       have e₂ : b = p := hbY.unique h hp

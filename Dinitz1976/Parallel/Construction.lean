@@ -62,18 +62,18 @@ theorem isParallelSystem_pSystem [Finite V] : IsParallelSystem (pSystem G) where
 
 /-- A cut of a parallel system is determined by its two bundles. -/
 theorem IsParallelSystem.eq_of_branches_eq {𝓛 : Set (Set V)} (h : IsParallelSystem 𝓛) {X Y : Set V}
-    (hX : X ∈ 𝓛) (hY : Y ∈ 𝓛) (h₁ : branches 𝓛 X = branches 𝓛 Y)
+    (hX : X ∈ 𝓛) (h₁ : branches 𝓛 X = branches 𝓛 Y)
     (h₂ : branches 𝓛 Xᶜ = branches 𝓛 Yᶜ) : X = Y := by
-  have hdart : ∀ {A B : Set V}, A ∈ 𝓛 → B ∈ 𝓛 → branches 𝓛 A = branches 𝓛 B →
-      dart 𝓛 A = dart 𝓛 B := fun hA hB he =>
-    (h.isOrientation_dart hA).eq_of_tops_eq (h.isOrientation_dart hB) h
-      (by rw [h.tops_dart hA, h.tops_dart hB, he])
-  refine compl_injective (eq_compl_of_mem_dart (𝓛 := 𝓛) ?_ ?_)
-  · rw [← hdart hX hY h₁]
-    exact (h.compl_mem_tops_dart hX).prop
-  · rw [← hdart (h.compl_mem X hX) (h.compl_mem Y hY) h₂,
-      (h.isOrientation_dart (h.compl_mem X hX)).compl_iff X hX, not_not]
-    simpa using (h.compl_mem_tops_dart (h.compl_mem X hX)).prop
+  have hne := (h.bundles_of_cut hX).1
+  have hmem : ∀ {A : Set V}, Aᶜ ∈ branches 𝓛 A ∧ A ∈ branches 𝓛 Aᶜ := fun {A} =>
+    ⟨Or.inl rfl, Or.inl (compl_compl A).symm⟩
+  have hY₁ : Yᶜ ∈ branches 𝓛 X := by rw [h₁]; exact hmem.1
+  have hY₂ : Y ∈ branches 𝓛 Xᶜ := by rw [h₂]; exact hmem.2
+  have he := h.shared_cut_unique (Or.inl ⟨X, hX, rfl⟩) (Or.inl ⟨Xᶜ, h.compl_mem X hX, rfl⟩) hne
+    ⟨Or.inr hmem.1, Or.inl hmem.2⟩ ⟨Or.inr hY₁, Or.inl hY₂⟩
+  rcases Sym2.eq_iff.1 he with ⟨he, -⟩ | ⟨he, -⟩
+  · exact he
+  · exact absurd (by rw [he, compl_compl, ← h₁, he]) hne
 
 /-- The edges routed through the two bundles of a p-cut are the edges of this cut. -/
 theorem routedEdges_eq [Finite V] {X : Set V} (hX : G.IsPCut X) {B B' : Bundle (pSystem G)}
@@ -83,7 +83,7 @@ theorem routedEdges_eq [Finite V] {X : Set V} (hX : G.IsPCut X) {B B' : Bundle (
   ext e
   constructor
   · rintro ⟨v₁, v₂, he, Y, ⟨hY, hv₁, hv₂⟩, h₁, h₂⟩
-    obtain rfl := h.eq_of_branches_eq hX hY (hB.symm.trans h₁) (hB'.symm.trans h₂)
+    obtain rfl := h.eq_of_branches_eq hX (hB.symm.trans h₁) (hB'.symm.trans h₂)
     exact ⟨v₁, hv₁, v₂, hv₂, he⟩
   · rintro ⟨v₁, hv₁, v₂, hv₂, he⟩
     exact ⟨v₁, v₂, he, X, ⟨hX, hv₁, hv₂⟩, hB, hB'⟩
@@ -142,7 +142,7 @@ theorem constructedTree_edges [Finite V] (hG : G.Connected) :
   · rintro ⟨X, hX, h₁, h₂⟩
     refine ⟨X, ⟨hX, h₁, h₂⟩, ?_⟩
     rintro Y ⟨hY, h₃, h₄⟩
-    exact (isParallelSystem_pSystem G).eq_of_branches_eq hY hX (h₃.symm.trans h₁) (h₄.symm.trans h₂)
+    exact (isParallelSystem_pSystem G).eq_of_branches_eq hY (h₃.symm.trans h₁) (h₄.symm.trans h₂)
   · rintro ⟨X, hX, -⟩
     exact ⟨X, hX⟩
 
@@ -155,9 +155,9 @@ theorem pcuts_structure [Finite V] (G : WeightedGraph V E) (hG : G.Connected) :
   have h := isParallelSystem_pSystem G
   have hT := (constructedTree_isTree hG).1
   refine ⟨Bundle (pSystem G), h.finite_bundle, constructedTree G, h.psi, hT, fun e => ?_,
-    fun _ _ => h.psi_eq_iff, ?_⟩
+    (h.psi_star G.minWeight).1, ?_⟩
   · simp [cPlant, not_isCyclicEdge_of_isTree hT]
   · rw [constructedTree_eq hG]
-    exact h.bijOn_pullCut_psi _
+    exact (h.psi_star _).2.1
 
 end Dinitz1976
