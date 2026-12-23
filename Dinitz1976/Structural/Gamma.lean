@@ -387,7 +387,7 @@ noncomputable def gammaPhi (hG : G.Connected) (hw : G.Positive) (v : V) :
 /-- **The map `φ'`** (`phi-prime`), p. 302: `φ'` brings the unlabeled bundles one-to-one onto the
 vertices of `Γ` other than the new vertices `x_{[S,S']}`, and `ψ` brings the vertices of `G` to
 unlabeled bundles, so that `φ = φ' ∘ ψ` is defined. -/
-theorem phiPrime_bijective (hG : G.Connected) (hw : G.Positive) :
+theorem phiPrime_injective_and_range_eq_compl_newVertices (hG : G.Connected) (hw : G.Positive) :
     Function.Injective (phiPrime (𝓛 := pSystem G) (Lab := labeledBundles G)) ∧
       Set.range (phiPrime (𝓛 := pSystem G) (Lab := labeledBundles G)) =
         (newVertices (pSystem G) (labeledBundles G))ᶜ ∧
