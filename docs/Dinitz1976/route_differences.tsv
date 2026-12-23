@@ -11,7 +11,7 @@ number	+plant-equiv	The bound is proved from the order of the vertices of the th
 fn3	+number-attained	The footnote gives no proof. That these graphs attain the bound is the statement on the cycle, for the graph in which parallel edges are merged.
 fn3	+plant-cuts	The footnote refers to the proof of the bound, not to its statement: see the theorem on the number of minimum cuts.
 fn3	+plant-equiv	The footnote refers to the proof of the bound, not to its statement: see the theorem on the number of minimum cuts.
-fn3	+quadrangle	The footnote gives no proof. When every pair of gaps between the vertices on the circle gives a minimum cut, the lemma on a quadrangle gives the weights between the vertices.
+fn3	+quadrangle	The footnote gives no proof. When every pair of gaps between the vertices on the circle gives a minimum cut, the lemma on a quadrangle gives the weights between the vertices when there are four or more.
 # Section 2
 pcuts	-pcuts-tree-cuts	The paper says in this proof that the proper cuts of the tree are its minimum cuts and its p-cuts, which explains the words "(=minimal, =one-edge)" of (b). The correspondence `ψ*` needs only that the proper cuts are the one-edge cuts, and has it from `tree-one-edge`; the rest is the claim `pcuts-constructed-cuts`.
 pcuts	+attributed	The map `ψ` of the proposition brings a vertex to the bundle to which it is attributed; that there is exactly one is a claim of p. 3 that the proof does not repeat.

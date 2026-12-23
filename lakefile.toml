@@ -1,7 +1,7 @@
 name = "Dinitz1976"
 version = "0.1.0"
 keywords = ["math", "network-science"]
-description = "A Lean 4 formalization of Dinitz, Karzanov, Lomonosov 1976, On the structure of a family of minimum weighted cuts in a graph"
+description = "A Lean 4 formalization of Dinitz, Karzanov and Lomonosov (1976), On the structure of the system of minimum edge cuts of a graph"
 defaultTargets = ["Dinitz1976", "Palomar"]
 
 [leanOptions]

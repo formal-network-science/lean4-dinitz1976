@@ -42,6 +42,7 @@ neighboring	claim	0
 # neighboring cuts are in one bundle needs only the definitions.
 canonical	claim	1	neighboring
 maximal-in-bundle	claim	1
+attributed-between	claim	0
 attributed	claim	0
 empty-bundle	claim	0
 shared-cut	claim	0
