@@ -24,10 +24,15 @@ import all NetworkScience.Multigraph.Directed
 import all NetworkScience.Partition.Basic
 import all NetSciGraphTheory
 import all Dinitz1976.Basic.Combinatorics.SimpleGraph.Cut
+import all Dinitz1976.Basic.Topology.Instances.AddCircle
 import all Dinitz1976.Circumference
 import all Dinitz1976.Circumference.Attach
+import all Dinitz1976.Circumference.CutParts
+import all Dinitz1976.Circumference.Pick
 import all Dinitz1976.Circumference.Planar
+import all Dinitz1976.Circumference.Reduction
 import all Dinitz1976.Circumference.Regular
+import all Dinitz1976.Circumference.Thick
 import all Dinitz1976.Contraction
 import all Dinitz1976.Cuts
 import all Dinitz1976.Cycle.Partition
@@ -107,6 +112,8 @@ meta def paperResults : List (String × Name) :=
    ("Almost one-to-one (p. 2)", ``Dinitz1976.main_result_almost_injective),
    ("Almost one-to-one, for the contracted structural graph (p. 291)", ``Dinitz1976.gammaOf_almost_injective),
    ("Circumference disposition (p. 2)", ``Dinitz1976.circumference),
+   ("Circumference disposition by a closed walk around the plant, another argument",
+     ``Dinitz1976.circumference_of_traversal),
    ("Number of minimum cuts, bound (p. 2)", ``Dinitz1976.number_le),
    ("Number of minimum cuts, cycle (p. 2)", ``Dinitz1976.number_weightedCycle),
    ("Footnote 3 (p. 2)", ``Dinitz1976.number_eq_iff),
@@ -164,11 +171,16 @@ meta def paperResults : List (String × Name) :=
    ("Two non-adjacent edges of a cycle give a t-cut (p. 303)", ``Dinitz1976.IsPlant.isTCut_of_not_adj),
    ("Proof of the main result (p. 303)", ``Dinitz1976.gammaOf_represents),
    ("φ* on the p-cuts and the t-cuts (p. 303)", ``Dinitz1976.gammaOf_pCuts_tCuts),
+   ("The theorem for a graph from the theorem for plants (pp. 303, 304)",
+     ``Dinitz1976.circumference_of_plants),
    ("A plant has no part homeomorphic to K5 or K3,3 (p. 304)", ``Dinitz1976.IsPlant.isEmpty_subdivision),
    ("A plant is planar (p. 304)", ``Dinitz1976.IsPlant.nonempty_planeDrawing),
    ("Footnote 4 (p. 304)", ``Dinitz1976.IsPlant.nonempty_planeDrawing_of_construction),
    ("The part inside a cycle is attached at one vertex (p. 304)", ``Dinitz1976.IsPlant.eq_of_adj_of_inside),
-   ("A plant has a regular plane representation (pp. 304, 305)", ``Dinitz1976.IsPlant.exists_isRegular)]
+   ("A plant has a regular plane representation (pp. 304, 305)", ``Dinitz1976.IsPlant.exists_isRegular),
+   ("The thickened drawing and its boundary polygon (p. 305)", ``Dinitz1976.IsPlant.thick),
+   ("A proper cut parts the region and its boundary polygon (p. 305)", ``Dinitz1976.IsPlant.cut_parts),
+   ("Circumference disposition for a plant (pp. 305, 306)", ``Dinitz1976.IsPlant.circumference)]
 
 /-- The theorems that Palomar's comparator checks (`theorem_names` of
 `palomar/Dinitz1976/comparator.json`), as the Solution restates them. -/

@@ -4,13 +4,7 @@
 #
 # Section 1
 plant-min	+plant-min-weight	The paper states the two properties of a plant together, (a) that the least weight of a cut is `ĉ` and (b) that the minimum cuts are the proper cuts; the second is about the cuts of the weight that the first finds.
-circumference	+plant-cuts	The proof is missing in the translation, which says that the main result implies the theorem. The arcs come from the description of the proper cuts of a plant, by one edge or by two edges of one cycle.
-circumference	+plant-equiv	The proof is missing in the translation. The closed walk around the plant that gives the order of the vertices uses that an edge is in at most one simple cycle, property II.
-number	+plant-cuts	The bound is proved from the order of the vertices of the theorem on circumference disposition: see that theorem.
-number	+plant-equiv	The bound is proved from the order of the vertices of the theorem on circumference disposition: see that theorem.
 fn3	+number-attained	The footnote gives no proof. That these graphs attain the bound is the statement on the cycle, for the graph in which parallel edges are merged.
-fn3	+plant-cuts	The footnote refers to the proof of the bound, not to its statement: see the theorem on the number of minimum cuts.
-fn3	+plant-equiv	The footnote refers to the proof of the bound, not to its statement: see the theorem on the number of minimum cuts.
 fn3	+quadrangle	The footnote gives no proof. When every pair of gaps between the vertices on the circle gives a minimum cut, the lemma on a quadrangle gives the weights between the vertices when there are four or more.
 # Section 2
 pcuts	-pcuts-tree-cuts	The paper says in this proof that the proper cuts of the tree are its minimum cuts and its p-cuts, which explains the words "(=minimal, =one-edge)" of (b). The correspondence `ψ*` needs only that the proper cuts are the one-edge cuts, and has it from `tree-one-edge`; the rest is the claim `pcuts-constructed-cuts`.
@@ -41,3 +35,4 @@ phi-pt	+plant-cuts-two	See the previous row.
 planar	-no-kuratowski	The case of the Pontryagin-Kuratowski theorem for plants is proved by the direct construction of footnote 4, which does not need the absence of parts homeomorphic to K5 or K3,3.
 planar	+plant-equiv	The cited theorem is stated for cactus graphs, in which every edge lies on at most one simple cycle: property II of a plant.
 regular	+plant-equiv	The step of the induction uses property II, that an edge lies on at most one simple cycle: a cycle with nothing inside, whose inside would contain the region at a vertex of the bad cycle, would contain an edge of the bad cycle and be the bad cycle; and the moved components with their vertex form a plant.
+pick	+plant-equiv	The outer face walk and the contour of a regular drawing are constructed for cactus graphs, in which every edge lies on at most one simple cycle: property II of a plant.

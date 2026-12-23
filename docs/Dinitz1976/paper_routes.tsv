@@ -22,12 +22,17 @@ plant-min	claim	1	plant-cuts,min-proper
 main	theorem	0
 almost	claim	0
 # "It will be shown later that the main result implies the following two properties": the proofs are
-# missing, and the rows record what this sentence says.
-circumference	theorem	1	main
-number	theorem	1	main
+# missing in the translation. The Russian original proves the theorem on circumference disposition in
+# Section 7 (pp. 303-306): the theorem for plants, by a regular plane representation, its thickened
+# region and boundary polygon, and the partition by a proper cut, gives the theorem for a graph by the
+# main result. It states the bound as a corollary of the theorem ("следствие из теоремы", p. 292).
+circumference	theorem	1	main,circumference-reduction,planar,regular,thick,cut-parts,pick
+number	theorem	1	circumference
 number-attained	claim	0
-# "Using the proof of this theorem given later, one can show": the equality case of the bound.
-fn3	footnote	1	number
+# "Using the proof of this theorem given later, one can show": the equality case of the bound. The
+# original's footnote (p. 292) reads "using the theorem and its proof given below": the theorem on
+# circumference disposition, whose proof is in Section 7.
+fn3	footnote	1	circumference
 # Section 2
 # The proof is that of the second proposition (p. 3), for the constructed tree: it says which cuts of the tree
 # are proper, that these are its minimum cuts, and that psi* is bijective.
@@ -116,6 +121,10 @@ main-proof	claim	0
 # Γ, its proper cuts.
 phi-pt	claim	1	main-proof,gamma,plant-min
 # Section 7, which the translation omits: the labels name the claims of the Russian original, pp. 303-306.
+# "We prove the theorem for an arbitrary plant and the set of its proper cuts. Then the theorem for any
+# graph follows from the main result": the vertices of φ⁻¹(v) are placed in a small arc interval of the
+# point of v, and a minimum cut of G is φ* of a proper cut of Γ.
+circumference-reduction	claim	1	main
 # "K5 and K3,3 contain cycles that meet in more than one vertex. Hence a plant cannot contain parts
 # homeomorphic to K5 or K3,3, that is, by the Pontryagin-Kuratowski theorem, a plant is a planar graph."
 no-kuratowski	claim	1
@@ -125,3 +134,15 @@ regular-attach	claim	1
 # The induction on the number of bad cycles starts from a plane representation of the plant, and moves
 # the components of the part inside a bad cycle, each attached at one vertex of the cycle.
 regular	claim	1	planar,regular-attach
+# "Let τ be a regular representation of the plant Γ ... the closed ε-neighbourhood of τ ... the internal
+# points of each simple cycle are added ... the boundary of Ω is a polygon M, in which each cyclic edge
+# has one side and each non-cyclic edge two parallel sides. Map M homeomorphically onto the circle O":
+# stated without an argument.
+thick	claim	0
+# "Consider an arbitrary proper cut of Γ. It corresponds to a partition of Ω into two connected parts,
+# and of M, and so of O, into two parts": stated without an argument.
+cut-parts	claim	0
+# "Each vertex v is represented on O, perhaps by several points; keep one of them ... This defines the
+# one-to-one map of V(Γ) to |V(Γ)| points of O that is required": the theorem for the plant, from the
+# regular representation, the polygon M and the partitions of M.
+pick	claim	1	regular,thick,cut-parts
