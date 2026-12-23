@@ -324,9 +324,8 @@ theorem gammaOf_represents (hG : G.Connected) (hw : G.Positive) :
   · rw [hφ, gammaOf, D.image_pullCut_phi_gamma hcov]
     exact setOf_arcUnion_eq_minCuts D hmin hint
 
-/-- **The correspondence `φ*` is almost one-to-one** (`almost`), p. 291. For the structural graph `Γ`
-and the map `φ = φ' ∘ ψ`, each t-cut of `G` is the image of one proper cut of `Γ`, and each p-cut that
-of at most two: of its edge when its two bundles are unlabeled, and otherwise of an arc of the cycle of
+/-- For the structural graph `Γ` and the map `φ = φ' ∘ ψ`, each t-cut of `G` is the image of one
+proper cut of `Γ`, and each p-cut that of at most two: of its edge when its two bundles are unlabeled, and otherwise of an arc of the cycle of
 each of them that is labeled. The proper cuts of `Γ` are those of `Γ'` that no contracted edge crosses,
 and the edge of a cut of the system is contracted when one of its bundles is labeled. -/
 theorem gammaOf_almost_injective (hG : G.Connected) (hw : G.Positive) :
@@ -499,17 +498,17 @@ theorem main_result (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Positive)
       pullCut φ '' (cPlant Γ G.minWeight).properCuts = G.minCuts :=
   ⟨_, inferInstance, gammaOf G, gammaPhi hG hw, gammaOf_isPlant hG hw, gammaOf_represents hG hw⟩
 
-/-- **The correspondence `φ*` is almost one-to-one** (`almost`), p. 291. The plant and the map can be
-chosen so that each t-cut is the image of one proper cut, and each p-cut that of at most three. The
-structural graph `Γ` of the original and its map `φ` give at most two (`gammaOf_almost_injective`). -/
+/-- **The correspondence `φ*` is almost one-to-one** (`almost`), p. 291. The plant and the map of the
+main result can be chosen so that each t-cut is the image of one proper cut, and each p-cut that of at
+most two: the structural graph `Γ` of the original and its map `φ` (`gammaOf_almost_injective`). -/
 theorem main_result_almost_injective (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Positive) :
     ∃ (W : Type u) (_ : Finite W) (Γ : SimpleGraph W) (φ : V → W), IsPlant Γ ∧
       (∀ v₁ v₂, φ v₁ = φ v₂ ↔ ∀ X, G.IsMinCut X → (v₁ ∈ X ↔ v₂ ∈ X)) ∧
       pullCut φ '' (cPlant Γ G.minWeight).properCuts = G.minCuts ∧
       (∀ X, G.IsTCut X → {R ∈ (cPlant Γ G.minWeight).properCuts | pullCut φ R = s(X, Xᶜ)}.ncard = 1) ∧
-      (∀ X, G.IsPCut X → {R ∈ (cPlant Γ G.minWeight).properCuts | pullCut φ R = s(X, Xᶜ)}.ncard ≤ 3) := by
+      (∀ X, G.IsPCut X → {R ∈ (cPlant Γ G.minWeight).properCuts | pullCut φ R = s(X, Xᶜ)}.ncard ≤ 2) := by
   obtain ⟨ht, hp⟩ := gammaOf_almost_injective hG hw
   exact ⟨_, inferInstance, gammaOf G, gammaPhi hG hw, gammaOf_isPlant hG hw,
-    (gammaOf_represents hG hw).1, (gammaOf_represents hG hw).2, ht, fun X hX => (hp X hX).trans (by norm_num)⟩
+    (gammaOf_represents hG hw).1, (gammaOf_represents hG hw).2, ht, hp⟩
 
 end Dinitz1976
