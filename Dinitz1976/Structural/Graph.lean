@@ -1,6 +1,7 @@
 module
 
 public import Dinitz1976.Cycle.Theorem
+public import Mathlib.Basic.Finite.Sum
 
 /-! # Section 5: the structural graph
 
@@ -22,6 +23,10 @@ this bundle and one of its sides. -/
 def StructuralVertex (𝓛 : Set (Set V)) (Lab : Set (Set (Set V))) : Type u :=
   {B : Set (Set V) // IsBundle 𝓛 B ∧ B ∉ Lab} ⊕
     {p : Set (Set V) × Set V // IsBundle 𝓛 p.1 ∧ p.1 ∈ Lab ∧ p.2 ∈ p.1}
+
+instance [Finite V] (𝓛 : Set (Set V)) (Lab : Set (Set (Set V))) : Finite (StructuralVertex 𝓛 Lab) := by
+  unfold StructuralVertex
+  infer_instance
 
 namespace StructuralVertex
 
