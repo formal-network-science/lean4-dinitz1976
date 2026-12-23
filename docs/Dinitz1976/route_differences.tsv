@@ -3,17 +3,20 @@
 # scripts/route_check.py reports, each with its reason.
 #
 # Section 1
-plant-min	+plant-min-weight	The paper states the two properties of a plant together, (a) that the least weight of a cut is `ĉ` and (b) that the minimum cuts are the proper cuts; the second is about the cuts of the weight that the first finds.
+plant-min	+plant-min-weight	The paper states the two properties of a plant together, (a) that the least weight of a cut is `c` and (b) that the minimum cuts are the proper cuts; the second is about the cuts of the weight that the first finds.
 fn1	+number-attained	The footnote gives no proof. That these graphs attain the bound is the statement on the cycle, for the graph in which parallel edges are merged.
 fn1	+quadrangle	The footnote gives no proof. When every pair of gaps between the vertices on the circle gives a minimum cut, the lemma on a quadrangle gives the weights between the vertices when there are four or more.
+main	-phi-prime	The map `φ = φ'∘ψ` is defined, as in the original, because `ψ` avoids the centres of the labeled stars (`fictitious`), which the proof uses directly. Of the claim on `φ'` it needs only that `φ'` is one-to-one, and not that it is onto the vertices of `Γ` other than the points `x_[S,S']`.
+main	-gamma-acyclic-edges	The proof finds the proper cuts of `Γ` as the proper cuts of `Γ'` that no contracted edge crosses (`Labeling.image_pullCut_phi_gamma`), and does not need the description of the edges of `Γ` on no cycle that item a) of Section 6 gives.
+main	-plant-pcuts	Section 6 says which proper cuts of `Γ` are its p-cuts and which its t-cuts before it says that the two properties of `φ` follow. Property (b) needs only that the proper cuts of `Γ` give, through `φ`, the cuts of the system of p-cuts and those of the arcs of the inserted cycles, which are the minimum cuts of `G` by the theorem on cycle (`gammaOf_represents`).
+main	-plant-tcut	See the previous row.
+main	+attributed	The map ψ brings a vertex to the bundle to which it is attributed; that there is exactly one is a claim of p. 294 that the original does not repeat.
 # Section 2
-pcuts	-pcuts-tree-cuts	The paper says in this proof that the proper cuts of the tree are its minimum cuts and its p-cuts, which explains the words "(=minimal, =one-edge)" of (b). The correspondence `ψ*` needs only that the proper cuts are the one-edge cuts, and has it from `tree-one-edge`; the rest is the claim `pcuts-constructed-cuts`.
-pcuts	+attributed	The map `ψ` of the proposition brings a vertex to the bundle to which it is attributed; that there is exactly one is a claim of p. 3 that the proof does not repeat.
-pcuts	+shared-cut	The edges of the constructed tree are the p-cuts, which part (b) of the second proposition says and the paper does not repeat.
-pcuts	+two-bundles	The edges of the constructed tree are the p-cuts, which part (b) of the second proposition says and the paper does not repeat.
+pcuts	-pcuts-tree-cuts	The paper says in this proof that the proper cuts of the tree are its minimum cuts and its p-cuts, which explains the words "(that is, minimum)" of (b). The correspondence `ψ*` needs only that the proper cuts are the one-edge cuts, and has it from `tree-one-edge`; the rest is the claim `pcuts-constructed-cuts`.
+pcuts	+attributed	The map `ψ` of the proposition brings a vertex to the bundle to which it is attributed; that there is exactly one is a claim of p. 294 that the proof does not repeat.
+pcuts	+shared-cut	The edges of the constructed tree are the p-cuts, which part (b) of the statement on the constructed tree says (p. 296) and the proof does not repeat.
+pcuts	+two-bundles	The edges of the constructed tree are the p-cuts, which part (b) of the statement on the constructed tree says (p. 296) and the proof does not repeat.
 fn2	+attributed	The map of the footnote brings an element to the bundle to which it is attributed, as that of the proposition does.
-pcuts-construction-a	+shared-cut	The weight of an edge of the tree is that of the p-cut that its two bundles share, and part (b) says which cut this is.
-pcuts-construction-a	+two-bundles	The weight of an edge of the tree is that of the p-cut that its two bundles share, and part (b) says which cut this is.
 pcuts-tree-cuts	+plant-cuts	A tree is a plant without simple cycles: the paper repeats for it the argument on the proper cuts of a plant.
 pcuts-tree-cuts	+min-proper	A tree is a plant without simple cycles: the paper repeats for it the argument on the minimum cuts of a plant.
 pcuts-tree-cuts	+plant-min	A tree is a plant without simple cycles: the paper repeats for it the argument on the minimum cuts of a plant.
@@ -22,10 +25,10 @@ pcuts-constructed-cuts	+plant-min-weight	A tree is a plant without simple cycles
 pcuts-constructed-cuts	+crossing	The equality `ĉ(Δ) = ĉ(G)` needs that the tree has an edge, that is, that `G` has a p-cut. The paper does not say so; the proposition on the classes proves it from the theorem on crossing minimum cuts.
 pcuts-constructed-cuts	+two-bundles	The two bundles of a p-cut are two vertices of the tree: see the previous row.
 # Section 4
-cycle	+gs-weight	The paper writes `ĉ` for the least weight of a cut of `G_S` and for that of `G`, and does not say that they are equal.
-cycle	+internal-both	The paper says on p. 4 that the p-cuts that neighbor a t-cut form a bundle, and not why there are any. The proof here needs that this bundle has a cut.
+cycle	+gs-weight	The paper writes `c` for the least weight of a cut of `G_S` and for that of `G`, and does not say that they are equal.
+cycle	+internal-both	The paper says on p. 296 that the p-cuts that neighbor a t-cut form a bundle, and not why there are any. The proof here needs that this bundle has a cut.
 # Section 5, end
-phi-prime	+attributed	The map ψ brings a vertex to the bundle to which it is attributed; that there is exactly one is a claim of p. 3 that the original does not repeat.
+phi-prime	+attributed	The map ψ brings a vertex to the bundle to which it is attributed; that there is exactly one is a claim of p. 294 that the original does not repeat.
 # Section 6
 phi-pt	+attributed	The map φ = φ'∘ψ brings a vertex through the bundle to which it is attributed, as in the map φ'.
 phi-pt	+fictitious	The map φ = φ'∘ψ is defined because the centres of the labeled stars are fictitious (p. 302).

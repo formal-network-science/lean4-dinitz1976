@@ -1,10 +1,10 @@
 # label	environment	proved	cited statements
-# Dinitz, Karzanov and Lomonosov 1976 numbers no result, and the translation has no TeX source: the
-# labels are the formalization's, one per claim, in the order of the translation. The rows were written by
-# hand from the text. A claim has proved = 0 when the text gives no argument ("it is easy to see", "one can
-# check", "obviously") and does not say from what it follows. It has proved = 1 when the text has a proof, or
-# says from which other claims it follows: the row then has these claims. The proofs announced as "given
-# later" are not in the translation, which ends in Section 5.
+# Dinitz, Karzanov and Lomonosov 1976 numbers no result, and the paper, printed in Russian (Nauka, 1976,
+# pp. 290-306), has no TeX source: the labels are the formalization's, one per claim, in the order of the
+# paper. The rows were written by hand from the text of the original; the quotations render it in
+# English. A claim has proved = 0 when the text gives no argument ("it is easy to show", "one can check",
+# "obviously") or closes the claim with ■, and does not say from what it follows. It has proved = 1 when
+# the text has a proof, or says from which other claims it follows: the row then has these claims.
 #
 # Section 1
 min-convention	claim	0
@@ -14,38 +14,45 @@ min-proper	claim	0
 plant-cuts	claim	0
 plant-cuts-one	claim	0
 plant-cuts-two	claim	0
-# "By the above observations": the description of the proper cuts of a plant, and that a minimum cut is
-# proper.
+# "From the above it follows" (p. 291): the description of the proper cuts of a plant, and that a minimum
+# cut is proper.
 plant-min-weight	claim	1	plant-cuts,min-proper
 plant-min	claim	1	plant-cuts,min-proper
-# Its proof is missing in the translation, which ends with the construction of the structural graph.
-main	theorem	0
+# The proof is at the end of Section 5 and in Section 6 (pp. 301-303): the graph Γ obtained from Γ' by
+# contraction is a c-plant, the map φ = φ'∘ψ is defined, the proper cuts, the p-cuts and the t-cuts of Γ
+# are described, and "both properties of the map φ that enter the statement of the main result follow
+# easily from all of the above. Thus the main result is proved."
+main	theorem	1	gamma,phi-prime,gamma-acyclic-edges,plant-pcuts,plant-tcut,main-proof
 almost	claim	0
-# "It will be shown later that the main result implies the following two properties": the proofs are
-# missing in the translation. The Russian original proves the theorem on circumference disposition in
-# Section 7 (pp. 303-306): the theorem for plants, by a regular plane representation, its thickened
-# region and boundary polygon, and the partition by a proper cut, gives the theorem for a graph by the
-# main result. It states the bound as a corollary of the theorem ("следствие из теоремы", p. 292).
+# "From the main result, as will be shown, there follows" the theorem on circumference disposition
+# (p. 292), which Section 7 proves (pp. 303-306): the theorem for plants, by a regular plane
+# representation, its thickened region and boundary polygon, and the partition by a proper cut, gives the
+# theorem for a graph by the main result. The bound on the number of minimum cuts is "a corollary of the
+# theorem" (p. 292).
 circumference	theorem	1	main,circumference-reduction,planar,regular,thick,cut-parts,pick
 number	theorem	1	circumference
 number-attained	claim	0
-# "Using the proof of this theorem given later, one can show": the equality case of the bound. The
-# original's footnote (p. 292) reads "using the theorem and its proof given below": the theorem on
-# circumference disposition, whose proof is in Section 7.
+# "Using the theorem and its proof given below, one can show" (footnote 1, p. 292): the equality case of
+# the bound, from the theorem on circumference disposition and its proof in Section 7.
 fn1	footnote	1	circumference
 # Section 2
-# The proof is that of the second proposition (p. 3), for the constructed tree: it says which cuts of the tree
-# are proper, that these are its minimum cuts, and that psi* is bijective.
+# The proof (p. 296) follows the statement on the constructed tree, which has no proof of its own: it says
+# which cuts of the tree are proper, that these are its minimum cuts, and that ψ* is bijective, and ends
+# "Thus the statement on the structure of the system of p-cuts of the graph G is proved".
 pcuts	proposition	1	pcuts-construction-a,pcuts-tree-cuts,psi-star
-# "From the further description the reader can realize": the construction uses only that the partitions
-# are parallel.
+# "The reader can see from what is said below" (footnote 2, p. 293): the construction uses only that the
+# partitions are parallel.
 fn2	footnote	1	tree,psi-star
-not-both	claim	0
+# "(they, by the definition of a p-cut, do not separate X̄)" (p. 294): the reason is the definition.
+not-both	claim	1
 neighboring	claim	0
-# "Therefore, each (maximal) collection of pairwise neighboring p-cuts is constructed canonically": that
-# the cuts of a bundle neighbor one another gives that each of them determines it. That pairwise
-# neighboring cuts are in one bundle needs only the definitions.
+# "Then, as is easy to check, any p-cut R'' ∈ S(X) ∪ R, R'' ≠ R', neighbors R'. Hence S(X') ∪ R' =
+# S(X) ∪ R" (p. 294): that the cuts of a bundle neighbor one another gives that each of them determines it.
 canonical	claim	1	neighboring
+# The claim is the translation's, which writes "each (maximal) collection of pairwise neighboring p-cuts
+# is constructed canonically". The original has no "(maximal)": it calls the collection S(X) ∪ R a
+# bundle, the neighbors being taken on one side only, and does not state the claim, which needs only the
+# definitions.
 maximal-in-bundle	claim	1
 attributed-between	claim	0
 attributed	claim	0
@@ -60,13 +67,12 @@ two-bundles	claim	0
 chain	claim	0
 chain-consecutive	claim	0
 chain-ends	claim	0
-# That the constructed graph is a tree is asserted without an argument, the proof being about its cuts.
+# That the constructed graph is a tree is asserted without an argument (p. 296).
 tree	claim	0
-# The claims on the attributed vertices and on the chain of the p-cuts that separate the ends of an edge
-# are used by the construction, that is, by the definition of the graph, and not by the proof. The
-# correspondence of (b) is that of a p-cut and the two bundles that share it.
-pcuts-construction-a	proposition	1	tree
-pcuts-construction-b	proposition	1	shared-cut,two-bundles
+# The statement on the constructed tree, (a) and (b), is closed with ■ and has no proof: the paragraph
+# that follows proves the statement on the structure of the system of p-cuts.
+pcuts-construction-a	proposition	0
+pcuts-construction-b	proposition	0
 tree-one-edge	claim	0
 pcuts-tree-cuts	claim	1	tree-one-edge
 pcuts-constructed-cuts	claim	1	pcuts-construction-a,pcuts-tree-cuts
@@ -81,7 +87,7 @@ crossing	theorem	1	quadrangle
 # conclusion for (X ∪ Y, X̄ ∪ Ȳ). The row is the formalization's refutation of the theorem as printed, on
 # the path of three vertices, and it uses no other claim.
 crossing-false	counterexample	1
-# "Below we prove in essence": no separate proof is given.
+# "Below it is in fact proved" (footnote 3, p. 297): no separate proof is given.
 fn3	footnote	0
 classes-partition	claim	0
 classes	proposition	1	crossing
@@ -97,7 +103,7 @@ inserted-tree	claim	0
 gamma-construction	claim	0
 gamma-prime	claim	0
 structural-main-prime	claim	0
-# The end of Section 5, from the contraction of Γ' into Γ, is in the original only (pp. 301-302).
+# The end of Section 5, from the contraction of Γ' into Γ (pp. 301-302).
 contract-acyclic	claim	0
 # "One can show": no argument.
 contract-plant	claim	0
@@ -109,7 +115,7 @@ fictitious	claim	0
 # are fictitious.
 phi-prime	claim	1	fictitious
 gamma-acyclic-edges	claim	0
-# Section 6, in the original only (pp. 302-303)
+# Section 6 (pp. 302-303)
 plant-pcuts	claim	0
 # "Indeed, ...": the cut given by u' and u'' is a two-edge cut, which is minimum since every proper cut
 # of Γ is.
@@ -120,7 +126,7 @@ main-proof	claim	0
 # preservation is noted without an argument; the rest is the main result, with the minimum cuts of
 # Γ, its proper cuts.
 phi-pt	claim	1	main-proof,gamma,plant-min
-# Section 7, which the translation omits: the labels name the claims of the Russian original, pp. 303-306.
+# Section 7 (pp. 303-306)
 # "We prove the theorem for an arbitrary plant and the set of its proper cuts. Then the theorem for any
 # graph follows from the main result": the vertices of φ⁻¹(v) are placed in a small arc interval of the
 # point of v, and a minimum cut of G is φ* of a proper cut of Γ.
