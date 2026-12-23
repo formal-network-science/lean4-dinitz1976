@@ -351,7 +351,16 @@ the structural graph, which is known today as the cactus representation of the m
   cuts. According to Naor and Vazirani (1991, below), its Lemmas 1 and 2 are the lemma on a quadrangle and the
   partition of the vertices into a cycle of classes by crossing minimum cuts, and the quadratic bound on the
   number of minimum cuts can be derived from the second. The article itself was not read.
-  The paper adds the structural graph, which represents all the minimum cuts at once, and weighted graphs.
+- M. V. Lomonosov and V. P. Polesskii, "Lower bound of network reliability", Problemy Peredachi Informatsii 8:2
+  (1972), 47–53, in English Problems of Information Transmission 8 (1972), 118–123, <https://www.mathnet.ru/eng/ppi824>,
+  prove, in Remark 2 (formula (13), pp. 50–51), that a graph with `n` vertices has at most `n(n − 1)/2` minimum cuts, as
+  a corollary of a lower bound on the probability that a network stays connected, and state without proof that only
+  the cycles with equal bundles of parallel edges attain it. Their graphs have no weights. Cong and Xu (2026, below)
+  cite the bound to an earlier article of the same authors, Problemy Peredachi Informatsii 7:4 (1971), 78–81,
+  <https://www.mathnet.ru/eng/ppi1665>, in which it was not found.
+
+The paper adds the structural graph, which represents all the minimum cuts at once, and arbitrary positive weights;
+it proves the bound on the number of minimum cuts from the disposition on a circumference. It cites neither work.
 
 ### Concurrent work
 
@@ -370,33 +379,62 @@ New proofs and generalizations:
   disposition on a circumference. The manuscript says that Theorem 3.1 was published as Theorem 4.2 of their paper "A 2-level
   cactus model for the system of minimum and minimum+1 edge-cuts in a graph and its incremental maintenance",
   STOC 1995, 509–518, <https://doi.org/10.1145/225058.225268>, that Fleiner and Jordán announced a similar
-  characterization half a year later, and that it can also be deduced from the decomposition theory of Cunningham and Edmonds
-  (Canadian Journal of Mathematics 32 (1980), 734–765, <https://doi.org/10.4153/CJM-1980-057-7>).
+  characterization half a year later, and that it can also be deduced from W. H. Cunningham and J. Edmonds, "A
+  combinatorial decomposition theory", Canadian Journal of Mathematics 32 (1980), 734–765,
+  <https://doi.org/10.4153/CJM-1980-057-7>, and W. H. Cunningham, "Decomposition of submodular functions",
+  Combinatorica 3 (1983), 53–68, <https://doi.org/10.1007/BF02579341>.
 - T. Fleiner and T. Jordán, "Coverings and structure of crossing families", Mathematical Programming 84 (1999),
-  505–518, <https://doi.org/10.1007/s101070050035>, extend the representation to families of sets.
-  He, Huang and Saranurak (2023, below) cite it for the minimizers of every symmetric submodular function.
+  505–518, <https://doi.org/10.1007/s101070050035>, represent the minimizers of a symmetric submodular function on a
+  crossing family by a hypercactus, a tree-like arrangement of cycles and hyperedges; for the minimum cuts of a graph it
+  is a cactus. S. Fujishige, "Canonical decompositions of symmetric submodular systems", Discrete Applied Mathematics 5
+  (1983), 175–190, <https://doi.org/10.1016/0166-218X(83)90040-9>, is another source of this decomposition.
+- E. Cheng, "Edge-augmentation of hypergraphs", Mathematical Programming 84 (1999), 443–465,
+  <https://doi.org/10.1007/s101070050032>, and C. Chekuri and C. Xu, "Minimum cuts and sparsification in
+  hypergraphs", SIAM Journal on Computing 47 (2018), 2118–2156, <https://doi.org/10.1137/18M1163865>, represent the
+  minimum cuts of a hypergraph by a hypercactus; Chekuri and Xu compute it in the time of one minimum cut.
+- A. Evangelidou and P. Papasoglu, "A cactus theorem for end cuts", International Journal of Algebra and
+  Computation 24 (2014), 95–112, <https://doi.org/10.1142/S0218196714500076>, encode by a cactus the minimal edge cuts
+  that separate the ends of an infinite graph; for finite graphs this is the main result.
 - T. Fleiner and A. Frank, "A quick proof for the cactus representation of mincuts", EGRES Quick-Proof
   2009-03, <https://egres.elte.hu/www/qp-09-03.html>, give a short proof of the main result: a graph that has a minimum
   cut with two or more vertices on each side, and in which another such cut crosses each of these, is a cycle with equal weights, and the
   general case follows by induction. They note that the proof extends word by word to weights.
 - H. N. Gabow, "The minset-poset approach to representations of graph connectivity", ACM Transactions on
-  Algorithms 12 (2016), <https://doi.org/10.1145/2764909>, derives the representation from a poset that represents
+  Algorithms 12 (2016), no. 2, Article 24, 1–73, <https://doi.org/10.1145/2764909> (a preliminary version in FOCS 1991,
+  812–821, <https://doi.org/10.1109/SFCS.1991.185453>), derives the representation from a poset that represents
   the minimum cuts of a directed graph.
 - Ye. Dinitz and A. Vainshtein, "The connectivity carcass of a vertex subset in a graph and its incremental
   maintenance", STOC 1994, 716–725, <https://doi.org/10.1145/195058.195442>, and "The general structure of
   edge-connectivity of a vertex subset in a graph and its incremental maintenance. Odd case", SIAM Journal on
   Computing 30 (2000), 753–808, <https://doi.org/10.1137/S0097539797330045>, represent the minimum cuts that separate a
-  given set of vertices. The second article proves the case of an odd
-  minimum weight. A preprint of 2025, <https://arxiv.org/abs/2503.06266>, claims a complete proof that covers the even case too.
+  given set of vertices. The second article proves the case where the least number of edges of such a cut is odd.
+  S. Baswana and A. Pandey, "The connectivity carcass of a vertex subset in a graph: both odd and even case", SOSA
+  2025, 385–422, <https://doi.org/10.1137/1.9781611978315.30> (a longer version: <https://arxiv.org/abs/2503.06266>),
+  prove both cases.
+- O.-H. S. Lo, J. M. Schmidt and M. Thorup, "Compact cactus representations of all non-trivial min-cuts", Discrete
+  Applied Mathematics 303 (2021), 296–304, <https://doi.org/10.1016/j.dam.2020.03.046>: for a simple graph of minimum
+  degree `δ`, a cactus with `O(n/δ)` vertices represents the minimum cuts with two or more vertices on each side.
+- R. Bourneuf, J. Carmesin, J. Kurkofka and T. Planken, "An approximate cactus-decomposition for vertex-connectivity",
+  preprint, 2026, <https://arxiv.org/abs/2611.01772>, claim that every `k`-connected graph has a cactus-like
+  decomposition that displays each `k`-separation up to a bounded change, and that exact ones fail for `k > 2`.
 
 The number of minimum cuts:
 
 - J. Lehel, F. Maffray and M. Preissmann, "Graphs with largest number of minimum cuts", Discrete Applied
-  Mathematics 65 (1996), 387–407, <https://doi.org/10.1016/0166-218X(95)00043-Q>, study the largest number of
-  minimum cuts for graphs of given edge connectivity. The article itself was not read.
-- D. R. Karger and C. Stein, "A new approach to the minimum cut problem", Journal of the ACM 43 (1996), 601–640,
-  <https://doi.org/10.1145/234533.234534>, prove the bound `n(n − 1)/2` again: their contraction algorithm finds
-  each minimum cut with probability at least `2/(n(n − 1))`.
+  Mathematics 65 (1996), 387–407, <https://doi.org/10.1016/0166-218X(95)00043-Q>, find, by its published summary, the
+  largest number of minimum cuts of a `k`-edge-connected multigraph with `n` vertices and the multigraphs that attain
+  it. The article itself was not read.
+- D. R. Karger, "Global min-cuts in RNC, and other ramifications of a simple min-cut algorithm", SODA 1993, 21–30
+  (Theorem 6.1), and D. R. Karger and C. Stein, "A new approach to the minimum cut problem", Journal of the ACM 43
+  (1996), 601–640, <https://doi.org/10.1145/234533.234534>, prove the bound `n(n − 1)/2` again: the contraction
+  algorithm finds each minimum cut with probability at least `2/(n(n − 1))`.
+- A. A. Benczúr, "A representation of cuts within 6/5 times the edge connectivity with applications", FOCS 1995,
+  92–102, <https://doi.org/10.1109/SFCS.1995.492466>, represents all the cuts below `6/5` of the least weight in the plane;
+  A. A. Benczúr and M. X. Goemans, "Deformable polygon representation and near-mincuts", in *Building Bridges*,
+  Springer 2008, 103–135, <https://doi.org/10.1007/978-3-540-85221-6_3>, give the polygon representation of these cuts.
+- Y. Cong and C. Xu, "Sharp bounds on the number of small cuts", preprint, 2026, <https://arxiv.org/abs/2609.10255>,
+  claim sharp exponents for the number of cuts below a multiple of the least weight, settling a conjecture of Henzinger
+  and Williamson.
 - L. S. Chandran and L. S. Ram, "On the number of minimum cuts in a graph", SIAM Journal on Discrete
   Mathematics 18 (2004), 177–194, <https://doi.org/10.1137/S0895480103427138>, bound the number by the radius, the
   diameter, the degrees and other parameters of a weighted graph.
@@ -412,22 +450,35 @@ Algorithms that construct the structural graph:
   all minimum cuts in an undirected network", Journal of the Operations Research Society of Japan 39 (1996), 135–158,
   <https://doi.org/10.15807/jorsj.39.135>.
 - H. Nagamochi, Y. Nakao and T. Ibaraki, "A fast algorithm for cactus representations of minimum cuts", Japan Journal of
-  Industrial and Applied Mathematics 17 (2000), <https://doi.org/10.1007/BF03167346>.
+  Industrial and Applied Mathematics 17 (2000), 245–264, <https://doi.org/10.1007/BF03167346>.
+- L. Fleischer, "Building chain and cactus representations of all minimum cuts from Hao–Orlin in the same asymptotic
+  run time", Journal of Algorithms 33 (1999), 51–72, <https://doi.org/10.1006/jagm.1999.1039>.
+- D. R. Karger and D. Panigrahi, "A near-linear time algorithm for constructing a cactus representation of minimum
+  cuts", SODA 2009, 246–255, <https://doi.org/10.1137/1.9781611973068.28>, a Monte Carlo algorithm.
 - K. Kawarabayashi and M. Thorup, "Deterministic edge connectivity in near-linear time", Journal of the ACM 66
-  (2019), <https://doi.org/10.1145/3274663>, for simple graphs.
+  (2019), no. 1, 1–50, <https://doi.org/10.1145/3274663>, for simple graphs.
 - Z. He, S.-E. Huang and T. Saranurak, "Cactus representations in polylogarithmic max-flow via maximal isolating
   mincuts", SODA 2024, <https://doi.org/10.1137/1.9781611977912.60>, for hypergraphs and for the cuts that separate given
-  vertices, and "Cactus representation of minimum cuts: derandomize and speed up",
-  <https://arxiv.org/abs/2401.10856>, a deterministic almost-linear algorithm for weighted graphs.
+  vertices, and "Cactus representation of minimum cuts: derandomize and speed up", SODA 2024, 1503–1541,
+  <https://doi.org/10.1137/1.9781611977912.61>, a deterministic almost-linear algorithm for weighted graphs.
 
-No erratum and no other version of the paper was found.
+The Russian original is available as a scan, <https://alexander-karzanov.net/ScannedOld/76_syst-min-cuts_001.pdf>, linked
+from A. V. Karzanov's page <https://alexander-karzanov.net/miscellaneous.html>. It has the figures and two sections that
+the translation omits: Section 6 ends the proof of the main result, and Section 7 proves the theorem on circumference
+disposition from the planarity of a plant. No erratum was found.
 
 ### Formalizations
 
-No formalization of the paper's results was found in Lean, Isabelle or Rocq. The nearest work found is T. Lee's Lean
-development on the computation of a minimum cut by cut queries,
-<https://github.com/troyjlee/cut-query-complexity>, which goes with the preprint <https://arxiv.org/abs/2611.03107>. The
-text of the preprint does not mention the cactus representation. The code was not consulted.
+No formalization of the main result, of the theorem on circumference disposition or of the theorem on cycle was found.
+Parts of the paper are formalized in Lean elsewhere: in atlas-lean, the lemma on a quadrangle
+(<https://github.com/facebookresearch/atlas-lean/pull/31297>), the tree of a system of parallel partitions
+(<https://github.com/facebookresearch/atlas-lean/pull/34073>) and the minimum cuts of a weighted cactus
+(<https://github.com/facebookresearch/atlas-lean/pull/32680>); in cslib-frontier, the bound `n(n − 1)/2` for connected
+multigraphs with weights in the natural numbers, by the contraction argument of Karger and Stein
+(<https://github.com/cslib-community/cslib-frontier/pull/3513>). T. Lee's library on cut queries
+(<https://github.com/troyjlee/cut-query-complexity>, with the preprint <https://arxiv.org/abs/2611.03107>) reports all the
+minimum cuts and bounds their number by a larger quadratic function. These were judged by their public descriptions on
+23 December 2026; their code was not consulted. Nothing was found in Isabelle, Rocq, Mizar or HOL.
 
 ## 11. What's next
 
@@ -439,8 +490,12 @@ text of the preprint does not mention the cactus representation. The code was no
   and submodular, and its minimizers give all seven partitions, which no plant represents (E7). Their
   representation needs complete graphs in place of some cycles (the semicrossing families of Dinitz and Nutov), or
   hyperedges (Fleiner and Jordán). He, Huang and Saranurak ask whether it can be constructed with few values of the
-  function. A formal statement would need a model of computation by queries, and the difficulty is the algorithm,
-  not the representation.
+  function. C. Xu, "All minimum cuts of symmetric submodular functions", preprint, 2026,
+  <https://arxiv.org/abs/2611.08253>, computes the canonical decomposition of Cunningham, which represents all the
+  minimizers, with `O(n³)` values, as many as Queyranne's algorithm uses for one minimizer. For one minimizer a
+  randomized algorithm uses about `n²` values (S. Mukhopadhyay and D. Nanongkai, <https://arxiv.org/abs/2103.15724>);
+  whether as few suffice for all of them was not found answered. A formal statement would need a model of computation
+  by queries.
 
 ### Simpler proofs
 
@@ -450,8 +505,8 @@ text of the preprint does not mention the cactus representation. The code was no
   lemma alone, and the graph `G_S`, its least weight and the weights in the factor-graphs are not needed. Dinitz and Nutov
   derive the main result in this way. It is proved in Lean as a theorem of its own, [`main_result_of_exists_plant`](../../Dinitz1976/Systems.lean#L688), on which
   the proof of [`main_result`](../../Dinitz1976/Structural/Main.lean#L241) does not rely.
-- **Published simpler proofs**: that of Fleiner and Frank for the main result, and that of Karger and Stein for the bound on the
-  number of minimum cuts, which does not use the structural graph (Section 10).
+- **Simpler proofs in the literature**: that of Fleiner and Frank for the main result, and that of Karger and Stein for the bound on the
+  number of minimum cuts (from Karger 1993), which does not use the structural graph (Section 10).
 
 ### The formalization
 
