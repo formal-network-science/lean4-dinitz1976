@@ -20,7 +20,7 @@ The original moves each component keeping its drawing, "deforming it accordingly
 for straight-line drawings, so the step here draws the piece again, by the construction of regular
 drawings in a wedge of the package `PlaneGraphs`: the components attached at `x`, with `x` and their
 edges to `x`, form a cactus, which that construction draws regularly inside a thin wedge at `x`
-(`SimpleGraph.IsCactus.exists_isRegular_image_subset_wedge`). The wedge lies in the gap at `x` that
+(`SimpleGraph.IsCactus.exists_isRegular_image_subset_openWedge`). The wedge lies in the gap at `x` that
 follows, counterclockwise, the edge of `C` at `x` on the outside of `C` (`IsPlant.exists_gap`). This gap
 is outside `C`, off the drawing near `x`, and inside no cycle without points of the drawing inside, as
 such a cycle would contain that edge of `C`, hence be `C`. After the move `C` has nothing inside, the
@@ -77,7 +77,7 @@ theorem IsPlant.exists_attach (hΓ : IsPlant Γ) (hC : C.IsCycle) :
     ∃ att : W → W, (∀ v, D.pos v ∈ D.inside C → att v ∈ C.support) ∧
       (∀ ⦃u w : W⦄, D.pos u ∈ D.inside C → Γ.Adj u w →
         (D.pos w ∈ D.inside C ∧ att w = att u) ∨ w = att u) ∧
-      ∀ x, (Γ.induce (piece {v | D.pos v ∈ D.inside C} att x)).Connected := by
+      ∀ x, (Γ.induce (attachedPiece {v | D.pos v ∈ D.inside C} att x)).Connected := by
   classical
   set K : Set W := {v | D.pos v ∈ D.inside C} with hK
   have hz₀ : z₀ ∉ K := fun h => D.notMem_support_of_pos_mem_inside hC h C.start_mem_support
@@ -102,18 +102,18 @@ theorem IsPlant.exists_attach (hΓ : IsPlant Γ) (hC : C.IsCycle) :
     · exact Or.inr (huniq (ReachIn.refl hu) ⟨u, ReachIn.refl hu, h⟩ (hatt u hu) hw (hattC u hu))
   refine ⟨att, hattC, hadj, fun x => ?_⟩
   rw [connected_iff_exists_forall_reachable]
-  refine ⟨⟨x, mem_piece_self K att x⟩, ?_⟩
+  refine ⟨⟨x, mem_attachedPiece_self K att x⟩, ?_⟩
   rintro ⟨w, hw⟩
   rcases hw with rfl | ⟨hwK, rfl⟩
   · rfl
   · obtain ⟨u, ⟨p, hp⟩, hux⟩ := hatt w hwK
-    have hsupp : ∀ t ∈ (p.concat hux).support, t ∈ piece K att (att w) := by
+    have hsupp : ∀ t ∈ (p.concat hux).support, t ∈ attachedPiece K att (att w) := by
       intro t ht
       rw [Walk.support_concat, List.mem_append, List.mem_singleton] at ht
       rcases ht with ht | rfl
       · refine Or.inr ⟨hp t ht, huniq (ReachIn.of_mem_support hp ht).symm (hatt t (hp t ht))
           (hatt w hwK) (hattC t (hp t ht)) (hattC w hwK)⟩
-      · exact mem_piece_self _ _ _
+      · exact mem_attachedPiece_self _ _ _
     exact ((p.concat hux).induce _ hsupp).reachable.symm
 
 variable [Finite W]
@@ -131,9 +131,9 @@ theorem IsPlant.exists_gap (hΓ : IsPlant Γ) (hC : C.IsCycle)
         ∀ ⦃z : W⦄ (c : Γ.Walk z z), c.IsCycle → Disjoint D.image (D.inside c) →
           Disjoint (D.gap x a r) (D.inside c) := by
   obtain ⟨a₀, b₀, hab₀, ha₀, hb₀⟩ := exists_mem_edges_of_mem_support hC hx
-  obtain ⟨r₁, hr₁, hsec⟩ := D.exists_sector_subset_inside hC ha₀ hb₀ hab₀
+  obtain ⟨r₁, hr₁, hsec⟩ := D.exists_diskSector_subset_inside hC ha₀ hb₀ hab₀
   obtain ⟨a, b, hab, ha, hb, hout⟩ : ∃ a b, a ≠ b ∧ s(x, a) ∈ C.edges ∧ s(x, b) ∈ C.edges ∧
-      sector (D.pos x) r₁ (D.dir x a) (D.dir x b) ⊆ D.outside C := by
+      diskSector (D.pos x) r₁ (D.dir x a) (D.dir x b) ⊆ D.outside C := by
     rcases hsec with ⟨-, h⟩ | ⟨h, -⟩
     · exact ⟨b₀, a₀, hab₀.symm, hb₀, ha₀, h⟩
     · exact ⟨a₀, b₀, hab₀, ha₀, hb₀, h⟩
@@ -147,7 +147,7 @@ theorem IsPlant.exists_gap (hΓ : IsPlant Γ) (hC : C.IsCycle)
   obtain ⟨r₂, hr₂, hgap⟩ := D.exists_disjoint_gap_image x
   refine ⟨a, hxa, hpos, min r₁ r₂, lt_min hr₁ hr₂, fun r hr hrρ => ?_⟩
   have hgapD : Disjoint (D.gap x a r) D.image :=
-    (hgap a hxa).mono_left (sector_mono (hrρ.trans (min_le_right _ _)))
+    (hgap a hxa).mono_left (diskSector_mono (hrρ.trans (min_le_right _ _)))
   refine ⟨?_, hgapD, fun z c hc hgood => ?_⟩
   · rintro z ⟨hzd, hzp, h1, h2⟩
     refine hout ⟨hzd.trans_le (hrρ.trans (min_le_left _ _)), hzp, h1, Or.inl ?_⟩
@@ -173,7 +173,7 @@ theorem IsPlant.exists_gap (hΓ : IsPlant Γ) (hC : C.IsCycle)
       _ = r / 2 := by field_simp
       _ < r := half_lt_self hr
   set q := D.pos x + s * D.dir x a with hq
-  have hqcl : q ∈ closure (D.gap x a r) := add_mul_mem_closure_sector hd hs0 hsr
+  have hqcl : q ∈ closure (D.gap x a r) := add_mul_mem_closure_diskSector hd hs0 hsr
   have hqseg : q ∈ D.seg s(x, a) := by
     rw [seg_mk, segment_eq_image']
     exact ⟨s, ⟨hs0.le, hs1.le⟩, by simp only [hq, PlaneDrawing.dir, Complex.real_smul]⟩
@@ -251,7 +251,7 @@ theorem IsPlant.exists_badCycles_subset (hΓ : IsPlant Γ) (hC : C.IsCycle)
       Disjoint D.image (D.inside c) → Disjoint (Ω x) (D.inside c) :=
     fun x hx => ((hgap x hx).2.2 r hr (hrρ x)).2.2
   have hΩΩ : ∀ x y, x ≠ y → Disjoint (Ω x) (Ω y) := fun x y hxy =>
-    (ball_disjoint_ball (hrd x y hxy)).mono sector_subset_ball sector_subset_ball
+    (ball_disjoint_ball (hrd x y hxy)).mono diskSector_subset_ball diskSector_subset_ball
   have hinsΩ : ∀ x ∈ C.support, ∀ y ∈ C.support, x ≠ y →
       Disjoint (insert (D.pos x) (Ω x)) (insert (D.pos y) (Ω y)) := by
     intro x hx y hy hxy
@@ -262,18 +262,18 @@ theorem IsPlant.exists_badCycles_subset (hΓ : IsPlant Γ) (hC : C.IsCycle)
     · exact (hΩD x hx).ne_of_mem hzx (hzy ▸ D.pos_mem_image y) rfl
     · exact (hΩΩ x y hxy).ne_of_mem hzx hzy rfl
   -- The drawing of each piece, in a wedge inside its gap.
-  have hE' : ∀ x, ∃ E : (Γ.induce (piece K att x)).PlaneDrawing, E.IsRegular ∧
-      (x ∈ C.support → E.pos ⟨x, mem_piece_self K att x⟩ = D.pos x ∧
+  have hE' : ∀ x, ∃ E : (Γ.induce (attachedPiece K att x)).PlaneDrawing, E.IsRegular ∧
+      (x ∈ C.support → E.pos ⟨x, mem_attachedPiece_self K att x⟩ = D.pos x ∧
         E.image ⊆ insert (D.pos x) (Ω x)) := by
     intro x
-    have hcac : (Γ.induce (piece K att x)).IsCactus :=
+    have hcac : (Γ.induce (attachedPiece K att x)).IsCactus :=
       (isPlant_iff_isCactus.1 hΓ).induce (hconn x)
     by_cases hx : x ∈ C.support
     · obtain ⟨hxa, hpos, -⟩ := hgap x hx
       obtain ⟨d, hd, θ, hθ, hθπ, hw⟩ :=
-        exists_wedge_subset_sector (p := D.pos x) (r := r) (D.dir_ne_zero hxa.ne) hpos
-      obtain ⟨E, hEreg, hEx, hEim⟩ := hcac.exists_isRegular_image_subset_wedge
-        ⟨x, mem_piece_self K att x⟩ (D.pos x) d hd hθ hθπ hr
+        exists_openWedge_subset_diskSector (p := D.pos x) (r := r) (D.dir_ne_zero hxa.ne) hpos
+      obtain ⟨E, hEreg, hEx, hEim⟩ := hcac.exists_isRegular_image_subset_openWedge
+        ⟨x, mem_attachedPiece_self K att x⟩ (D.pos x) d hd hθ hθπ hr
       exact ⟨E, hEreg, fun _ => ⟨hEx, hEim.trans (insert_subset_insert (hw r le_rfl))⟩⟩
     · obtain ⟨E, hEreg⟩ := hcac.exists_isRegular
       exact ⟨E, hEreg, fun h => absurd h hx⟩
@@ -296,26 +296,28 @@ theorem IsPlant.exists_badCycles_subset (hΓ : IsPlant Γ) (hC : C.IsCycle)
   · -- A cycle through a moved vertex: its inside is in the wedge of one piece, which is regular.
     exfalso
     obtain ⟨v, hvc, hvK⟩ := hcK
-    have hT : ∀ ⦃u w : W⦄, u ∈ piece K att (att v) → u ≠ att v → Γ.Adj u w →
-        w ∈ piece K att (att v) := by
+    have hT : ∀ ⦃u w : W⦄, u ∈ attachedPiece K att (att v) → u ≠ att v → Γ.Adj u w →
+        w ∈ attachedPiece K att (att v) := by
       intro u w hu hux h
       rcases hu with hu | ⟨huK, hux'⟩
       · exact absurd hu hux
       · rcases hadj huK h with ⟨hwK, hw⟩ | hw
         · exact Or.inr ⟨hwK, hw.trans hux'⟩
         · exact Or.inl (hw.trans hux')
-    have hsupp : ∀ w ∈ c.support, w ∈ piece K att (att v) :=
-      support_subset_of_isCycle hT (mem_piece_self K att (att v)) hc hvc (mem_piece_att hvK)
+    have hsupp : ∀ w ∈ c.support, w ∈ attachedPiece K att (att v) :=
+      support_subset_of_isCycle hT (mem_attachedPiece_self K att (att v)) hc hvc
+        (mem_attachedPiece_att hvK)
         (fun h => hattK v hvK (by rwa [← h]))
     have hc' : (c.induce _ hsupp).IsCycle := by
-      refine Walk.IsCycle.of_map (f := (Embedding.induce (G := Γ) (piece K att (att v))).toHom) ?_
+      refine Walk.IsCycle.of_map
+        (f := (Embedding.induce (G := Γ) (attachedPiece K att (att v))).toHom) ?_
       rw [Walk.map_induce]
       exact hc
     have hins : (E (att v)).inside (c.induce _ hsupp) = D'.inside c :=
       D'.inside_induce (E (att v)) (fun w hw => (hD'P v hvK w hw).symm) c hsupp
     have hinsub : D'.inside c ⊆ insert (D.pos (att v)) (Ω (att v)) := by
       rw [← hins]
-      exact inside_subset_insert_sector hr
+      exact inside_subset_insert_diskSector hr
         (((E (att v)).polygon_subset_image _).trans (hEsub v hvK))
     obtain ⟨y, hyimg, hyin⟩ := Set.not_disjoint_iff.1 hbad'
     have hyE : y ∈ (E (att v)).image := by

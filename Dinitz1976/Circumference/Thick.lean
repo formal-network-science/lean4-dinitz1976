@@ -123,13 +123,15 @@ theorem IsPlant.thick_of_contourProperties (hΓ : IsPlant Γ) {D : Γ.PlaneDrawi
   have hJ := hε.isSimpleClosedCurve
   set M := D.contour T ε
   have hcl : closure M.inside = thickRegion D T ε := by
-    rw [closure_eq_self_union_frontier, hJ.frontier_inside, thickRegion, union_comm]
+    rw [closure_eq_self_union_frontier, frontier_inside_of_isSimpleClosedCurve hJ, thickRegion,
+      union_comm]
   -- A point of `M` is in the closure of the outside, so it is not interior to `Ω`.
   have hint : interior (thickRegion D T ε) = M.inside := by
-    refine Subset.antisymm (fun z hz => ?_) (interior_maximal subset_union_right hJ.isOpen_inside)
+    refine Subset.antisymm (fun z hz => ?_)
+      (interior_maximal subset_union_right (isOpen_inside_of_isSimpleClosedCurve hJ))
     rcases (interior_subset hz : z ∈ thickRegion D T ε) with hzM | hzi
     · have hzo : z ∈ closure M.outside :=
-        frontier_subset_closure (hJ.frontier_outside.symm ▸ hzM)
+        frontier_subset_closure ((frontier_outside_of_isSimpleClosedCurve hJ).symm ▸ hzM)
       obtain ⟨y, hy, hyo⟩ := mem_closure_iff.1 hzo _ isOpen_interior hz
       rcases interior_subset hy with h | h
       · exact absurd hyo ((disjoint_outside M).notMem_of_mem_left h)

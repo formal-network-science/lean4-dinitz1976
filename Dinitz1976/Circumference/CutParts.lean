@@ -14,7 +14,7 @@ The partition is made by a cross-cut of `Ω` through the edges of the cut, from 
 (`SimpleGraph.PlaneDrawing.ContourProperties.crossCut_bridge`); for a two-edge cut, whose edges lie on
 one simple cycle, an arc across the first edge, inside the cycle to the second edge, and across it
 (`SimpleGraph.PlaneDrawing.ContourProperties.crossCut_cycle`). By the theorem on theta curves
-(`Janiszewski.IsSimpleClosedCurve.exists_split_inside`), it splits the inside of `M` into two connected
+(`Set.exists_split_inside_of_isSimpleClosedCurve`), it splits the inside of `M` into two connected
 open sets, bounded by the cross-cut and one or the other of the two arcs into which its ends part `M`.
 The cross-cut meets the drawing only in the middles of the cut edges, so the drawing of each side of
 the cut, which is connected, lies in one part; near the middle of a cut edge the cross-cut is the line
@@ -63,7 +63,7 @@ theorem IsPlant.cut_parts_of_crossCut (hΓ : IsPlant Γ) {D : Γ.PlaneDrawing} (
       Ω₁ ∪ Ω₂ = thickRegion D T ε ∧ Ω₁ ∩ Ω₂ = L ∧
       IsArc M₁ p q ∧ IsArc M₂ p q ∧ M₁ ∩ M₂ = {p, q} ∧ M₁ ∪ M₂ = D.contour T ε ∧
       M₁ ⊆ Ω₁ ∧ M₂ ⊆ Ω₂ ∧
-      Γ.imageOn D.pos S ⊆ Ω₁ \ Ω₂ ∧ Γ.imageOn D.pos Sᶜ ⊆ Ω₂ \ Ω₁ ∧
+      Γ.straightImageOn D.pos S ⊆ Ω₁ \ Ω₂ ∧ Γ.straightImageOn D.pos Sᶜ ⊆ Ω₂ \ Ω₁ ∧
       (∀ k, (T.dart k).2 ∈ S → D.cornerIn ε (T.dart k).2 (T.dart k).1 ∈ M₁ \ {p, q}) ∧
       ∀ k, (T.dart k).2 ∉ S → D.cornerIn ε (T.dart k).2 (T.dart k).1 ∈ M₂ \ {p, q} := by
   set M := D.contour T ε with hMdef
@@ -73,7 +73,7 @@ theorem IsPlant.cut_parts_of_crossCut (hΓ : IsPlant Γ) {D : Γ.PlaneDrawing} (
   have hpL : p ∈ L := hL.left_mem
   have hqL : q ∈ L := hL.right_mem
   obtain ⟨A₁, A₂, D₁, D₂, hA₁, hA₂, hAI, hAU, hD₁o, hD₁c, hD₂o, hD₂c, hdisj, hDU, hf₁, hf₂⟩ :=
-    hJ.exists_split_inside hpM hqM hL hLin
+    exists_split_inside_of_isSimpleClosedCurve hJ hpM hqM hL hLin
   have hin : D.image ⊆ M.inside := hε.image_subset_inside
   have hsegimg : ∀ {u v : W}, Γ.Adj u v → segment ℝ (D.pos u) (D.pos v) ⊆ D.image :=
     fun h => D.seg_subset_image (e := s(_, _)) h
@@ -140,7 +140,7 @@ theorem IsPlant.cut_parts_of_crossCut (hΓ : IsPlant Γ) {D : Γ.PlaneDrawing} (
   set m := midpoint ℝ (D.pos a) (D.pos b) with hmdef
   have hmL : m ∈ L := (hball m (mem_ball_self hρ)).2 (by rw [sub_self, zero_mul, Complex.zero_re])
   have hmin : m ∈ M.inside := hin (hsegimg hab (midpoint_mem_segment _ _))
-  obtain ⟨ρ', hρ', hρ'in⟩ := Metric.isOpen_iff.1 hJ.isOpen_inside m hmin
+  obtain ⟨ρ', hρ', hρ'in⟩ := Metric.isOpen_iff.1 (isOpen_inside_of_isSimpleClosedCurve hJ) m hmin
   have hρ₀ : 0 < min ρ ρ' := lt_min hρ hρ'
   have hhalf := Complex.halfDisk_subset_or hD₁o hD₂o hdisj hDU
     (frontier_subset_closure (by rw [hf₁]; exact Or.inl hmL))
@@ -237,7 +237,7 @@ theorem IsPlant.cut_parts_of_crossCut (hΓ : IsPlant Γ) {D : Γ.PlaneDrawing} (
         Ω₁ ∪ Ω₂ = thickRegion D T ε ∧ Ω₁ ∩ Ω₂ = L ∧
         IsArc M₁ p q ∧ IsArc M₂ p q ∧ M₁ ∩ M₂ = {p, q} ∧ M₁ ∪ M₂ = D.contour T ε ∧
         M₁ ⊆ Ω₁ ∧ M₂ ⊆ Ω₂ ∧
-        Γ.imageOn D.pos S ⊆ Ω₁ \ Ω₂ ∧ Γ.imageOn D.pos Sᶜ ⊆ Ω₂ \ Ω₁ ∧
+        Γ.straightImageOn D.pos S ⊆ Ω₁ \ Ω₂ ∧ Γ.straightImageOn D.pos Sᶜ ⊆ Ω₂ \ Ω₁ ∧
         (∀ k, (T.dart k).2 ∈ S → D.cornerIn ε (T.dart k).2 (T.dart k).1 ∈ M₁ \ {p, q}) ∧
         ∀ k, (T.dart k).2 ∉ S → D.cornerIn ε (T.dart k).2 (T.dart k).1 ∈ M₂ \ {p, q} := by
     intro E₁ E₂ B₁ B₂ hE₁o hE₁c hE₂o hE₂c hEd hEU hfE₁ hfE₂ hB₁ hB₂ hBI hBU hvE₁ hvE₂
@@ -404,7 +404,7 @@ theorem IsPlant.cut_parts (hΓ : IsPlant Γ) {D : Γ.PlaneDrawing} (hD : D.IsReg
       Ω₁ ∪ Ω₂ = thickRegion D T ε ∧ Ω₁ ∩ Ω₂ = L ∧
       IsArc M₁ p q ∧ IsArc M₂ p q ∧ M₁ ∩ M₂ = {p, q} ∧ M₁ ∪ M₂ = D.contour T ε ∧
       M₁ ⊆ Ω₁ ∧ M₂ ⊆ Ω₂ ∧
-      Γ.imageOn D.pos S ⊆ Ω₁ \ Ω₂ ∧ Γ.imageOn D.pos Sᶜ ⊆ Ω₂ \ Ω₁ ∧
+      Γ.straightImageOn D.pos S ⊆ Ω₁ \ Ω₂ ∧ Γ.straightImageOn D.pos Sᶜ ⊆ Ω₂ \ Ω₁ ∧
       (∀ k, (T.dart k).2 ∈ S → D.cornerIn ε (T.dart k).2 (T.dart k).1 ∈ M₁ \ {p, q}) ∧
       ∀ k, (T.dart k).2 ∉ S → D.cornerIn ε (T.dart k).2 (T.dart k).1 ∈ M₂ \ {p, q} := by
   -- The middle of an edge of the cut is that of an edge from `S` to `Sᶜ`.
@@ -426,7 +426,8 @@ theorem IsPlant.cut_parts (hΓ : IsPlant Γ) {D : Γ.PlaneDrawing} (hD : D.IsReg
     obtain ⟨hedge, x, hx, y, hy, rfl⟩ := heS
     have hxy : Γ.Adj x y := hedge
     obtain ⟨hLa, hLM, hLin, hLimg, hmark, hloc⟩ :=
-      hε.crossCut_bridge hxy fun w c hc hmem => hcyc ⟨w, c, hc, hmem⟩
+      hε.crossCut_bridge hxy
+        ((isBridge_iff_forall_cycle_notMem hxy).2 fun w c hc hmem => hcyc ⟨w, c, hc, hmem⟩)
     obtain ⟨Ω₁, Ω₂, M₁, M₂, h⟩ := hΓ.cut_parts_of_crossCut T hε hS hLa hLM hLin (fun z hz => by
         rw [hLimg] at hz
         exact ⟨x, hx, y, hy, hxy, hz⟩) hmark ⟨x, y, hxy, iff_of_true hx hy, hloc⟩
