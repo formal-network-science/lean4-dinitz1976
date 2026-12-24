@@ -13,11 +13,13 @@ is kept. This gives a one-to-one map of the vertices of `Γ` to points of `O`, t
 needs: a proper cut parts `M`, and so `O`, into two arcs, which carry the points of the vertices of the
 two sides.
 
-Here the kept point of a vertex `v` is the image of its marked point `markPoint v` on `M`, the end of the
-offset segment of a dart of the outer face walk into `v`. A proper cut parts `M` into two arcs from `p` to
-`q` (`IsPlant.cut_parts`); on the circle their images without their ends are connected, so each lies in
-one of the two open arcs between the images of `p` and `q`, and as they cover the circle without these
-two points, they are these two open arcs. -/
+The points of `M` at a vertex `v` are the ends of the offset segments of the darts of the outer face walk
+into `v`. A proper cut parts `M` into two arcs from `p` to `q`, and all the points of `M` at the vertices
+of one side lie on one arc (`IsPlant.cut_parts`), so that the kept point can be any of them, as in the
+original. Here it is the marked point `markPoint v`, the end of the offset segment of one dart into `v`.
+On the circle the images of the two arcs without their ends are connected, so each lies in one of the
+two open arcs between the images of `p` and `q`, and as they cover the circle without these two points,
+they are these two open arcs. -/
 
 @[expose] public noncomputable section
 
@@ -33,8 +35,9 @@ variable {W : Type u} {Γ : SimpleGraph W}
 finite plant can be placed at distinct points of a circle so that the two sides of each proper cut are
 the vertices on the two open arcs between two points of the circle. The proof takes a regular drawing of
 the plant (`IsPlant.exists_isRegular`), its thickened region and boundary polygon `M`, homeomorphic to
-the circle (`IsPlant.thick`), and places each vertex at the image of its marked point on `M`; a proper cut
-parts `M` into two arcs that carry the marked points of the two sides (`IsPlant.cut_parts`). -/
+the circle (`IsPlant.thick`), and places each vertex at the image of one of its points on `M`, its marked
+point; a proper cut parts `M` into two arcs that carry all the points of `M` at the vertices of the two
+sides (`IsPlant.cut_parts`), so that the point kept for each vertex is arbitrary, as in the original. -/
 theorem IsPlant.circumference [Finite W] (hΓ : IsPlant Γ) (c : ℝ) :
     ∃ P : W → AddCircle (1 : ℝ), Function.Injective P ∧ ∀ S, (cPlant Γ c).IsProperCut S →
       ∃ a b, a ≠ b ∧ P ⁻¹' cIoo a b = S ∧ P ⁻¹' cIoo b a = Sᶜ := by
@@ -46,9 +49,8 @@ theorem IsPlant.circumference [Finite W] (hΓ : IsPlant Γ) (c : ℝ) :
   have hG := isPlant_iff_isCactus.1 hΓ
   obtain ⟨D, hD⟩ := hΓ.exists_isRegular
   obtain ⟨T⟩ := hD.nonempty_outerTour hG
-  obtain ⟨ε₀, hε₀, hprop⟩ := hD.exists_contourProperties hG T
-  have hε := hprop (ε₀ / 2) (half_pos hε₀) (half_lt_self hε₀)
-  obtain ⟨-, -, -, -, -, -, ⟨e⟩, -⟩ := hΓ.thick hD T hε
+  obtain ⟨ε₀, hε₀, hthick⟩ := hΓ.thick hD T
+  obtain ⟨hε, -, -, -, -, -, -, ⟨e⟩, -⟩ := hthick (ε₀ / 2) (half_pos hε₀) (half_lt_self hε₀)
   -- The circle onto the polygon `M`.
   set g : AddCircle (1 : ℝ) → ℂ := fun x => (e x : ℂ) with hgdef
   have hg : Topology.IsEmbedding g := Topology.IsEmbedding.subtypeVal.comp e.isEmbedding
@@ -61,8 +63,17 @@ theorem IsPlant.circumference [Finite W] (hΓ : IsPlant Γ) (c : ℝ) :
   let P : W → AddCircle (1 : ℝ) := fun v => e.symm ⟨D.markPoint T (ε₀ / 2) v, hε.markPoint_mem v⟩
   have hgP : ∀ v, g (P v) = D.markPoint T (ε₀ / 2) v := fun v => hgs _ _
   refine ⟨P, fun u v h => hε.markPoint_injective (by rw [← hgP u, ← hgP v, h]), fun S hS => ?_⟩
-  obtain ⟨L, Ω₁, Ω₂, M₁, M₂, p, q, -, -, -, -, -, hM₁, hM₂, -, hMU, -, -, -, -, hmk₁, hmk₂⟩ :=
+  obtain ⟨L, Ω₁, Ω₂, M₁, M₂, p, q, -, -, -, -, -, -, -, hM₁, hM₂, -, hMU, -, -, -, -, hck₁, hck₂⟩ :=
     hΓ.cut_parts hD T hε hS
+  -- The marked point of a vertex is one of its points on `M`.
+  have hmk₁ : ∀ v ∈ S, D.markPoint T (ε₀ / 2) v ∈ M₁ \ {p, q} := fun v hv => by
+    obtain ⟨k, rfl, heq⟩ := markPoint_eq_of_exists (ε := ε₀ / 2) (T.exists_snd_eq hG hD v)
+    rw [heq]
+    exact hck₁ k hv
+  have hmk₂ : ∀ v ∉ S, D.markPoint T (ε₀ / 2) v ∈ M₂ \ {p, q} := fun v hv => by
+    obtain ⟨k, rfl, heq⟩ := markPoint_eq_of_exists (ε := ε₀ / 2) (T.exists_snd_eq hG hD v)
+    rw [heq]
+    exact hck₂ k hv
   have hpM : p ∈ D.contour T (ε₀ / 2) := hMU ▸ Or.inl hM₁.left_mem
   have hqM : q ∈ D.contour T (ε₀ / 2) := hMU ▸ Or.inl hM₁.right_mem
   set a := e.symm ⟨p, hpM⟩

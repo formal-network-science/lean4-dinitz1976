@@ -106,18 +106,10 @@ theorem IsPlant.ncard_dart_eq (hΓ : IsPlant Γ) {D : Γ.PlaneDrawing} (hD : D.I
       · exact ⟨Or.inl rfl, D.isOuterDart_of_isBridge hb⟩
       · exact ⟨Or.inr rfl, D.isOuterDart_of_isBridge hb'⟩
 
-/-- **The thickened drawing and its boundary polygon** (`thick`), p. 305. Let `D` be a regular
-drawing of the plant `Γ`, `T` its outer face walk, and `ε > 0` small, so that the contour `M` at
-distance `ε` has the properties `SimpleGraph.PlaneDrawing.ContourProperties` (which hold for all small
-`ε`, `SimpleGraph.PlaneDrawing.IsRegular.exists_contourProperties`). Then the region `Ω`, `M` with its
-inside, is closed; its interior contains the drawing and the insides of the cycles; its boundary is
-`M`, a simple closed curve homeomorphic to the circle. The sides of `M` are the offset segments of the
-darts of the outer face walk (`SimpleGraph.PlaneDrawing.contour`), parallel to their edges
-(`SimpleGraph.PlaneDrawing.ContourProperties.offsetSeg_eq`): one for each cyclic edge and two for each
-non-cyclic edge. The arcs of radius `ε` that join the offset segments at the gaps of angle at least
-`π` are the curvature near the vertices that the original neglects. -/
-theorem IsPlant.thick (hΓ : IsPlant Γ) {D : Γ.PlaneDrawing} (hD : D.IsRegular) (T : D.OuterTour)
-    {ε : ℝ} (hε : D.ContourProperties T ε) :
+/-- The properties of the region `Ω` and its boundary polygon `M`, at a distance `ε` at which the
+contour `M` has the properties `SimpleGraph.PlaneDrawing.ContourProperties`. -/
+theorem IsPlant.thick_of_contourProperties (hΓ : IsPlant Γ) {D : Γ.PlaneDrawing}
+    (hD : D.IsRegular) (T : D.OuterTour) {ε : ℝ} (hε : D.ContourProperties T ε) :
     IsClosed (thickRegion D T ε) ∧ frontier (thickRegion D T ε) = D.contour T ε ∧
       interior (thickRegion D T ε) = (D.contour T ε).inside ∧
       D.image ⊆ interior (thickRegion D T ε) ∧
@@ -152,5 +144,35 @@ theorem IsPlant.thick (hΓ : IsPlant Γ) {D : Γ.PlaneDrawing} (hD : D.IsRegular
     let e : Circle ≃ₜ range f :=
       (show Continuous (Equiv.ofInjective f hi) from hf.subtype_mk _).homeoOfEquivCompactToT2
     exact ⟨(AddCircle.homeomorphCircle one_ne_zero).trans (e.trans (Homeomorph.setCongr hfM))⟩
+
+/-- **The thickened drawing and its boundary polygon** (`thick`), p. 305. Let `D` be a regular
+drawing of the plant `Γ` and `T` its outer face walk. For every small `ε > 0`, the contour `M` at
+distance `ε` has the properties `SimpleGraph.PlaneDrawing.ContourProperties`
+(`SimpleGraph.PlaneDrawing.IsRegular.exists_contourProperties`), and the region `Ω`, `M` with its
+inside, is closed; its interior contains the drawing and the insides of the cycles; its boundary is
+`M`, a simple closed curve homeomorphic to the circle. The sides of `M` are the offset segments of the
+darts of the outer face walk (`SimpleGraph.PlaneDrawing.contour`), parallel to their edges
+(`SimpleGraph.PlaneDrawing.ContourProperties.offsetSeg_eq`): one for each cyclic edge and two for each
+non-cyclic edge. The arcs of radius `ε` that join the offset segments at the gaps of angle at least
+`π` are the curvature near the vertices that the original neglects.
+
+The original's `Ω` is the closed `ε`-neighbourhood of the drawing with the insides of the cycles. Here
+`Ω` is taken as the closed region bounded by `M` (`thickRegion`); its identification with that
+neighbourhood is neither proved nor used. -/
+theorem IsPlant.thick (hΓ : IsPlant Γ) {D : Γ.PlaneDrawing} (hD : D.IsRegular) (T : D.OuterTour) :
+    ∃ ε₀ > 0, ∀ ε, 0 < ε → ε < ε₀ → D.ContourProperties T ε ∧
+      IsClosed (thickRegion D T ε) ∧ frontier (thickRegion D T ε) = D.contour T ε ∧
+      interior (thickRegion D T ε) = (D.contour T ε).inside ∧
+      D.image ⊆ interior (thickRegion D T ε) ∧
+      (∀ ⦃w : W⦄ (c : Γ.Walk w w), c.IsCycle → D.inside c ⊆ interior (thickRegion D T ε)) ∧
+      Janiszewski.IsSimpleClosedCurve (D.contour T ε) ∧
+      Nonempty (AddCircle (1 : ℝ) ≃ₜ D.contour T ε) ∧
+      ∀ e ∈ Γ.edgeSet,
+        (IsCyclicEdge Γ e → {k | s((T.dart k).1, (T.dart k).2) = e}.ncard = 1) ∧
+          (¬ IsCyclicEdge Γ e → {k | s((T.dart k).1, (T.dart k).2) = e}.ncard = 2) := by
+  have : Nontrivial W := ⟨⟨(T.dart 0).1, (T.dart 0).2, T.ne 0⟩⟩
+  obtain ⟨ε₀, hε₀, h⟩ := hD.exists_contourProperties (isPlant_iff_isCactus.1 hΓ) T
+  exact ⟨ε₀, hε₀, fun ε hε hεε₀ =>
+    ⟨h ε hε hεε₀, hΓ.thick_of_contourProperties hD T (h ε hε hεε₀)⟩⟩
 
 end Dinitz1976

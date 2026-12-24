@@ -19,8 +19,9 @@ open sets, bounded by the cross-cut and one or the other of the two arcs into wh
 The cross-cut meets the drawing only in the middles of the cut edges, so the drawing of each side of
 the cut, which is connected, lies in one part; near the middle of a cut edge the cross-cut is the line
 perpendicular to the edge, so the two halves of the edge, and with them the two sides, lie in different
-parts (`Complex.halfDisk_subset_or`). The segment from a vertex to its marked point on `M` misses the
-cross-cut, so the marked point lies on the arc of the part of the vertex. -/
+parts (`Complex.halfDisk_subset_or`). The segment from a vertex to each of its points on `M`, the end
+of the offset segment of a dart of the outer face walk into the vertex, misses the cross-cut, so that
+point lies on the arc of the part of the vertex. -/
 
 @[expose] public noncomputable section
 
@@ -45,23 +46,26 @@ theorem IsPlant.exists_dart_eq (hΓ : IsPlant Γ) {D : Γ.PlaneDrawing} (hD : D.
     exact ⟨k, by rw [hk, Sym2.eq_swap]⟩
 
 /-- The parts of the region and of its boundary that a cross-cut `L` makes, when `L` meets the drawing
-only in the middles of the edges of the cut `(S, Sᶜ)`, misses the segments from the vertices to their
-marked points, and is, near the middle of one edge of the cut, the line perpendicular to it. -/
+only in the middles of the edges of the cut `(S, Sᶜ)`, misses the segment from the head of each dart of
+the outer face walk to the end of its offset segment, and is, near the middle of one edge of the cut,
+the line perpendicular to it. -/
 theorem IsPlant.cut_parts_of_crossCut (hΓ : IsPlant Γ) {D : Γ.PlaneDrawing} (T : D.OuterTour)
     {ε : ℝ} (hε : D.ContourProperties T ε) {c : ℝ} {S : Set W} (hS : (cPlant Γ c).IsProperCut S)
     {L : Set ℂ} {p q : ℂ} (hL : IsArc L p q) (hLM : L ∩ D.contour T ε = {p, q})
     (hLin : L \ {p, q} ⊆ (D.contour T ε).inside)
     (hLimg : ∀ z ∈ L ∩ D.image, ∃ a ∈ S, ∃ b ∉ S, Γ.Adj a b ∧ z = midpoint ℝ (D.pos a) (D.pos b))
-    (hmark : ∀ w, Disjoint L (segment ℝ (D.pos w) (D.markPoint T ε w)))
+    (hmark : ∀ k, Disjoint L (segment ℝ (D.pos (T.dart k).2) (D.cornerIn ε (T.dart k).2 (T.dart k).1)))
     (hcross : ∃ a b, Γ.Adj a b ∧ (a ∈ S ↔ b ∉ S) ∧ ∃ ρ > 0,
       ∀ z ∈ ball (midpoint ℝ (D.pos a) (D.pos b)) ρ,
         (z ∈ L ↔ ((z - midpoint ℝ (D.pos a) (D.pos b)) * conj (D.pos b - D.pos a)).re = 0)) :
     ∃ (Ω₁ Ω₂ M₁ M₂ : Set ℂ),
-      IsConnected Ω₁ ∧ IsConnected Ω₂ ∧ Ω₁ ∪ Ω₂ = thickRegion D T ε ∧ Ω₁ ∩ Ω₂ = L ∧
+      IsClosed Ω₁ ∧ IsClosed Ω₂ ∧ IsConnected Ω₁ ∧ IsConnected Ω₂ ∧
+      Ω₁ ∪ Ω₂ = thickRegion D T ε ∧ Ω₁ ∩ Ω₂ = L ∧
       IsArc M₁ p q ∧ IsArc M₂ p q ∧ M₁ ∩ M₂ = {p, q} ∧ M₁ ∪ M₂ = D.contour T ε ∧
       M₁ ⊆ Ω₁ ∧ M₂ ⊆ Ω₂ ∧
       Γ.imageOn D.pos S ⊆ Ω₁ \ Ω₂ ∧ Γ.imageOn D.pos Sᶜ ⊆ Ω₂ \ Ω₁ ∧
-      (∀ v ∈ S, D.markPoint T ε v ∈ M₁ \ {p, q}) ∧ ∀ v ∉ S, D.markPoint T ε v ∈ M₂ \ {p, q} := by
+      (∀ k, (T.dart k).2 ∈ S → D.cornerIn ε (T.dart k).2 (T.dart k).1 ∈ M₁ \ {p, q}) ∧
+      ∀ k, (T.dart k).2 ∉ S → D.cornerIn ε (T.dart k).2 (T.dart k).1 ∈ M₂ \ {p, q} := by
   set M := D.contour T ε with hMdef
   have hJ := hε.isSimpleClosedCurve
   have hpM : p ∈ M := (show p ∈ L ∩ M by rw [hLM]; exact Or.inl rfl).2
@@ -229,12 +233,13 @@ theorem IsPlant.cut_parts_of_crossCut (hΓ : IsPlant Γ) {D : Γ.PlaneDrawing} (
       frontier E₂ = L ∪ B₂ → IsArc B₁ p q → IsArc B₂ p q → B₁ ∩ B₂ = {p, q} → B₁ ∪ B₂ = M →
       (∀ v ∈ S, D.pos v ∈ E₁) → (∀ v ∉ S, D.pos v ∈ E₂) →
       ∃ (Ω₁ Ω₂ M₁ M₂ : Set ℂ),
-        IsConnected Ω₁ ∧ IsConnected Ω₂ ∧ Ω₁ ∪ Ω₂ = thickRegion D T ε ∧ Ω₁ ∩ Ω₂ = L ∧
+        IsClosed Ω₁ ∧ IsClosed Ω₂ ∧ IsConnected Ω₁ ∧ IsConnected Ω₂ ∧
+        Ω₁ ∪ Ω₂ = thickRegion D T ε ∧ Ω₁ ∩ Ω₂ = L ∧
         IsArc M₁ p q ∧ IsArc M₂ p q ∧ M₁ ∩ M₂ = {p, q} ∧ M₁ ∪ M₂ = D.contour T ε ∧
         M₁ ⊆ Ω₁ ∧ M₂ ⊆ Ω₂ ∧
         Γ.imageOn D.pos S ⊆ Ω₁ \ Ω₂ ∧ Γ.imageOn D.pos Sᶜ ⊆ Ω₂ \ Ω₁ ∧
-        (∀ v ∈ S, D.markPoint T ε v ∈ M₁ \ {p, q}) ∧
-        ∀ v ∉ S, D.markPoint T ε v ∈ M₂ \ {p, q} := by
+        (∀ k, (T.dart k).2 ∈ S → D.cornerIn ε (T.dart k).2 (T.dart k).1 ∈ M₁ \ {p, q}) ∧
+        ∀ k, (T.dart k).2 ∉ S → D.cornerIn ε (T.dart k).2 (T.dart k).1 ∈ M₂ \ {p, q} := by
     intro E₁ E₂ B₁ B₂ hE₁o hE₁c hE₂o hE₂c hEd hEU hfE₁ hfE₂ hB₁ hB₂ hBI hBU hvE₁ hvE₂
     have hE₁in : E₁ ⊆ M.inside \ L := hEU ▸ subset_union_left
     have hE₂in : E₂ ⊆ M.inside \ L := hEU ▸ subset_union_right
@@ -277,11 +282,12 @@ theorem IsPlant.cut_parts_of_crossCut (hΓ : IsPlant Γ) {D : Γ.PlaneDrawing} (
       · exact h
       · exact absurd (h (left_mem_segment _ _ _)) (hEE'.notMem_of_mem_left hu)
     have hmarkE : ∀ {E E' B : Set ℂ}, IsOpen E → IsOpen E' → Disjoint E E' →
-        E ∪ E' = M.inside \ L → closure E = E ∪ (L ∪ B) → ∀ v, D.pos v ∈ E →
-        D.markPoint T ε v ∈ B \ {p, q} := by
-      intro E E' B hEo hE'o hEE' hEE'U hclE v hv
-      set y := D.markPoint T ε v
-      have hyM : y ∈ M := hε.markPoint_mem v
+        E ∪ E' = M.inside \ L → closure E = E ∪ (L ∪ B) → ∀ k, D.pos (T.dart k).2 ∈ E →
+        D.cornerIn ε (T.dart k).2 (T.dart k).1 ∈ B \ {p, q} := by
+      intro E E' B hEo hE'o hEE' hEE'U hclE k hv
+      set v := (T.dart k).2
+      set y := D.cornerIn ε (T.dart k).2 (T.dart k).1
+      have hyM : y ∈ M := cornerIn_mem_contour ε k
       have hvin : D.pos v ∈ M.inside := hin (D.pos_mem_image v)
       have hvy : D.pos v ≠ y := fun h => hinM hvin (h ▸ hyM)
       have hKseg : insert (D.pos v) (openSegment ℝ (D.pos v) y) ⊆ segment ℝ (D.pos v) y :=
@@ -293,21 +299,21 @@ theorem IsPlant.cut_parts_of_crossCut (hΓ : IsPlant Γ) {D : Γ.PlaneDrawing} (
         refine disjoint_left.2 fun z hz hzM => ?_
         have hzy : z = y := by
           have : z ∈ segment ℝ (D.pos v) y ∩ M := ⟨hKseg hz, hzM⟩
-          rwa [hε.segment_markPoint_inter_contour v] at this
+          rwa [hε.segment_cornerIn_inter_contour k] at this
         subst hzy
         rcases hz with h | h
         · exact hvy h.symm
         · exact hvy (right_mem_openSegment_iff.1 h)
       have hKin := hKc.subset_inside hKM (mem_insert _ _) hvin
       have hKL : Disjoint (insert (D.pos v) (openSegment ℝ (D.pos v) y)) L :=
-        ((hmark v).symm.mono_left hKseg)
+        ((hmark k).symm.mono_left hKseg)
       have hKE : insert (D.pos v) (openSegment ℝ (D.pos v) y) ⊆ E := by
         rcases hKc.subset_or_subset hEo hE'o hEE' (by
             rw [hEE'U]
             exact fun z hz => ⟨hKin hz, disjoint_left.1 hKL hz⟩) with h | h
         · exact h
         · exact absurd (h (mem_insert _ _)) (hEE'.notMem_of_mem_left hv)
-      have hyL : y ∉ L := disjoint_right.1 (hmark v) (right_mem_segment _ _ _)
+      have hyL : y ∉ L := disjoint_right.1 (hmark k) (right_mem_segment _ _ _)
       have hycl : y ∈ closure E := closure_mono (fun z hz => hKE (Or.inr hz)) (by
         rw [closure_openSegment]; exact right_mem_segment _ _ _)
       rw [hclE] at hycl
@@ -327,9 +333,10 @@ theorem IsPlant.cut_parts_of_crossCut (hΓ : IsPlant Γ) {D : Γ.PlaneDrawing} (
       · exact hEd.notMem_of_mem_left h hz
       · exact (hE₂in hz).2 h
       · exact hinM (hE₂in hz).1 (hBM₁ h)
-    refine ⟨closure E₁, closure E₂, B₁, B₂, hE₁c.closure, hE₂c.closure, ?_, ?_, hB₁, hB₂, hBI,
-      hBU, ?_, ?_, ?_, ?_, fun v hv => hmarkE hE₁o hE₂o hEd hEU hcl₁ v (hvE₁ v hv),
-      fun v hv => hmarkE hE₂o hE₁o hEd.symm (union_comm E₁ E₂ ▸ hEU) hcl₂ v (hvE₂ v hv)⟩
+    refine ⟨closure E₁, closure E₂, B₁, B₂, isClosed_closure, isClosed_closure, hE₁c.closure,
+      hE₂c.closure, ?_, ?_, hB₁, hB₂, hBI, hBU, ?_, ?_, ?_, ?_,
+      fun k hk => hmarkE hE₁o hE₂o hEd hEU hcl₁ k (hvE₁ _ hk),
+      fun k hk => hmarkE hE₂o hE₁o hEd.symm (union_comm E₁ E₂ ▸ hEU) hcl₂ k (hvE₂ _ hk)⟩
     · rw [hcl₁, hcl₂, thickRegion]
       ext z
       constructor
@@ -383,18 +390,23 @@ theorem IsPlant.cut_parts_of_crossCut (hΓ : IsPlant Γ) {D : Γ.PlaneDrawing} (
 regular drawing of the plant `Γ`, `T` its outer face walk, and `ε > 0` small, so that the contour `M`
 at distance `ε` has the properties `SimpleGraph.PlaneDrawing.ContourProperties`. For every proper cut
 `(S, Sᶜ)` of `Γ`, a cross-cut `L` from `p` to `q` through the edges of the cut parts the region `Ω`
-(`thickRegion`) into two closed connected parts `Ω₁` and `Ω₂` with common boundary `L`, which contain
-the drawings of `S` and of `Sᶜ`, and parts `M` into two arcs `M₁ ⊆ Ω₁` and `M₂ ⊆ Ω₂` from `p` to `q`,
-which carry the marked points of the vertices of `S` and of `Sᶜ`. The original states the partition
-without an argument. -/
+(`thickRegion`) into two closed connected parts `Ω₁` and `Ω₂` that meet in `L`, which contain the
+drawings of `S` and of `Sᶜ`, and parts `M` into two arcs `M₁ ⊆ Ω₁` and `M₂ ⊆ Ω₂` from `p` to `q`,
+which carry the points of `M` at the vertices of `S` and of `Sᶜ`. The points of `M` at a vertex `v` are
+the corners of the gaps of `v` that the outer face walk passes, the ends
+(`SimpleGraph.PlaneDrawing.cornerIn`) of the offset segments of the darts of the walk into `v`: all of
+them lie on the arc of the side of `v`, as the original presumes when it keeps one arbitrary point of
+each vertex. The original states the partition without an argument. -/
 theorem IsPlant.cut_parts (hΓ : IsPlant Γ) {D : Γ.PlaneDrawing} (hD : D.IsRegular) (T : D.OuterTour)
     {ε : ℝ} (hε : D.ContourProperties T ε) {c : ℝ} {S : Set W} (hS : (cPlant Γ c).IsProperCut S) :
     ∃ (L Ω₁ Ω₂ M₁ M₂ : Set ℂ) (p q : ℂ), IsArc L p q ∧
-      IsConnected Ω₁ ∧ IsConnected Ω₂ ∧ Ω₁ ∪ Ω₂ = thickRegion D T ε ∧ Ω₁ ∩ Ω₂ = L ∧
+      IsClosed Ω₁ ∧ IsClosed Ω₂ ∧ IsConnected Ω₁ ∧ IsConnected Ω₂ ∧
+      Ω₁ ∪ Ω₂ = thickRegion D T ε ∧ Ω₁ ∩ Ω₂ = L ∧
       IsArc M₁ p q ∧ IsArc M₂ p q ∧ M₁ ∩ M₂ = {p, q} ∧ M₁ ∪ M₂ = D.contour T ε ∧
       M₁ ⊆ Ω₁ ∧ M₂ ⊆ Ω₂ ∧
       Γ.imageOn D.pos S ⊆ Ω₁ \ Ω₂ ∧ Γ.imageOn D.pos Sᶜ ⊆ Ω₂ \ Ω₁ ∧
-      (∀ v ∈ S, D.markPoint T ε v ∈ M₁ \ {p, q}) ∧ ∀ v ∉ S, D.markPoint T ε v ∈ M₂ \ {p, q} := by
+      (∀ k, (T.dart k).2 ∈ S → D.cornerIn ε (T.dart k).2 (T.dart k).1 ∈ M₁ \ {p, q}) ∧
+      ∀ k, (T.dart k).2 ∉ S → D.cornerIn ε (T.dart k).2 (T.dart k).1 ∈ M₂ \ {p, q} := by
   -- The middle of an edge of the cut is that of an edge from `S` to `Sᶜ`.
   have hcutmid : ∀ {a b : W}, s(a, b) ∈ cutEdgeSet Γ S → ∃ x ∈ S, ∃ y ∉ S, Γ.Adj x y ∧
       midpoint ℝ (D.pos a) (D.pos b) = midpoint ℝ (D.pos x) (D.pos y) := by
