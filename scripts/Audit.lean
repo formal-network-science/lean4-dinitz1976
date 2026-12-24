@@ -9,6 +9,127 @@ public meta import Lean.DocString
 -- paper's definitions under the library's names. Generate the lines of this repository with
 --   { find Dinitz1976 -name '*.lean'; cd palomar && find . -name Solution.lean; } |
 --     sed 's#^\./##; s/\.lean$//; s#/#.#g; s/^/import all /' | sort
+import all ContinuumTheory
+import all ContinuumTheory.Arc.Basic
+import all ContinuumTheory.Arc.Characterization
+import all ContinuumTheory.Arc.Circle
+import all ContinuumTheory.Arc.CollapseGaps
+import all ContinuumTheory.Arc.Concat
+import all ContinuumTheory.Arc.Defs
+import all ContinuumTheory.Arc.Matching
+import all ContinuumTheory.Arc.OfPath
+import all ContinuumTheory.Arc.OrderIso
+import all ContinuumTheory.Arc.Subtype
+import all ContinuumTheory.Continuum.BoundaryBumping
+import all ContinuumTheory.Continuum.ClosedComponent
+import all ContinuumTheory.Continuum.CompactQuotient
+import all ContinuumTheory.Continuum.Condensed
+import all ContinuumTheory.Continuum.CutPoint
+import all ContinuumTheory.Continuum.Defs
+import all ContinuumTheory.Continuum.NestedIntersection
+import all ContinuumTheory.Continuum.SelfSimilar
+import all ContinuumTheory.Continuum.Semicontinuum
+import all ContinuumTheory.Curve.ArcConnected
+import all ContinuumTheory.Curve.Defs
+import all ContinuumTheory.Curve.FiniteComponents
+import all ContinuumTheory.Curve.LocallyConnected
+import all ContinuumTheory.Curve.OrderTwo
+import all ContinuumTheory.Curve.Regular
+import all ContinuumTheory.Curve.Segments
+import all ContinuumTheory.Curve.TernaryDigits
+import all ContinuumTheory.Dendrite.Arc
+import all ContinuumTheory.Dendrite.ArcSystem
+import all ContinuumTheory.Dendrite.Basic
+import all ContinuumTheory.Dendrite.Circle
+import all ContinuumTheory.Dendrite.Components
+import all ContinuumTheory.Dendrite.Countable
+import all ContinuumTheory.Dendrite.Defs
+import all ContinuumTheory.Dendrite.DenseOnArcs
+import all ContinuumTheory.Dendrite.Interval
+import all ContinuumTheory.Dendrite.Limit
+import all ContinuumTheory.Dendrite.LimitCircle
+import all ContinuumTheory.Dendrite.LimitConnected
+import all ContinuumTheory.Dendrite.LimitInterval
+import all ContinuumTheory.Dendrite.LimitOrder
+import all ContinuumTheory.Dendrite.LimitTreeCurve
+import all ContinuumTheory.Dendrite.Order
+import all ContinuumTheory.Dendrite.Pruning
+import all ContinuumTheory.Dendrite.RareOrders
+import all ContinuumTheory.Order.CantorBendixson
+import all ContinuumTheory.Order.CantorRankOmega
+import all ContinuumTheory.Order.Defs
+import all ContinuumTheory.Order.DerivedSet
+import all ContinuumTheory.Order.DerivedSetLocal
+import all ContinuumTheory.Order.DerivedSetMap
+import all ContinuumTheory.Order.FrontierModification
+import all ContinuumTheory.Order.Genus
+import all ContinuumTheory.Order.GenusBounds
+import all ContinuumTheory.Order.LinearSet
+import all ContinuumTheory.Order.PlaneFan
+import all ContinuumTheory.Order.Semiregular
+import all ContinuumTheory.Order.TypeCriteria
+import all ContinuumTheory.PeanoContinuum.ArcConnected
+import all ContinuumTheory.PeanoContinuum.HahnMazurkiewicz
+import all ContinuumTheory.PeanoContinuum.LocallyPathConnected
+import all ContinuumTheory.PeanoContinuum.PropertyS
+import all ContinuumTheory.Plane.CompactLog
+import all ContinuumTheory.Plane.ContinuousLog
+import all ContinuumTheory.Plane.CountableDense
+import all ContinuumTheory.Plane.Decomposition
+import all ContinuumTheory.Plane.IncreasingExtension
+import all ContinuumTheory.Plane.JaniszewskiSpace
+import all ContinuumTheory.Plane.JordanCurve
+import all ContinuumTheory.Plane.MiddleCells
+import all ContinuumTheory.Plane.OnePointComplex
+import all ContinuumTheory.Plane.Sphere.Access
+import all ContinuumTheory.Plane.Sphere.CellPairing
+import all ContinuumTheory.Plane.Sphere.Characterization
+import all ContinuumTheory.Plane.Sphere.ClosedCurve
+import all ContinuumTheory.Plane.Sphere.CrossCut
+import all ContinuumTheory.Plane.Sphere.Refinement
+import all ContinuumTheory.Plane.Sphere.Separation
+import all ContinuumTheory.Plane.Sphere.Subdivision
+import all ContinuumTheory.Plane.SphereSeparation
+import all ContinuumTheory.Separation.Components
+import all ContinuumTheory.Separation.Defs
+import all ContinuumTheory.Separation.Subtype
+import all ContinuumTheory.TopologicalGraph.ArcGraph
+import all ContinuumTheory.TopologicalGraph.Classes
+import all ContinuumTheory.TopologicalGraph.Defs
+import all ContinuumTheory.TopologicalGraph.Order
+import all ContinuumTheory.TopologicalGraph.Union
+import all PlaneGraphs
+import all PlaneGraphs.Cactus.Blocks
+import all PlaneGraphs.Cactus.Contour.Corner
+import all PlaneGraphs.Cactus.Contour.CrossCut
+import all PlaneGraphs.Cactus.Contour.Defs
+import all PlaneGraphs.Cactus.Contour.Inside
+import all PlaneGraphs.Cactus.Contour.Main
+import all PlaneGraphs.Cactus.Contour.Mark
+import all PlaneGraphs.Cactus.Contour.Mid
+import all PlaneGraphs.Cactus.Contour.Pieces
+import all PlaneGraphs.Cactus.Contour.Scale
+import all PlaneGraphs.Cactus.Contour.Simple
+import all PlaneGraphs.Cactus.Defs
+import all PlaneGraphs.Cactus.Gluing
+import all PlaneGraphs.Cactus.Induce
+import all PlaneGraphs.Cactus.Tour
+import all PlaneGraphs.Cactus.Wedge
+import all PlaneGraphs.Cactus.WedgeSector
+import all PlaneGraphs.Drawing.Basic
+import all PlaneGraphs.Drawing.Cycle
+import all PlaneGraphs.Drawing.Defs
+import all PlaneGraphs.Drawing.Local
+import all PlaneGraphs.Drawing.OnSet
+import all PlaneGraphs.Drawing.Replace
+import all PlaneGraphs.Drawing.Rotation
+import all PlaneGraphs.Drawing.Straight
+import all PlaneGraphs.Subdivision
+import all PlaneGraphs.Topology.Cone
+import all PlaneGraphs.Topology.CrossCut
+import all PlaneGraphs.Topology.Inside
+import all PlaneGraphs.Topology.Sector
+import all PlaneGraphs.Topology.SectorComplement
 import all NetworkScience
 import all NetworkScience.ForMathlib.Algebra.BigOperators.FinPairs
 import all NetworkScience.ForMathlib.Algebra.BigOperators.Sym2
@@ -204,7 +325,8 @@ the paper's library and the Solution), but not the Challenge, or under the root 
 this repository requires. -/
 meta def isLibraryModule (m : Name) : Bool :=
   m != `Dinitz1976.Challenge &&
-    [`Dinitz1976, `NetSciGraphTheory, `NetworkScience].any (·.isPrefixOf m)
+    [`Dinitz1976, `PlaneGraphs, `ContinuumTheory, `NetSciGraphTheory, `NetworkScience].any
+      (·.isPrefixOf m)
 
 /-- The constants declared in the library. -/
 meta def libraryConstants (env : Environment) : NameSet := Id.run do
