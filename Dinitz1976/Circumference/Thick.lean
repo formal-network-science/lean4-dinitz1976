@@ -19,10 +19,11 @@ outer side, by the offset segment of each outer dart, parallel to its edge at di
 and, at each vertex, by the corner of the gap that the walk passes. At a gap of angle less than `π`, the
 offset segments of its two edges meet in a corner point; at a gap of angle at least `π` (at a vertex of
 degree one, for instance), they end at distance `ε` from the vertex and are joined by the arc of radius
-`ε` around it. These are the pieces of the boundary of the closed `ε`-neighbourhood of `τ` with the
-insides of the cycles: the arcs are the curvature near the vertices that the original neglects, and
-with each arc replaced by its chord `M` is the polygon of the original. The region `Ω` is `M` with its
-inside (`thickRegion`). -/
+`ε` around it. The arcs are the curvature near the vertices that the original neglects, and with each
+arc replaced by its chord `M` is the polygon of the original. The region `Ω` is taken as `M` with its
+inside, the closed region bounded by `M` (`thickRegion`). That this region is the closed
+`ε`-neighbourhood of `τ` with the insides of the cycles, as the original defines `Ω`, is neither proved
+nor used: the proof of the theorem needs only the region bounded by `M`. -/
 
 @[expose] public noncomputable section
 
@@ -34,8 +35,8 @@ universe u
 
 variable {W : Type u} {Γ : SimpleGraph W} [Finite W]
 
-/-- The region `Ω`: the contour `M = D.contour T ε` of the drawing `D` along its outer face walk `T`,
-with its inside. -/
+/-- The region `Ω`, taken as the closed region bounded by the contour `M = D.contour T ε` of the drawing
+`D` along its outer face walk `T`: `M` with its inside. -/
 def thickRegion (D : Γ.PlaneDrawing) (T : D.OuterTour) (ε : ℝ) : Set ℂ :=
   D.contour T ε ∪ (D.contour T ε).inside
 
