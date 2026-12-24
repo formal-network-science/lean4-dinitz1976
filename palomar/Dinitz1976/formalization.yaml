@@ -1,0 +1,236 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Dinitz, Karzanov and Lomonosov 1976: the structure of the minimum cuts of a graph"
+  description: >-
+    A Lean 4 formalization of E. A. Dinitz, A. V. Karzanov and M. V. Lomonosov, "On the structure of the
+    system of minimum edge cuts of a graph" (Nauka, Moscow, 1976; in Russian), from the original.
+
+
+    Proved: for every connected finite graph with positive edge weights there are a connected graph in
+    which two simple cycles share at most one vertex, called a plant and known today as a cactus, and a
+    map of the vertices to those of the plant, which represent all the minimum cuts: the map identifies
+    the vertices that no minimum cut separates, and the minimum cuts are the images of the cuts of the plant
+    that remove one edge on no cycle or two edges of one cycle. The vertices can be placed on a circle so
+    that each minimum cut parts them into two arcs, and a graph with n vertices has at most n(n - 1)/2
+    minimum cuts, with equality exactly for the cycles with equal weights, up to parallel edges.
+
+
+    The paper's constructions and proofs are formalized too: the tree of the minimum cuts that are parallel
+    to all the others, the lemma on a quadrangle, the cycles between neighboring cuts, the plant built from
+    them, and the proof of the disposition on a circle through a plane drawing of the plant (planar by the
+    Pontryagin-Kuratowski theorem, here proved for plants), with nothing inside its cycles, whose thickened
+    drawing is bounded by a simple closed curve that every proper cut parts into two arcs. Three claims are
+    false as printed and are proved in their closest correct form.
+  authors:
+    - "The-Anh Vu-Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "The-Anh Vu-Le"
+
+classification:
+  arxiv: ["math.CO", "cs.DM"]
+  msc2020: ["05C40", "05C21", "05C05", "05C10", "90C35"]
+
+sources:
+  - title: "On the structure of the system of minimum edge cuts of a graph"
+    authors:
+      - "Efim A. Dinitz"
+      - "Alexander V. Karzanov"
+      - "Michael V. Lomonosov"
+    id: "https://alexander-karzanov.net/ScannedOld/76_syst-min-cuts_001.pdf"
+    type: "article"
+    location: >-
+      In Russian: A. A. Fridman (ed.), Studies in Discrete Optimization (Issledovaniya po Diskretnoi
+      Optimizatsii), Nauka, Moscow, 1976, 290-306; English translation of Sections 1 to 5 by A. V. Karzanov,
+      https://alexander-karzanov.net/ScannedOld/76_cactus_transl.pdf
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+  - title: "Sur le probleme des courbes gauches en topologie"
+    authors:
+      - "Kazimierz Kuratowski"
+    id: "doi:10.4064/fm-15-1-271-283"
+    type: "article"
+    location: "Fundamenta Mathematicae 15 (1930), 271-283"
+    relationship: "background"
+    note: >-
+      The Pontryagin-Kuratowski theorem, which the paper names without a reference and uses for plants only.
+      The case of plants is proved by a direct construction (a regular drawing of a cactus inside a wedge, in
+      the package PlaneGraphs); the general theorem is not formalized.
+  - title: "Cactus tree type models for families of bisections of a set"
+    authors:
+      - "Yefim Dinitz"
+      - "Zeev Nutov"
+    id: "https://www.openu.ac.il/home/nutov/newmod.pdf"
+    type: "article"
+    location: "Undated manuscript"
+    relationship: "background"
+    note: >-
+      Its Theorem 3.1 is the corrected form of the paper's footnote 3 with its converse. The formal proof does
+      not follow it: it is that of the paper's theorem on cycle, without the weights. The manuscript's
+      derivation of the main result from this theorem is formalized as a second proof of the main result.
+
+related_formalizations:
+  - id: "https://github.com/facebookresearch/atlas-lean/pull/31297"
+    relationship: "independent"
+    note: "Lean 4: the lemma on a quadrangle, nonnegative weights. Judged by its public description; not consulted."
+  - id: "https://github.com/facebookresearch/atlas-lean/pull/34073"
+    relationship: "independent"
+    note: >-
+      Lean 4: a finite family of bipartitions is crossing-free exactly when the edge cuts of a finite tree
+      represent it (the paper's Section 2 and footnote 2). Judged by its public description; not consulted.
+  - id: "https://github.com/facebookresearch/atlas-lean/pull/32680"
+    relationship: "independent"
+    note: "Lean 4: the minimum cuts of a weighted cactus and their number. Judged by its public description; not consulted."
+  - id: "https://github.com/cslib-community/cslib-frontier/pull/3513"
+    relationship: "independent"
+    note: >-
+      Lean 4: the bound n(n - 1)/2 for connected multigraphs with weights in the natural numbers, by the
+      contraction argument of Karger and Stein. Judged by its public description; not consulted.
+  - id: "https://github.com/troyjlee/cut-query-complexity"
+    relationship: "independent"
+    note: >-
+      Lean 4: all the minimum cuts, and a larger quadratic bound on their number, in a library on cut queries.
+      Judged by its public description; not consulted.
+
+status:
+  scope: >-
+    Every mathematical claim of the Russian original is stated and proved, those in running text and in
+    footnotes included, by the original's argument where it gives one: Sections 1 to 5, the contraction into
+    the structural graph and Section 6, and the proof of the theorem on circumference disposition of Section 7.
+    The theorem on crossing minimum cuts, the footnote on systems of partitions and the uniqueness of the
+    bundle of a vertex are false as printed and are proved in their closest correct form, with theorems that
+    refute the printed forms. The one cited result, the Pontryagin-Kuratowski theorem, is proved for plants,
+    the case the paper uses. Not formalized: the announcement of an algorithm, which has no precise statement,
+    and informal remarks (the report's Section 9).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-6", "claude-opus-5-5"]
+      framework: "Claude Code 2.1.354, in the VS Code extension"
+      tool_setup: >-
+        The formalize-math-paper skill, version 4.8.2
+        (https://github.com/vltanh/formalize-math-paper): a main session that read the paper, stated its
+        claims, proved Sections 1 to 5, planned the plane topology and coordinated sub-agents (23 in all, at
+        most 14 at once): independent reviewers of the statements, the proofs, the findings, the literature, the
+        translation against the original and the package; provers in worktrees of their own for the package
+        PlaneGraphs and for Sections 5 to 7; and explorations of follow-up papers.
+      cost:
+        wall_time: "7.4 h elapsed, of which about 2.7 h waiting for a decision of the maintainer; 46.6 h of sub-agent work"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: >-
+        The maintainer asked for the formalization of the paper with the formalize-math-paper skill, chose to
+        prove the theorem on circumference disposition by the original's plane topology, and supplied the
+        works that the literature section reads.
+  spend_usd: "not tracked"
+  notes: >-
+    The maintainer chose the paper and the decisions above; Claude Code, with Claude Opus 5.6 and Claude Opus 5.5,
+    wrote the formalization, the package PlaneGraphs and the documents, with independent agent reviews of the
+    statements, the proofs, the findings and the literature. No person has reviewed the proofs. See
+    docs/Dinitz1976/CREDITS.md in the repository at the submitted commit.
+
+fidelity:
+  divergences: >-
+    Readings. A graph is a type of vertices, a type of edges, the ends of each edge and its real weight, so
+    that parallel edges and loops are allowed. A cut is given by one side, or by the unordered pair of its
+    sides where cuts are counted or mapped. The sides of a minimum cut are nonempty; the paper gives a cut with
+    an empty side infinite weight, which is the same on two vertices or more (E1). Bundles are sets of sides.
+    Plants are simple graphs. Plane representations are straight-line drawings; the region of the thickened
+    drawing is the region bounded by its contour, the paper neglecting the curvature near the vertices. The
+    points of the circumference are points of the circle of length 1. The other readings are in
+    docs/Dinitz1976/REPORT.md, Section 6.
+
+
+    Statements. The theorem on crossing minimum cuts (E5), the footnote on systems of partitions (E6) and the
+    uniqueness of the bundle of a vertex (E2) are false as printed; their closest correct forms are proved,
+    and the printed forms refuted.
+
+
+    Proofs. The proofs follow the original's where it gives one, and fill the gaps of its proofs along its
+    lines. Departures: the Pontryagin-Kuratowski theorem is proved for plants by a direct construction; in the
+    regularization each component is drawn anew rather than deformed, which a straight-line drawing does not
+    allow; the reduction from the plant to the graph chooses the small intervals so that no change of the arcs
+    is needed. Where the original gives no proof, the arguments are the formalization's (the report's
+    Section 7).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.6 sub-agent: every statement, the Challenge included, against the translation, before the proofs"
+    - "Claude Opus 5.6 sub-agent: the proofs of Sections 1 to 5 and their routes against the translation's arguments"
+    - "Claude Opus 5.5 sub-agent: the translation against the Russian original, page by page"
+    - "Claude Opus 5.5 sub-agent: the findings of the report and the README against the page images and the Lean code"
+    - "Claude Opus 5.5 sub-agent: the report's account of the literature against the sources"
+    - "Claude Opus 5.5 sub-agent: the proofs of the original's Sections 5 to 7 against the original"
+    - "Claude Opus 5.5 sub-agent: the package PlaneGraphs as a library"
+  notes: >-
+    Independent agents checked the statements, the proofs, the findings and the account of the literature.
+    No person has reviewed the work.
+
+alignment:
+  namespace: "Dinitz1976Challenge"
+  statements:
+    - source: "Main result, p. 291"
+      lean: "Dinitz1976Challenge.main_result"
+      module: "Dinitz1976.Challenge"
+      status: "proved"
+      note: "a plant and a map of the vertices that represent all the minimum cuts"
+    - source: "p. 291"
+      lean: "Dinitz1976Challenge.cPlant_cuts"
+      module: "Dinitz1976.Challenge"
+      status: "proved"
+      note: "the minimum cuts of a c-plant are its proper cuts, and have the weight c"
+    - source: "Theorem on circumference disposition, p. 292"
+      lean: "Dinitz1976Challenge.circumference"
+      module: "Dinitz1976.Challenge"
+      status: "proved"
+      note: "the vertices on a circle so that each minimum cut parts them into two arcs"
+    - source: "Theorem on the number of minimum cuts, p. 292, the bound"
+      lean: "Dinitz1976Challenge.number_le"
+      module: "Dinitz1976.Challenge"
+      status: "proved"
+      note: "at most n(n - 1)/2 minimum cuts"
+    - source: "Theorem on the number of minimum cuts, p. 292, the equality"
+      lean: "Dinitz1976Challenge.number_weightedCycle"
+      module: "Dinitz1976.Challenge"
+      status: "proved"
+      note: "the cycle with equal weights attains the bound"
+    - source: "Footnote 1, p. 292"
+      lean: "Dinitz1976Challenge.number_eq_iff"
+      module: "Dinitz1976.Challenge"
+      status: "proved"
+      note: "the graphs that attain the bound"
+    - source: "Proposition on the structure of the system of p-cuts, p. 293"
+      lean: "Dinitz1976Challenge.pcuts_structure"
+      module: "Dinitz1976.Challenge"
+      status: "proved"
+      note: "the tree of the minimum cuts that are parallel to all the others"
+    - source: "Lemma on a quadrangle, p. 297"
+      lean: "Dinitz1976Challenge.quadrangle"
+      module: "Dinitz1976.Challenge"
+      status: "proved"
+      note: "the weights between the four corners of two transversal minimum cuts"
+    - source: "Theorem on crossing minimum cuts, p. 297"
+      lean: "Dinitz1976Challenge.crossing"
+      module: "Dinitz1976.Challenge"
+      status: "proved"
+      note: "the corner of two minimum cuts is a minimum cut; in its closest correct form, false as printed (E5)"
+    - source: "Proposition on the classes of the p-cuts, p. 298"
+      lean: "Dinitz1976Challenge.classes"
+      module: "Dinitz1976.Challenge"
+      status: "proved"
+      note: "two vertices that a minimum cut separates are separated by a p-cut"
+
+acknowledgements: >-
+  Mathlib (graphs, walks, trees, connected components, finite sums, the circle, segments and arguments in the
+  complex plane). The package PlaneGraphs (github.com/vltanh/lean4-plane-graphs), written for this work, for plane
+  drawings, cactus graphs and the contour of a drawing; the package ContinuumTheory
+  (github.com/vltanh/lean4-continuum-theory) for the Jordan curve theorem and the theorem on theta curves. The
+  repository requires the libraries of the collection, NetworkScience and NetSciGraphTheory, which its proofs do
+  not use.
