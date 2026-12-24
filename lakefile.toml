@@ -25,7 +25,7 @@ rev = "9398f76f922dfb7d16849725dc5824c87f5badb1"
 [[require]]
 name = "PlaneGraphs"
 git = "https://github.com/vltanh/lean4-plane-graphs"
-rev = "ffa2559fa81130b55cb455ca96a373acc9955d0f"
+rev = "2e4ef804786fbfad7243b6766b9fd6a54ab93397"
 
 [[require]]
 name = "mathlib"

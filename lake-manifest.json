@@ -43,10 +43,10 @@
    "type": "git",
    "subDir": null,
    "scope": "",
-   "rev": "ffa2559fa81130b55cb455ca96a373acc9955d0f",
+   "rev": "2e4ef804786fbfad7243b6766b9fd6a54ab93397",
    "name": "PlaneGraphs",
    "manifestFile": "lake-manifest.json",
-   "inputRev": "ffa2559fa81130b55cb455ca96a373acc9955d0f",
+   "inputRev": "2e4ef804786fbfad7243b6766b9fd6a54ab93397",
    "inherited": false,
    "configFile": "lakefile.toml"
   },
