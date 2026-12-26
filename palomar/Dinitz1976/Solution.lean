@@ -58,10 +58,10 @@ theorem number_weightedCycle {n : ℕ} (hn : 0 < n) {w : ℝ} (hw : 0 < w) :
   exact Dinitz1976.number_weightedCycle hn hw
 
 /-- **The graphs that attain the bound** (footnote 1, p. 292). They are the graphs that become a cycle whose
-edges have the same weight `w` when each set of parallel edges is merged into one edge: the vertices are
-numbered by `ZMod n` so that the edges between two vertices have the total weight `w` when the vertices
-are consecutive, and there is none otherwise. A single vertex, and two vertices joined by edges, count as
-cycles. -/
+edges have the same weight `w` when loops are ignored and parallel edges are merged into one edge, whose
+weight is the sum of theirs: the vertices are numbered by `ZMod n` so that the edges between two distinct
+vertices have the total weight `w` when the vertices are consecutive, and there is none otherwise. A single
+vertex, and two vertices joined by edges, count as cycles. -/
 theorem number_eq_iff (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Positive) :
     G.minCuts.ncard = Nat.card V * (Nat.card V - 1) / 2 ↔
       ∃ (x : ZMod (Nat.card V) ≃ V) (w : ℝ), 0 < w ∧ ∀ i j, i ≠ j →

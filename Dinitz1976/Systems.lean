@@ -6,7 +6,10 @@ public import Dinitz1976.Number
 
 The structural graph of a system of partitions of a set into two parts. The proof is that of the theorem on
 cycle without the weights: the four corners of two transversal partitions are refined to a cyclic
-partition whose classes no partition of the system crosses. -/
+partition whose classes no partition of the system crosses.
+
+The footnote speaks of a system for which the theorem on crossing minimum cuts is true. `IsCrossingSystem` reads
+this with the theorem in its corrected form (`crossing`), not as it is printed. -/
 
 @[expose] public section
 
@@ -17,7 +20,9 @@ universe u
 variable {V : Type u}
 
 /-- A system of partitions of `V` into two nonempty sets, given by the sides of its partitions, that has
-the property of the theorem on crossing minimum cuts. -/
+the property of the theorem on crossing minimum cuts in its corrected form (`crossing`): when `X ∩ Y` and
+`Xᶜ ∩ Yᶜ` are nonempty, `X ∩ Y` is a side of a partition of the system. The printed theorem assumes only that
+`X ∩ Y` is nonempty, and concludes for the pair `(X ∪ Y, Xᶜ ∪ Yᶜ)`, a partition only when `X = Y`. -/
 structure IsCrossingSystem (𝓕 : Set (Set V)) : Prop where
   compl_mem : ∀ X ∈ 𝓕, Xᶜ ∈ 𝓕
   nonempty : ∀ X ∈ 𝓕, X.Nonempty
@@ -521,7 +526,7 @@ theorem IsCrossingSystem.exists_cyclic_order (hF : IsCrossingSystem 𝓕)
       (fun h => h.trans (congr_arg compl he.symm))⟩
 
 /-- **The structural graph of a system of partitions** (`fn3`), footnote 3, p. 297, in corrected form. A
-system with the crossing property in which, for transversal partitions `(X, Xᶜ)` and `(Y, Yᶜ)`, the
+system with the corrected crossing property in which, for transversal partitions `(X, Xᶜ)` and `(Y, Yᶜ)`, the
 opposite parts never form a partition of the system, is represented by a plant. -/
 theorem IsCrossingSystem.exists_plant {𝓕 : Set (Set V)} (h : IsCrossingSystem 𝓕)
     (hdiag : ∀ X ∈ 𝓕, ∀ Y ∈ 𝓕, Transversal X Y → (X ∩ Y) ∪ (Xᶜ ∩ Yᶜ) ∉ 𝓕) :
@@ -629,8 +634,11 @@ theorem Represents.opposite_notMem {W : Type u} [Finite W] {Γ : SimpleGraph W} 
     rw [hD'] at hDa hDb hDc hDd
     omega
 
-/-- **Footnote 3 is false as printed** (`fn3-false`), p. 297: all the partitions of a set of four elements
-into two nonempty sets form a system with the crossing property that no plant represents. -/
+/-- **Footnote 3 is false for the corrected crossing property** (`fn3-false`), p. 297: all the partitions of a
+set of four elements into two nonempty sets form a system with the property of `IsCrossingSystem`, and no
+plant represents it. The system does not have the property as the theorem on crossing minimum cuts is
+printed: `X = {0, 1}` and `Y = {1, 2}` meet, and the printed pair `(X ∪ Y, Xᶜ ∪ Yᶜ)` is
+`({0, 1, 2}, {0, 2, 3})`, whose sets share `0` and `2`. -/
 theorem fn3_false :
     IsCrossingSystem {X : Set (Fin 4) | X.Nonempty ∧ Xᶜ.Nonempty} ∧
       ¬ ∃ (W : Type) (_ : Finite W) (Γ : SimpleGraph W) (φ : Fin 4 → W),

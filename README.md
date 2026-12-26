@@ -20,8 +20,11 @@ has at most `n(n − 1)/2` minimum cuts.
 Every mathematical claim of the original is stated and proved, by the original's argument where it gives one, its
 plane topology included: a plant is planar (by the Pontryagin–Kuratowski theorem, for plants), it has a drawing with
 nothing inside its cycles, and the boundary of the thickened drawing parts along each proper cut into two arcs. That
-topology is in the package [PlaneGraphs](https://github.com/vltanh/lean4-plane-graphs). Three claims are false as printed;
-they are proved in their closest correct form, and the printed forms are refuted.
+topology is in the package [PlaneGraphs](https://github.com/vltanh/lean4-plane-graphs).
+
+The theorem on crossing minimum cuts and the uniqueness of the bundle of a vertex are false as printed, and the printed
+forms are refuted. Footnote 3 assumes that theorem for a system of partitions, and is refuted with the theorem in its
+corrected form. All three are proved in their closest correct form.
 
 ## Status
 
@@ -45,17 +48,17 @@ The theorems marked ★ are in the Challenge, [`palomar/Dinitz1976/Challenge.lea
 | Paper | Lean | Statement |
 | --- | --- | --- |
 | Main result, p. 291 | [`main_result`](Dinitz1976/Structural/Main.lean#L495) ★ | for the minimum cuts of a connected graph `G` with positive weights there are a plant `Γ` and a map `φ` from the vertices of `G` to those of `Γ`: `φ` identifies the vertices that no minimum cut separates, and maps the set of proper cuts of `Γ` onto the set of minimum cuts of `G` |
-| p. 291 | [`IsPlant.minCuts_eq`](Dinitz1976/Plants.lean#L521), [`IsPlant.minWeight_eq`](Dinitz1976/Plants.lean#L503) ([`cPlant_cuts`](palomar/Dinitz1976/Challenge.lean#L171) ★) | with the weight `c` on the edges on no cycle and `c/2` on the others, the minimum cuts of a plant are its proper cuts, and have the weight `c` |
+| p. 291 | [`IsPlant.minCuts_eq`](Dinitz1976/Plants.lean#L521), [`IsPlant.minWeight_eq`](Dinitz1976/Plants.lean#L503) ([`cPlant_cuts`](palomar/Dinitz1976/Challenge.lean#L173) ★) | with the weight `c` on the edges on no cycle and `c/2` on the others, the minimum cuts of a plant are its proper cuts, and have the weight `c` |
 | p. 291 | [`main_result_almost_injective`](Dinitz1976/Structural/Main.lean#L504) | the plant can be chosen so that each t-cut comes from exactly one of its proper cuts and each p-cut from at most two |
 | Circumference disposition, p. 292 | [`circumference`](Dinitz1976/Circumference.lean#L166) ★ | the vertices can be placed at distinct points of a circle so that the sides of each minimum cut are the vertices on the two arcs between two points |
 | Number of minimum cuts, p. 292 | [`number_le`](Dinitz1976/Number.lean#L174) ★, [`number_weightedCycle`](Dinitz1976/Number.lean#L227) ★ | there are at most `n(n − 1)/2` minimum cuts, and a cycle with equal weights has that many |
-| Footnote 1, p. 292 | [`number_eq_iff`](Dinitz1976/Number.lean#L496) ★ | the graphs that attain the bound are those that become such a cycle when parallel edges are merged |
+| Footnote 1, p. 292 | [`number_eq_iff`](Dinitz1976/Number.lean#L497) ★ | the graphs that attain the bound are those that become such a cycle when loops are ignored and parallel edges are merged, their weights added; a single vertex and two joined vertices count as cycles |
 | System of p-cuts, p. 293 | [`pcuts_structure`](Dinitz1976/Parallel/Construction.lean#L175) ★, [`constructedTree_isTree`](Dinitz1976/Parallel/Construction.lean#L123) | the minimum cuts parallel to every other minimum cut are represented, one to one, by the edges of a tree |
 | Footnote 2, p. 293 | [`IsParallelSystem.exists_tree`](Dinitz1976/Parallel/Tree.lean#L304) | the same for every finite system of parallel partitions of a set |
 | Lemma on a quadrangle, p. 297 | [`quadrangle`](Dinitz1976/Quadrangle.lean#L19) ★ | two transversal minimum cuts part the vertices into four sets: consecutive ones are joined by the weight `c/2` and opposite ones by none, and each is a side of a minimum cut |
 | Crossing minimum cuts, p. 297 | [`crossing`](Dinitz1976/Quadrangle.lean#L130) ★ | if `X` and `Y` are sides of minimum cuts, and `X ∩ Y` and `X̄ ∩ Ȳ` are not empty, then `X ∩ Y` is a side of a minimum cut |
-| Classes of the p-cuts, p. 298 | [`isCutClass_pCut_iff`](Dinitz1976/Quadrangle.lean#L327) ([`classes`](palomar/Dinitz1976/Challenge.lean#L243) ★) | the vertices that a minimum cut separates are separated by a p-cut |
-| Footnote 3, p. 297 | [`IsCrossingSystem.exists_plant`](Dinitz1976/Systems.lean#L526), [`Represents.opposite_notMem`](Dinitz1976/Systems.lean#L593), [`fn3_false`](Dinitz1976/Systems.lean#L634) | a system of partitions of a finite set with the property of the previous theorem is represented by a plant when, and only when, the two unions of opposite corners of two transversal partitions never form a partition of the system |
+| Classes of the p-cuts, p. 298 | [`isCutClass_pCut_iff`](Dinitz1976/Quadrangle.lean#L327) ([`classes`](palomar/Dinitz1976/Challenge.lean#L245) ★) | the vertices that a minimum cut separates are separated by a p-cut |
+| Footnote 3, p. 297 | [`IsCrossingSystem.exists_plant`](Dinitz1976/Systems.lean#L531), [`Represents.opposite_notMem`](Dinitz1976/Systems.lean#L598), [`fn3_false`](Dinitz1976/Systems.lean#L642) | a system of partitions of a finite set with the property of the theorem on crossing minimum cuts, in its corrected form, is represented by a plant when, and only when, the two unions of opposite corners of two transversal partitions never form a partition of the system |
 | Theorem on cycle, p. 299 | [`cycle_theorem`](Dinitz1976/Cycle/Theorem.lean#L92), [`cycle_remark`](Dinitz1976/Cycle/Theorem.lean#L157) | the graph `G_S` of a bundle with an internal t-cut is a cycle with equal weights, and its t-cuts are the cuts that part it into two connected parts with two vertices or more each |
 | Structural graph, pp. 301–303 | [`gammaOf_isPlant`](Dinitz1976/Structural/Main.lean#L253), [`gammaOf_represents`](Dinitz1976/Structural/Main.lean#L312), [`gammaOf_pCuts_tCuts`](Dinitz1976/Structural/PCuts.lean#L25) | the contraction `Γ` of the graph `Γ'` of Section 5 is a plant that represents the minimum cuts, and `φ*` maps its p-cuts and t-cuts onto those of `G` |
 | Section 7, pp. 303–306 | [`IsPlant.nonempty_planeDrawing`](Dinitz1976/Circumference/Planar.lean#L52), [`IsPlant.exists_isRegular`](Dinitz1976/Circumference/Regular.lean#L387), [`IsPlant.thick`](Dinitz1976/Circumference/Thick.lean#L165), [`IsPlant.cut_parts`](Dinitz1976/Circumference/CutParts.lean#L400), [`IsPlant.circumference`](Dinitz1976/Circumference/Pick.lean#L41), [`circumference_of_plants`](Dinitz1976/Circumference/Reduction.lean#L51) | a plant is planar and has a drawing with nothing inside its cycles; the thickened drawing is bounded by a simple closed curve that every proper cut parts into two arcs; hence the theorem for plants, and for every graph |
@@ -67,7 +70,7 @@ Every claim of the paper with its Lean name and its dependencies is in [`REPORT.
 | | Finding |
 | --- | --- |
 | E5 | The theorem on crossing minimum cuts is false as printed: it assumes only `X ∩ Y ≠ ∅` and concludes for `X ∪ Y`; the closest correct form adds `X̄ ∩ Ȳ ≠ ∅` and has `X ∩ Y` |
-| E6 | Footnote 3 is false as printed: all the partitions of a set of four elements into two nonempty sets satisfy its assumption, and no plant represents them. It holds with one more condition, which is also necessary, and which minimum cuts satisfy |
+| E6 | Footnote 3 assumes the theorem on crossing minimum cuts for a system of partitions. With the corrected theorem (E5) it is false: all the partitions of a set of four elements into two nonempty sets satisfy its assumption, and no plant represents them. It holds with one more condition, which is also necessary, and which minimum cuts satisfy. This example does not satisfy the assumption as printed, which only a system with at most one partition does |
 | E2 | The rule for the bundle of a vertex is empty for a bundle with one cut, so a vertex can lie in several bundles; the translation's added rule repairs it |
 | E1 | When a cut with an empty side counts as a cut of infinite weight, the bound `n(n − 1)/2` fails for a graph with one vertex |
 | E3, E4, E7 to E9 | Gaps: `Δ` being a tree, the p-cuts that neighbor a t-cut, steps of the theorem on cycle, the contraction to `Γ` and Section 6, and the plane topology of Section 7 |

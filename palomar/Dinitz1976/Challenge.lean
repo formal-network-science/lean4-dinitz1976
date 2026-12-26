@@ -38,7 +38,9 @@ proposition on the classes applies it.
 
 The library also has the other claims of the paper, among them the theorem on cycle (p. 299) and the
 constructions of the tree and of the structural graph, which need the bundles of p-cuts, and footnotes 2 and 3
-on systems of partitions of a set. Footnote 3 is false as printed, and is proved there in corrected form. -/
+on systems of partitions of a set. Footnote 3 is about the systems for which the theorem on crossing minimum
+cuts is true. With the theorem in its corrected form it is false, and it is proved there with one more
+condition on the system. -/
 
 @[expose] public section
 
@@ -194,10 +196,10 @@ theorem number_weightedCycle {n : ℕ} (hn : 0 < n) {w : ℝ} (hw : 0 < w) :
   sorry
 
 /-- **The graphs that attain the bound** (footnote 1, p. 292). They are the graphs that become a cycle whose
-edges have the same weight `w` when each set of parallel edges is merged into one edge: the vertices are
-numbered by `ZMod n` so that the edges between two vertices have the total weight `w` when the vertices
-are consecutive, and there is none otherwise. A single vertex, and two vertices joined by edges, count as
-cycles. -/
+edges have the same weight `w` when loops are ignored and parallel edges are merged into one edge, whose
+weight is the sum of theirs: the vertices are numbered by `ZMod n` so that the edges between two distinct
+vertices have the total weight `w` when the vertices are consecutive, and there is none otherwise. A single
+vertex, and two vertices joined by edges, count as cycles. -/
 theorem number_eq_iff (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Positive) :
     G.minCuts.ncard = Nat.card V * (Nat.card V - 1) / 2 ↔
       ∃ (x : ZMod (Nat.card V) ≃ V) (w : ℝ), 0 < w ∧ ∀ i j, i ≠ j →

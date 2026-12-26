@@ -489,10 +489,11 @@ theorem between_of_forall_isMinCut {G : WeightedGraph V E} (hw : G.Positive) {k 
     · exact h₁ rfl
 
 /-- **The graphs that attain the bound** (`fn1`), footnote 1, p. 292: they are the graphs that become a
-cycle whose edges have the same weight when parallel edges are merged. A single vertex, and two joined
-vertices, count as cycles here. The footnote says that the theorem on circumference disposition and its
-proof given below (Section 7) show this, and gives no argument. The proof here counts the pairs of gaps in
-the order of the vertices on the circle of that theorem (`exists_arc_order_minCuts_of_circumference`). -/
+cycle whose edges have the same weight when loops are ignored and parallel edges are merged into one edge,
+whose weight is the sum of theirs. A single vertex, and two joined vertices, count as cycles here. The
+footnote says that the theorem on circumference disposition and its proof given below (Section 7) show this,
+and gives no argument. The proof here counts the pairs of gaps in the order of the vertices on the circle of
+that theorem (`exists_arc_order_minCuts_of_circumference`). -/
 theorem number_eq_iff (G : WeightedGraph V E) (hG : G.Connected) (hw : G.Positive) :
     G.minCuts.ncard = Nat.card V * (Nat.card V - 1) / 2 ↔
       ∃ (x : ZMod (Nat.card V) ≃ V) (w : ℝ), 0 < w ∧ ∀ i j, i ≠ j →

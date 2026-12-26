@@ -17,8 +17,10 @@ proofs.
 Status of the formalization:
 
 - Every mathematical claim of the original is stated and proved, those made in running text and in footnotes included,
-  by the original's argument where it gives one, the plane topology of Section 7 included. Three claims are false as
-  printed (E2, E5, E6): they are proved in their closest correct form, and the printed forms are refuted in Lean.
+  by the original's argument where it gives one, the plane topology of Section 7 included. The uniqueness of the bundle
+  of a vertex (E2) and the theorem on crossing minimum cuts (E5) are false as printed, and the printed forms are refuted
+  in Lean. The footnote on systems of partitions (E6) assumes that theorem for the system, and is refuted in Lean with
+  the theorem in its corrected form. All three are proved in their closest correct form.
 - The one result of another work that the proofs use, the Pontryagin–Kuratowski theorem, is proved in the case the paper
   uses, for plants (Section 2). The plane topology is in the package
   [PlaneGraphs](https://github.com/vltanh/lean4-plane-graphs), on the Jordan curve theorem and the theorem on theta curves of
@@ -32,7 +34,8 @@ Status of the formalization:
 
 | Kind | Findings |
 | --- | --- |
-| False as printed | the theorem on crossing minimum cuts, which lacks a hypothesis and has `X ∪ Y` for `X ∩ Y` (E5); the footnote on systems of partitions (E6); the uniqueness of the bundle of a vertex, the rule for a bundle with one cut being empty (E2); the bound on the number of minimum cuts for a graph with one vertex, under the paper's convention on empty sides (E1) |
+| False as printed | the theorem on crossing minimum cuts, which lacks a hypothesis and has `X ∪ Y` for `X ∩ Y` (E5); the uniqueness of the bundle of a vertex, the rule for a bundle with one cut being empty (E2); the bound on the number of minimum cuts for a graph with one vertex, under the paper's convention on empty sides (E1) |
+| False with the corrected theorem on crossing minimum cuts | the footnote on systems of partitions, which assumes this theorem for the system (E6) |
 | Gaps | that the graph `Δ` is a tree, and its least weight (E3); the existence of p-cuts that neighbor a t-cut (E4); the existence of a transversal pair and facts that the proof of the theorem on cycle uses without saying so (E7); the contraction of `Γ'` and the preservation of transversality by `φ*` (E8); the proof of the theorem on circumference disposition: the move of the components out of a cycle, the boundary of the thickened drawing, the two parts of a cut (E9) |
 | Misprints | E10 |
 | Missing hypotheses | two vertices or more (E1); `X̄ ∩ Ȳ ≠ ∅` in the theorem on crossing minimum cuts (E5); the condition on opposite corners in the footnote on systems of partitions (E6) |
@@ -89,7 +92,8 @@ definitions agree ([`WeightedGraph.isMinCut_iff_extCutWeight`](../../Dinitz1976/
 
 Footnote 1 (p. 292) says that the graphs that attain the bound become cycles when parallel edges are merged. Two
 vertices joined by edges attain it, and become a single edge. The formal statement counts this graph, and a single
-vertex, as cycles ([`number_eq_iff`](../../Dinitz1976/Number.lean#L496)).
+vertex, as cycles. It adds the weights of parallel edges, and says nothing of loops, which belong to no cut: a triangle
+with equal weights and a loop attains the bound too ([`number_eq_iff`](../../Dinitz1976/Number.lean#L497)).
 
 ### E2. The bundle of a vertex (p. 294)
 
@@ -139,19 +143,29 @@ four corners. The closest correct form adds `X̄ ∩ Ȳ ≠ ∅` and has `X ∩ 
 ### E6. The footnote on systems of partitions (p. 297, footnote 3)
 
 "Ниже фактически доказывается, что для множества `V` и системы его разбиений, для которой верна теорема о пересечении,
-структурный граф представляет собой растение." Read as the existence of a plant and a map that represent the system
-as in (a) and (b) of the main result, this is false. Take all the partitions of a set of four elements into two
-nonempty sets. The intersection of two of their sides is again a side when it is not empty and not the whole set, so the
-theorem holds for this system, in the corrected form and as printed. But the seven partitions cannot be the images of
-the proper cuts of a plant: these are arcs in a cyclic order of the elements, and there are at most six such partitions
-of four elements ([`fn3_false`](../../Dinitz1976/Systems.lean#L634)).
+структурный граф представляет собой растение." The conclusion is read as the existence of a plant and a map that
+represent the system as in (a) and (b) of the main result. The premise is that the theorem on crossing minimum cuts is
+true for the system, and that theorem is misprinted (E5), so the literal premise and the corrected one differ.
+
+- **The literal premise**: if `X` and `Y` are sides of partitions of the system and `X ∩ Y ≠ ∅`, then `(X ∪ Y, X̄ ∪ Ȳ)` is a
+  partition of the system. This pair is a partition only when `X = Y`. A side of one partition meets a side of any other,
+  so a system with this property has at most one partition, and the footnote holds for it trivially.
+- **The corrected premise**: if also `X̄ ∩ Ȳ ≠ ∅`, then `(X ∩ Y, X̄ ∪ Ȳ)` is a partition of the system. This is the property of
+  the minimum cuts that the paper proves and uses, and the one that [`IsCrossingSystem`](../../Dinitz1976/Systems.lean#L26) states. With it the footnote is false.
+
+The counterexample for the corrected premise is the system of all the partitions of a set of four elements into two
+nonempty sets. When `X ∩ Y` and `X̄ ∩ Ȳ` are not empty, `X ∩ Y` is a nonempty set with a nonempty complement, so it is a side of a
+partition of the system. But the seven partitions cannot be the images of the proper cuts of a plant: these are arcs in a
+cyclic order of the elements, and there are at most six such partitions of four elements. The system does not satisfy
+the literal premise: for `X = {0, 1}` and `Y = {1, 2}`, the printed pair is `({0, 1, 2}, {0, 2, 3})`, whose sets share `0`
+and `2`. The Lean theorem thus refutes the footnote under the corrected premise, not under the literal one ([`fn3_false`](../../Dinitz1976/Systems.lean#L642)).
 
 The proof of the paper uses more than the theorem on crossing minimum cuts. By the lemma on a quadrangle, the opposite
 corners of two transversal minimum cuts are not joined by an edge, so the partition
 `((X ∩ Y) ∪ (X̄ ∩ Ȳ), (X ∩ Ȳ) ∪ (X̄ ∩ Y))` has the weight `2c` and is not a minimum cut. With this condition the footnote
 is true: a system of partitions of a finite set that satisfies the corrected theorem, and in which this partition is not
 in the system when `(X, X̄)` and `(Y, Ȳ)` are transversal partitions of the system, is represented by a plant
-([`IsCrossingSystem.exists_plant`](../../Dinitz1976/Systems.lean#L526)). The condition is also necessary ([`Represents.opposite_notMem`](../../Dinitz1976/Systems.lean#L593)). Dinitz and Nutov
+([`IsCrossingSystem.exists_plant`](../../Dinitz1976/Systems.lean#L531)). The condition is also necessary ([`Represents.opposite_notMem`](../../Dinitz1976/Systems.lean#L598)). Dinitz and Nutov
 prove this characterization (Section 10).
 
 ### E7. The proof of the theorem on cycle (pp. 299–301)
@@ -255,7 +269,7 @@ misprinted "`X ∩ Y ≠ ∅ ≠ Ȳ ∩ Ȳ`".
 | number of minimum cuts, "a minimum cut is always proper" | two vertices or more, when a cut with an empty side has the weight `∞` | a single vertex (E1) | none needed: the sides of a minimum cut are nonempty |
 | the bundle of a vertex | a rule for the bundles with one cut | the path with three vertices (E2) | the translation's rule, in [`Attributed`](../../Dinitz1976/Parallel/System.lean#L54) |
 | theorem on crossing minimum cuts | `X̄ ∩ Ȳ ≠ ∅`, and `X ∩ Y` for `X ∪ Y` | the path with three vertices (E5) | `h₂` in [`crossing`](../../Dinitz1976/Quadrangle.lean#L130) |
-| footnote 3 on systems of partitions | the partition into the unions of opposite corners is not in the system | all the partitions of four elements (E6) | `hdiag` in [`IsCrossingSystem.exists_plant`](../../Dinitz1976/Systems.lean#L526) |
+| footnote 3 on systems of partitions, with the theorem on crossing minimum cuts corrected | the partition into the unions of opposite corners is not in the system | all the partitions of four elements (E6) | `hdiag` in [`IsCrossingSystem.exists_plant`](../../Dinitz1976/Systems.lean#L531) |
 
 ## 5. Redundant hypotheses
 
@@ -282,9 +296,9 @@ misprinted "`X ∩ Y ≠ ∅ ≠ Ȳ ∩ Ȳ`".
 - **Bundles** are sets of sides: for each cut of the bundle, the side that points away from it (E2). A vertex is attributed
   to a bundle when it is in none of these sides, the translation's rule.
 - **Plants** are simple graphs, so that a simple cycle has three vertices or more, and connected. The weights `c` and
-  `c/2` are put on their edges by [`cPlant`](../../palomar/Dinitz1976/Challenge.lean#L137). The paper's constructions give such graphs: a bundle with an internal t-cut
+  `c/2` are put on their edges by [`cPlant`](../../palomar/Dinitz1976/Challenge.lean#L139). The paper's constructions give such graphs: a bundle with an internal t-cut
   has at least four cuts.
-- **The map of cuts** `ρ*` is [`pullCut`](../../palomar/Dinitz1976/Challenge.lean#L121). In (b) of the main result, `φ*` maps the set of proper cuts of `Γ` onto the set
+- **The map of cuts** `ρ*` is [`pullCut`](../../palomar/Dinitz1976/Challenge.lean#L123). In (b) of the main result, `φ*` maps the set of proper cuts of `Γ` onto the set
   of minimum cuts of `G`: the image is equal to this set.
 - **The structural graphs.** `Γ'` of Section 5 has the unlabeled bundles and the vertices `x_{S,S'}` as its vertices
   ([`structuralGraphOf`](../../Dinitz1976/Structural/Graph.lean#L66)). It is defined directly, and [`structuralGraph_from_insertedTree`](../../Dinitz1976/Structural/Inserted.lean#L234) proves that it is the graph that
@@ -314,11 +328,14 @@ misprinted "`X ∩ Y ≠ ∅ ≠ Ȳ ∩ Ȳ`".
   cut are the sets of vertices on the two open arcs between two points of the circle.
 - **The number of minimum cuts.** The cycle with `n` vertices is `weightedCycle n w`. For `n = 2` it has two parallel
   edges and for `n = 1` a loop, and it attains the bound for every `n ≥ 1`. In footnote 1 the graphs that attain the bound
-  are described by a numbering of the vertices by `ℤ/n`: the total weight between two vertices is the same positive
-  number for consecutive vertices and `0` for the others.
+  are described by a numbering of the vertices by `ℤ/n`: the total weight between two distinct vertices is the same
+  positive number for consecutive vertices and `0` for the others. Loops are unrestricted, since they belong to no cut.
+- **Systems with the crossing property.** Footnote 3 speaks of a system "для которой верна теорема о пересечении". The
+  theorem is taken in its corrected form ([`IsCrossingSystem`](../../Dinitz1976/Systems.lean#L26)), not as printed (E5, E6).
 
-Three statements are corrected: the theorem on crossing minimum cuts (E5), the footnote on systems of partitions (E6) and
-the bundle of a vertex (E2), each with a theorem that refutes the printed form.
+Three statements are corrected: the theorem on crossing minimum cuts (E5) and the bundle of a vertex (E2), each with a
+theorem that refutes the printed form, and the footnote on systems of partitions (E6), with a theorem that refutes it for
+the corrected crossing property.
 
 ## 7. Departures from the paper's proofs
 
@@ -371,7 +388,7 @@ by their labels, and the result from prior work that it uses: the Pontryagin–K
 | Circumference disposition by a closed walk around the plant, another argument | none | [`circumference_of_traversal`](../../Dinitz1976/Circumference.lean#L86) | `plant-cuts`, `plant-equiv`, `main` | none |
 | Number of minimum cuts, bound (p. 292) | `number` | [`number_le`](../../Dinitz1976/Number.lean#L174) | [`circumference`](../../Dinitz1976/Circumference.lean#L166) | [`External.Kuratowski1930.nonempty_planeDrawing`](../../Dinitz1976/External/Kuratowski1930/Planar.lean#L31) |
 | Number of minimum cuts, cycle (p. 292) | `number-attained` | [`number_weightedCycle`](../../Dinitz1976/Number.lean#L227) | `number` | [`External.Kuratowski1930.nonempty_planeDrawing`](../../Dinitz1976/External/Kuratowski1930/Planar.lean#L31) |
-| Footnote 1 (p. 292) | `fn1` | [`number_eq_iff`](../../Dinitz1976/Number.lean#L496) | [`circumference`](../../Dinitz1976/Circumference.lean#L166), [`quadrangle`](../../Dinitz1976/Quadrangle.lean#L19), `number-attained` | [`External.Kuratowski1930.nonempty_planeDrawing`](../../Dinitz1976/External/Kuratowski1930/Planar.lean#L31) |
+| Footnote 1 (p. 292) | `fn1` | [`number_eq_iff`](../../Dinitz1976/Number.lean#L497) | [`circumference`](../../Dinitz1976/Circumference.lean#L166), [`quadrangle`](../../Dinitz1976/Quadrangle.lean#L19), `number-attained` | [`External.Kuratowski1930.nonempty_planeDrawing`](../../Dinitz1976/External/Kuratowski1930/Planar.lean#L31) |
 | System of p-cuts (p. 293) | `pcuts` | [`pcuts_structure`](../../Dinitz1976/Parallel/Construction.lean#L175) | `pcuts-construction-a`, `attributed`, `psi-star`, `two-bundles`, `shared-cut` | none |
 | Footnote 2 (p. 293) | `fn2` | [`IsParallelSystem.exists_tree`](../../Dinitz1976/Parallel/Tree.lean#L304) | `attributed`, `tree`, `psi-star` | none |
 | A cut separates one side only (p. 294) | `not-both` | [`IsParallelSystem.not_separate_both`](../../Dinitz1976/Parallel/System.lean#L321) | none | none |
@@ -400,12 +417,12 @@ by their labels, and the result from prior work that it uses: the Pontryagin–K
 | Lemma on a quadrangle (pp. 296, 297) | [`quadrangle`](../../Dinitz1976/Quadrangle.lean#L19) | [`quadrangle`](../../Dinitz1976/Quadrangle.lean#L19) | none | none |
 | Crossing minimum cuts (p. 297) | [`crossing`](../../Dinitz1976/Quadrangle.lean#L130) | [`crossing`](../../Dinitz1976/Quadrangle.lean#L130) | [`quadrangle`](../../Dinitz1976/Quadrangle.lean#L19) | none |
 | Crossing minimum cuts, false as printed in the original (p. 297) | `crossing-false` | [`crossing_false`](../../Dinitz1976/Quadrangle.lean#L196) | none | none |
-| Footnote 3, corrected (p. 297) | `fn3` | [`IsCrossingSystem.exists_plant`](../../Dinitz1976/Systems.lean#L526) | `internal`, `attributed`, `two-bundles`, `shared-cut`, `tree`, `plant-equiv`, `plant-cuts` | none |
-| Footnote 3, the condition is necessary (p. 297) | `fn3-necessary` | [`Represents.opposite_notMem`](../../Dinitz1976/Systems.lean#L593) | `plant-cuts`, `plant-equiv` | none |
-| Footnote 3 is false as printed (p. 297) | `fn3-false` | [`fn3_false`](../../Dinitz1976/Systems.lean#L634) | `fn3-necessary` | none |
-| Main result by footnote 3, another argument | none | [`main_result_of_exists_plant`](../../Dinitz1976/Systems.lean#L688) | [`crossing`](../../Dinitz1976/Quadrangle.lean#L130), `fn3`, [`quadrangle`](../../Dinitz1976/Quadrangle.lean#L19) | none |
+| Footnote 3, corrected (p. 297) | `fn3` | [`IsCrossingSystem.exists_plant`](../../Dinitz1976/Systems.lean#L531) | `internal`, `attributed`, `two-bundles`, `shared-cut`, `tree`, `plant-equiv`, `plant-cuts` | none |
+| Footnote 3, the condition is necessary (p. 297) | `fn3-necessary` | [`Represents.opposite_notMem`](../../Dinitz1976/Systems.lean#L598) | `plant-cuts`, `plant-equiv` | none |
+| Footnote 3, false for the corrected crossing property (p. 297) | `fn3-false` | [`fn3_false`](../../Dinitz1976/Systems.lean#L642) | `fn3-necessary` | none |
+| Main result by footnote 3, another argument | none | [`main_result_of_exists_plant`](../../Dinitz1976/Systems.lean#L696) | [`crossing`](../../Dinitz1976/Quadrangle.lean#L130), `fn3`, [`quadrangle`](../../Dinitz1976/Quadrangle.lean#L19) | none |
 | Classes partition the vertices (p. 298) | `classes-partition` | [`isPartition_cutClass`](../../Dinitz1976/Quadrangle.lean#L273) | none | none |
-| Classes of the p-cuts (p. 298) | [`classes`](../../palomar/Dinitz1976/Challenge.lean#L243) | [`isCutClass_pCut_iff`](../../Dinitz1976/Quadrangle.lean#L327) | [`crossing`](../../Dinitz1976/Quadrangle.lean#L130) | none |
+| Classes of the p-cuts (p. 298) | [`classes`](../../palomar/Dinitz1976/Challenge.lean#L245) | [`isCutClass_pCut_iff`](../../Dinitz1976/Quadrangle.lean#L327) | [`crossing`](../../Dinitz1976/Quadrangle.lean#L130) | none |
 | Least weight in G_S (p. 299) | `gs-weight` | [`shrunkGraph_minWeight`](../../Dinitz1976/Cycle/Shrink.lean#L192) | none | none |
 | p-cuts of G_S (p. 299) | `gs-pcuts` | [`shrunkGraph_isPCut_iff`](../../Dinitz1976/Cycle/Shrink.lean#L248) | `gs-transversal` | none |
 | Transversality in G_S (p. 299) | `gs-transversal` | [`transversal_unshrink`](../../Dinitz1976/Cycle/Shrink.lean#L202) | none | none |
@@ -648,7 +665,7 @@ of planarity and of the Jordan curve theorem in other systems.
   theorem on crossing minimum cuts, and the partition into the unions of opposite corners has the weight `2c`, so it is
   not a minimum cut. The corrected footnote then gives the main result at once. The weights are used in the
   lemma alone, and the graph `G_S`, its least weight and the weights in the factor-graphs are not needed. Dinitz and Nutov
-  derive the main result in this way. It is proved in Lean as a theorem of its own, [`main_result_of_exists_plant`](../../Dinitz1976/Systems.lean#L688), on which
+  derive the main result in this way. It is proved in Lean as a theorem of its own, [`main_result_of_exists_plant`](../../Dinitz1976/Systems.lean#L696), on which
   the proof of [`main_result`](../../Dinitz1976/Structural/Main.lean#L495) does not rely.
 - **Simpler proofs in the literature**: that of Fleiner and Frank for the main result, and that of Karger and Stein for the bound on the
   number of minimum cuts (from Karger 1993), which does not use the structural graph (Section 10).

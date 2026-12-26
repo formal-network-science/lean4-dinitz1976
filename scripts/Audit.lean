@@ -268,7 +268,7 @@ meta def paperResults : List (String × Name) :=
    ("Crossing minimum cuts, false as printed in the original (p. 297)", ``Dinitz1976.crossing_false),
    ("Footnote 3, corrected (p. 297)", ``Dinitz1976.IsCrossingSystem.exists_plant),
    ("Footnote 3, the condition is necessary (p. 297)", ``Dinitz1976.Represents.opposite_notMem),
-   ("Footnote 3 is false as printed (p. 297)", ``Dinitz1976.fn3_false),
+   ("Footnote 3, false for the corrected crossing property (p. 297)", ``Dinitz1976.fn3_false),
    ("Main result by footnote 3, another argument", ``Dinitz1976.main_result_of_exists_plant),
    ("Classes partition the vertices (p. 298)", ``Dinitz1976.isPartition_cutClass),
    ("Classes of the p-cuts (p. 298)", ``Dinitz1976.isCutClass_pCut_iff),

@@ -14,15 +14,19 @@ project:
     the vertices that no minimum cut separates, and the minimum cuts are the images of the cuts of the plant
     that remove one edge on no cycle or two edges of one cycle. The vertices can be placed on a circle so
     that each minimum cut parts them into two arcs, and a graph with n vertices has at most n(n - 1)/2
-    minimum cuts, with equality exactly for the cycles with equal weights, up to parallel edges.
+    minimum cuts. Equality holds exactly when the graph becomes a cycle with equal weights once loops are
+    ignored and parallel edges are combined into one edge, whose weight is the sum of theirs; a single vertex,
+    and two vertices joined by an edge, count as cycles here.
 
 
     The paper's constructions and proofs are formalized too: the tree of the minimum cuts that are parallel
     to all the others, the lemma on a quadrangle, the cycles between neighboring cuts, the plant built from
     them, and the proof of the disposition on a circle through a plane drawing of the plant (planar by the
     Pontryagin-Kuratowski theorem, here proved for plants), with nothing inside its cycles, whose thickened
-    drawing is bounded by a simple closed curve that every proper cut parts into two arcs. Three claims are
-    false as printed and are proved in their closest correct form.
+    drawing is bounded by a simple closed curve that every proper cut parts into two arcs. The theorem on
+    crossing minimum cuts and the uniqueness of the bundle of a vertex are false as printed. The footnote on
+    systems of partitions, which assumes that theorem for a system, is false with the theorem corrected. All
+    three are proved in their closest correct form.
   authors:
     - "The-Anh Vu-Le"
   license: "Apache-2.0"
@@ -65,11 +69,15 @@ sources:
     id: "https://www.openu.ac.il/home/nutov/newmod.pdf"
     type: "article"
     location: "Undated manuscript"
-    relationship: "background"
+    relationship: "formalizes"
     note: >-
-      Its Theorem 3.1 is the corrected form of the paper's footnote 3 with its converse. The formal proof does
-      not follow it: it is that of the paper's theorem on cycle, without the weights. The manuscript's
-      derivation of the main result from this theorem is formalized as a second proof of the main result.
+      Formalized: the derivation of the main result from Theorem 3.1 (i), in Section 4.1 of the manuscript, as a
+      second proof of the main result (Dinitz1976.main_result_of_exists_plant, in the library). Theorem 3.1 (i),
+      the characterization of the families of partitions that a cactus represents, is the corrected form of the
+      paper's footnote 3 with its converse. The project's proof of it is not the manuscript's. That a plant
+      represents a family with the two conditions (C1) and (C2) is proved by the paper's argument for the theorem
+      on cycle, without the weights. Of the converse, the necessity of (C2) is proved, by a cyclic order of the
+      elements; that of (C1) is not formalized, nor are Theorem 3.1 (ii) and the rest of the manuscript.
 
 related_formalizations:
   - id: "https://github.com/facebookresearch/atlas-lean/pull/31297"
@@ -99,9 +107,13 @@ status:
     Every mathematical claim of the Russian original is stated and proved, those in running text and in
     footnotes included, by the original's argument where it gives one: Sections 1 to 5, the contraction into
     the structural graph and Section 6, and the proof of the theorem on circumference disposition of Section 7.
-    The theorem on crossing minimum cuts, the footnote on systems of partitions and the uniqueness of the
-    bundle of a vertex are false as printed and are proved in their closest correct form, with theorems that
-    refute the printed forms. The one cited result, the Pontryagin-Kuratowski theorem, is proved for plants,
+    The theorem on crossing minimum cuts and the uniqueness of the bundle of a vertex are false as printed,
+    with theorems that refute the printed forms. Footnote 3, on the systems of partitions for which the theorem
+    on crossing minimum cuts is true, is read with that theorem corrected (IsCrossingSystem): fn3_false refutes
+    its claim that a plant represents the system under this corrected crossing property, by all the partitions
+    of a set of four elements. That example does not satisfy the literal printed premise, so fn3_false does not
+    refute the literal wording, whose premise allows at most one partition. All three claims are proved in their
+    closest correct form. The one cited result, the Pontryagin-Kuratowski theorem, is proved for plants,
     the case the paper uses. Not formalized: the announcement of an algorithm, which has no precise statement,
     and informal remarks (the report's Section 9).
   sorry_count: 0
@@ -147,9 +159,14 @@ fidelity:
     docs/Dinitz1976/REPORT.md, Section 6.
 
 
-    Statements. The theorem on crossing minimum cuts (E5), the footnote on systems of partitions (E6) and the
-    uniqueness of the bundle of a vertex (E2) are false as printed; their closest correct forms are proved,
-    and the printed forms refuted.
+    Statements. The theorem on crossing minimum cuts (E5) and the uniqueness of the bundle of a vertex (E2) are
+    false as printed; their closest correct forms are proved, and the printed forms refuted. The footnote on
+    systems of partitions (E6) assumes the theorem on crossing minimum cuts for the system. IsCrossingSystem
+    states the corrected property: for sides X and Y, the intersection of X and Y is a side when it and the
+    intersection of their complements are not empty. The printed property assumes only the first, and concludes
+    for the pair of the union of X and Y and the union of their complements, a partition only when X = Y. The
+    partitions of a set of four elements have the corrected property and not the printed one. fn3_false refutes
+    the footnote for the corrected property; the footnote is proved with one more condition, which is necessary.
 
 
     Proofs. The proofs follow the original's where it gives one, and fill the gaps of its proofs along its
@@ -205,7 +222,9 @@ alignment:
       lean: "Dinitz1976Challenge.number_eq_iff"
       module: "Dinitz1976.Challenge"
       status: "proved"
-      note: "the graphs that attain the bound"
+      note: >-
+        the graphs that attain the bound: cycles with equal weights, loops ignored and the weights of parallel
+        edges added; a single vertex and two joined vertices count as cycles
     - source: "Proposition on the structure of the system of p-cuts, p. 293"
       lean: "Dinitz1976Challenge.pcuts_structure"
       module: "Dinitz1976.Challenge"
