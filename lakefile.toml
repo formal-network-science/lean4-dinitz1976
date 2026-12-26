@@ -13,13 +13,13 @@ maxSynthPendingDepth = 3
 [[require]]
 name = "NetworkScience"
 git = "https://github.com/formal-network-science/lean4-netsci"
-rev = "ac8322235ac11cc6cc045a5c32536273ccbc33b8"
+rev = "78578cc6543a9511477437727cc330846bf55712"
 
 # The hub of this paper: Graph theory.
 [[require]]
 name = "NetSciGraphTheory"
 git = "https://github.com/formal-network-science/lean4-netsci-graph-theory"
-rev = "9398f76f922dfb7d16849725dc5824c87f5badb1"
+rev = "9f2269d883c3819536375c2f5fbac327fa5cd870"
 
 # Plane drawings of graphs, for the proof of the theorem on circumference disposition.
 [[require]]
